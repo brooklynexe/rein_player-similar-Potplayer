@@ -21,6 +21,17 @@ class EnTranslations {
 
     // Menu
     LocaleKeys.menuOpenFile: 'Open File',
+    LocaleKeys.menuTools: 'Tools',
+    LocaleKeys.menuBrowserWindow: 'Browser Window',
+    LocaleKeys.menuCaptureFullScreen: 'Capture Full Screen',
+    LocaleKeys.menuCaptureArea1: 'Capture Area 1',
+    LocaleKeys.menuCaptureArea2: 'Capture Area 2',
+    LocaleKeys.menuScreenCaptureSettings: 'Screen Capture Settings',
+    LocaleKeys.menuOpenUrl: 'Open URL',
+    LocaleKeys.menuOpenFolder: 'Open Folder',
+    LocaleKeys.menuOpenClipboard: 'Open File/URL(s) from Clipboard',
+    LocaleKeys.menuLoadExternalAudio: 'Load External Audio',
+    LocaleKeys.menuReopenCurrentItem: 'Reopen Current/Last Item',
     LocaleKeys.menuClosePlayback: 'Close Playback',
     LocaleKeys.menuPlayback: 'Playback',
     LocaleKeys.menuPreviousItem: 'Previous Item',

@@ -21,6 +21,17 @@ class RuTranslations {
 
     // Меню
     LocaleKeys.menuOpenFile: 'Открыть файл',
+    LocaleKeys.menuTools: 'Инструменты',
+    LocaleKeys.menuBrowserWindow: 'Окно браузера',
+    LocaleKeys.menuCaptureFullScreen: 'Захватить весь экран',
+    LocaleKeys.menuCaptureArea1: 'Захватить область 1',
+    LocaleKeys.menuCaptureArea2: 'Захватить область 2',
+    LocaleKeys.menuScreenCaptureSettings: 'Настройки захвата экрана',
+    LocaleKeys.menuOpenUrl: 'Открыть URL',
+    LocaleKeys.menuOpenFolder: 'Открыть папку',
+    LocaleKeys.menuOpenClipboard: 'Открыть файлы/URL из буфера обмена',
+    LocaleKeys.menuLoadExternalAudio: 'Загрузить внешний аудио',
+    LocaleKeys.menuReopenCurrentItem: 'Открыть текущий/последний элемент',
     LocaleKeys.menuClosePlayback: 'Закрыть воспроизведение',
     LocaleKeys.menuPlayback: 'Воспроизведение',
     LocaleKeys.menuPreviousItem: 'Предыдущий элемент',

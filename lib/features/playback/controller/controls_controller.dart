@@ -1,7 +1,9 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:path/path.dart' as path;
@@ -94,6 +96,92 @@ class ControlsController extends GetxController {
 
   void open() async {
     await _pickFileAndPlay();
+  }
+
+  Future<void> openUrl(String url) async {
+    final uri = Uri.tryParse(url);
+    if (uri == null || uri.scheme.isEmpty) {
+      throw ArgumentError.value(url, 'url', 'Invalid URL');
+    }
+
+    final name = uri.pathSegments.isNotEmpty
+        ? uri.pathSegments.last
+        : uri.host.isNotEmpty
+            ? uri.host
+            : url;
+    final item = VideoOrAudioItem(name, uri.toString());
+    await _loadSourceAndAddToPlaylist(item);
+  }
+
+  Future<void> openFolder() async {
+    final directoryPath = await FilePicker.platform.getDirectoryPath();
+    if (directoryPath == null || directoryPath.isEmpty) return;
+
+    await AlbumController.to.setDefaultAlbum(
+      directoryPath,
+      makeDirectoryPath: false,
+    );
+    await AlbumContentController.to.loadDirectory(directoryPath);
+    final firstMedia = AlbumContentController.to.currentContent
+        .firstWhereOrNull((item) => !item.isDirectory);
+    if (firstMedia == null) return;
+
+    AlbumController.to.updateAlbumCurrentItemToPlay(firstMedia.location);
+    await AlbumController.to.dumpAllAlbumsToStorage();
+    await VideoAndControlController.to.loadVideoFromUrl(
+      VideoOrAudioItem(firstMedia.name, firstMedia.location),
+    );
+    WindowActionsController.to.maximizeWindow();
+  }
+
+  Future<void> openFromClipboard() async {
+    final data = await Clipboard.getData(Clipboard.kTextPlain);
+    final text = data?.text?.trim();
+    if (text == null || text.isEmpty) return;
+
+    final sources = text
+        .split(RegExp(r'[\r\n]+'))
+        .map((line) => line.trim())
+        .where((line) => line.isNotEmpty)
+        .toList();
+
+    final validSources = sources.where((source) {
+      final uri = Uri.tryParse(source);
+      return uri?.scheme.isNotEmpty == true ||
+          FileSystemEntity.isFileSync(source);
+    }).toList();
+    if (validSources.isEmpty) return;
+
+    final firstSource = validSources.first;
+    final uri = Uri.tryParse(firstSource);
+    if (uri?.scheme.isNotEmpty == true) {
+      await openUrl(firstSource);
+    } else {
+      await _openLocalFile(firstSource);
+    }
+
+    for (final source in validSources.skip(1)) {
+      final sourceUri = Uri.tryParse(source);
+      final isUrl = sourceUri?.scheme.isNotEmpty == true;
+      final itemName = isUrl
+          ? (sourceUri!.pathSegments.isNotEmpty
+              ? sourceUri.pathSegments.last
+              : sourceUri.host)
+          : path.basename(source);
+      AlbumContentController.to.addToCurrentPlaylistContent(
+        PlaylistItem(
+          name: itemName,
+          location: source,
+          isDirectory: false,
+        ),
+      );
+    }
+  }
+
+  Future<void> reopenCurrentItem() async {
+    final media = VideoAndControlController.to.currentVideo.value;
+    if (media == null) return;
+    await VideoAndControlController.to.loadVideoFromUrl(media);
   }
 
   void goNextItemInPlaylist() {
@@ -273,35 +361,58 @@ class ControlsController extends GetxController {
       if (file.path == null || file.extension == null) return;
       final filePath = file.path!;
 
-      VideoOrAudioItem srcFile =
-          VideoOrAudioItem(file.name, filePath, size: file.size);
-      await VideoAndControlController.to.loadVideoFromUrl(srcFile);
-      final shouldClear = SettingsController.to.settings.playlistLoadBehavior ==
-          PlaylistLoadBehavior.clearAndReplace;
-      if (shouldClear) {
-        AlbumContentController.to.currentContent.clear();
-      }
-      AlbumContentController.to.addToCurrentPlaylistContent(
-        PlaylistItem(name: file.name, location: filePath, isDirectory: false),
+      await _openLocalFile(filePath, name: file.name, size: file.size);
+    }
+  }
+
+  Future<void> _openLocalFile(
+    String filePath, {
+    String? name,
+    int? size,
+  }) async {
+    final item = VideoOrAudioItem(
+      name ?? path.basename(filePath),
+      filePath,
+      size: size ?? 0,
+    );
+    await _loadSourceAndAddToPlaylist(item);
+  }
+
+  Future<void> _loadSourceAndAddToPlaylist(VideoOrAudioItem item) async {
+    await VideoAndControlController.to.loadVideoFromUrl(item);
+    final shouldClear = SettingsController.to.settings.playlistLoadBehavior ==
+        PlaylistLoadBehavior.clearAndReplace;
+    if (shouldClear) {
+      AlbumContentController.to.currentContent.clear();
+    }
+    AlbumContentController.to.addToCurrentPlaylistContent(
+      PlaylistItem(
+        name: item.name,
+        location: item.location,
+        isDirectory: false,
+      ),
+    );
+    AlbumController.to.updateSelectedAlbumIndex(0);
+    AlbumController.to.updateAlbumCurrentItemToPlay(item.location);
+    await AlbumController.to.dumpAllAlbumsToStorage();
+
+    if (!Uri.parse(item.location).hasScheme) {
+      await AlbumController.to.setDefaultAlbum(
+        item.location,
+        currentItemToPlay: item.location,
       );
-      AlbumController.to.updateSelectedAlbumIndex(0);
-
-      AlbumController.to.updateAlbumCurrentItemToPlay(filePath);
-      await AlbumController.to.dumpAllAlbumsToStorage();
-
-      /// set the default album location
-      await AlbumController.to
-          .setDefaultAlbum(filePath, currentItemToPlay: filePath);
       await AlbumContentController.to.loadSimilarContentInDefaultAlbum(
-          path.basename(filePath), path.dirname(filePath));
-      AlbumContentController.to.updatePlaylistItemDuration(filePath);
+        path.basename(item.location),
+        path.dirname(item.location),
+      );
+      AlbumContentController.to.updatePlaylistItemDuration(item.location);
+    }
 
-      WindowActionsController.to.maximizeWindow();
-      if (_usesNativeBackend) {
-        await NativePlaybackBackendController.to.play();
-      } else {
-        await player.play();
-      }
+    WindowActionsController.to.maximizeWindow();
+    if (_usesNativeBackend) {
+      await NativePlaybackBackendController.to.play();
+    } else {
+      await player.play();
     }
   }
 }

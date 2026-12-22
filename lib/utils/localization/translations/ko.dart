@@ -21,6 +21,17 @@ class KoTranslations {
 
     // Menu
     LocaleKeys.menuOpenFile: '파일 열기',
+    LocaleKeys.menuTools: '도구',
+    LocaleKeys.menuBrowserWindow: '브라우저 창',
+    LocaleKeys.menuCaptureFullScreen: '전체 화면 캡처',
+    LocaleKeys.menuCaptureArea1: '영역 1 캡처',
+    LocaleKeys.menuCaptureArea2: '영역 2 캡처',
+    LocaleKeys.menuScreenCaptureSettings: '화면 캡처 설정',
+    LocaleKeys.menuOpenUrl: 'URL 열기',
+    LocaleKeys.menuOpenFolder: '폴더 열기',
+    LocaleKeys.menuOpenClipboard: '클립보드에서 파일/URL 열기',
+    LocaleKeys.menuLoadExternalAudio: '외부 오디오 불러오기',
+    LocaleKeys.menuReopenCurrentItem: '현재/마지막 항목 다시 열기',
     LocaleKeys.menuClosePlayback: '재생 닫기',
     LocaleKeys.menuPlayback: '재생',
     LocaleKeys.menuPreviousItem: '이전 항목',

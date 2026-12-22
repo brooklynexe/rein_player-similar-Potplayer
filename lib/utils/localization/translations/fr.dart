@@ -21,6 +21,17 @@ class FrTranslations {
 
     // Menu
     LocaleKeys.menuOpenFile: 'Ouvrir un fichier',
+    LocaleKeys.menuTools: 'Outils',
+    LocaleKeys.menuBrowserWindow: 'Fenêtre du navigateur',
+    LocaleKeys.menuCaptureFullScreen: 'Capturer tout l’écran',
+    LocaleKeys.menuCaptureArea1: 'Capturer la zone 1',
+    LocaleKeys.menuCaptureArea2: 'Capturer la zone 2',
+    LocaleKeys.menuScreenCaptureSettings: 'Paramètres de capture',
+    LocaleKeys.menuOpenUrl: 'Ouvrir une URL',
+    LocaleKeys.menuOpenFolder: 'Ouvrir un dossier',
+    LocaleKeys.menuOpenClipboard: 'Ouvrir les fichiers/URL du presse-papiers',
+    LocaleKeys.menuLoadExternalAudio: 'Charger un audio externe',
+    LocaleKeys.menuReopenCurrentItem: 'Rouvrir l’élément actuel/dernier',
     LocaleKeys.menuClosePlayback: 'Fermer la lecture',
     LocaleKeys.menuPlayback: 'Lecture',
     LocaleKeys.menuPreviousItem: 'Élément précédent',

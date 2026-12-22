@@ -23,6 +23,9 @@ import 'package:rein_player/features/settings/views/subtitle_settings_modal.dart
 import 'package:rein_player/features/settings/views/seek_settings_modal.dart';
 import 'package:rein_player/features/settings/views/control_panel_modal.dart';
 import 'package:rein_player/features/settings/views/playback_system_info_dialog.dart';
+import 'package:rein_player/features/settings/views/open_url_dialog.dart';
+import 'package:rein_player/features/settings/views/screen_capture_settings_modal.dart';
+import 'package:rein_player/features/tools/controller/tools_controller.dart';
 import 'package:rein_player/utils/constants/rp_enums.dart';
 import 'package:rein_player/utils/constants/rp_colors.dart';
 import 'package:rein_player/utils/localization/app_languages.dart';
@@ -39,7 +42,83 @@ List<RpMenuItem> get defaultMenuData {
     RpMenuItem(
       text: LocaleKeys.menuOpenFile.tr,
       icon: Icons.file_open,
-      onTap: ControlsController.to.open,
+      subMenuItems: [
+        RpMenuItem(
+          icon: Icons.file_open,
+          text: LocaleKeys.menuOpenFile.tr,
+          onTap: ControlsController.to.open,
+        ),
+        RpMenuItem(
+          icon: Icons.link,
+          text: LocaleKeys.menuOpenUrl.tr,
+          onTap: () {
+            final context = Get.context;
+            if (context != null) {
+              OpenUrlDialog.show(context);
+            }
+          },
+        ),
+        RpMenuItem(
+          icon: Icons.folder_open,
+          text: LocaleKeys.menuOpenFolder.tr,
+          onTap: ControlsController.to.openFolder,
+        ),
+        RpMenuItem(
+          icon: Icons.content_paste,
+          text: LocaleKeys.menuOpenClipboard.tr,
+          onTap: ControlsController.to.openFromClipboard,
+        ),
+        RpMenuItem(
+          icon: Icons.audio_file,
+          text: LocaleKeys.menuLoadExternalAudio.tr,
+          onTap: AudioTrackController.to.loadExternalAudio,
+        ),
+        RpMenuItem(
+          icon: Icons.replay,
+          text: LocaleKeys.menuReopenCurrentItem.tr,
+          onTap: ControlsController.to.reopenCurrentItem,
+        ),
+      ],
+    ),
+
+    /// Tools
+    RpMenuItem(
+      text: LocaleKeys.menuTools.tr,
+      icon: Icons.build,
+      subMenuItems: [
+        RpMenuItem(
+          icon: Icons.language,
+          text: LocaleKeys.menuBrowserWindow.tr,
+          onTap: () {
+            final context = Get.context;
+            if (context != null) {
+              ToolsController.to.openBrowserWindow(context);
+            }
+          },
+        ),
+        RpMenuItem(
+          icon: Icons.photo_camera,
+          text: LocaleKeys.menuCaptureFullScreen.tr,
+          onTap: ToolsController.to.captureFullScreen,
+        ),
+        RpMenuItem(
+          icon: Icons.crop,
+          text: LocaleKeys.menuCaptureArea1.tr,
+          onTap: ToolsController.to.captureArea1,
+        ),
+        RpMenuItem(
+          icon: Icons.crop_square,
+          text: LocaleKeys.menuCaptureArea2.tr,
+          onTap: ToolsController.to.captureArea2,
+        ),
+        RpMenuItem(
+          icon: Icons.settings,
+          text: LocaleKeys.menuScreenCaptureSettings.tr,
+          onTap: () {
+            Get.dialog(const ScreenCaptureSettingsModal());
+          },
+        ),
+      ],
     ),
 
     /// Close Playback

@@ -21,6 +21,17 @@ class EsTranslations {
 
     // Menú
     LocaleKeys.menuOpenFile: 'Abrir archivo',
+    LocaleKeys.menuTools: 'Herramientas',
+    LocaleKeys.menuBrowserWindow: 'Ventana del navegador',
+    LocaleKeys.menuCaptureFullScreen: 'Capturar pantalla completa',
+    LocaleKeys.menuCaptureArea1: 'Capturar área 1',
+    LocaleKeys.menuCaptureArea2: 'Capturar área 2',
+    LocaleKeys.menuScreenCaptureSettings: 'Configuración de captura',
+    LocaleKeys.menuOpenUrl: 'Abrir URL',
+    LocaleKeys.menuOpenFolder: 'Abrir carpeta',
+    LocaleKeys.menuOpenClipboard: 'Abrir archivos/URL del portapapeles',
+    LocaleKeys.menuLoadExternalAudio: 'Cargar audio externo',
+    LocaleKeys.menuReopenCurrentItem: 'Reabrir elemento actual/último',
     LocaleKeys.menuClosePlayback: 'Cerrar reproducción',
     LocaleKeys.menuPlayback: 'Reproducción',
     LocaleKeys.menuPreviousItem: 'Elemento anterior',

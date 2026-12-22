@@ -14,6 +14,15 @@ class Settings {
   double videoContrast;
   double videoSaturation;
   double videoHue;
+  int captureArea1X;
+  int captureArea1Y;
+  int captureArea1Width;
+  int captureArea1Height;
+  int captureArea2X;
+  int captureArea2Y;
+  int captureArea2Width;
+  int captureArea2Height;
+  String captureOutputDirectory;
   AppLanguage language;
 
   Settings({
@@ -27,6 +36,15 @@ class Settings {
     this.videoContrast = 0,
     this.videoSaturation = 0,
     this.videoHue = 0,
+    this.captureArea1X = 0,
+    this.captureArea1Y = 0,
+    this.captureArea1Width = 0,
+    this.captureArea1Height = 0,
+    this.captureArea2X = 0,
+    this.captureArea2Y = 0,
+    this.captureArea2Width = 0,
+    this.captureArea2Height = 0,
+    this.captureOutputDirectory = '',
     this.language = AppLanguage.english,
   });
 
@@ -66,6 +84,24 @@ class Settings {
       videoSaturation:
           (json[RpKeysConstants.videoSaturationKey] as num?)?.toDouble() ?? 0,
       videoHue: (json[RpKeysConstants.videoHueKey] as num?)?.toDouble() ?? 0,
+      captureArea1X:
+          (json[RpKeysConstants.captureArea1XKey] as num?)?.toInt() ?? 0,
+      captureArea1Y:
+          (json[RpKeysConstants.captureArea1YKey] as num?)?.toInt() ?? 0,
+      captureArea1Width:
+          (json[RpKeysConstants.captureArea1WidthKey] as num?)?.toInt() ?? 0,
+      captureArea1Height:
+          (json[RpKeysConstants.captureArea1HeightKey] as num?)?.toInt() ?? 0,
+      captureArea2X:
+          (json[RpKeysConstants.captureArea2XKey] as num?)?.toInt() ?? 0,
+      captureArea2Y:
+          (json[RpKeysConstants.captureArea2YKey] as num?)?.toInt() ?? 0,
+      captureArea2Width:
+          (json[RpKeysConstants.captureArea2WidthKey] as num?)?.toInt() ?? 0,
+      captureArea2Height:
+          (json[RpKeysConstants.captureArea2HeightKey] as num?)?.toInt() ?? 0,
+      captureOutputDirectory:
+          json[RpKeysConstants.captureOutputDirectoryKey] as String? ?? '',
       language:
           AppLanguage.fromCode(json[RpKeysConstants.languageKey] as String?),
     );
@@ -83,6 +119,15 @@ class Settings {
       RpKeysConstants.videoContrastKey: videoContrast,
       RpKeysConstants.videoSaturationKey: videoSaturation,
       RpKeysConstants.videoHueKey: videoHue,
+      RpKeysConstants.captureArea1XKey: captureArea1X,
+      RpKeysConstants.captureArea1YKey: captureArea1Y,
+      RpKeysConstants.captureArea1WidthKey: captureArea1Width,
+      RpKeysConstants.captureArea1HeightKey: captureArea1Height,
+      RpKeysConstants.captureArea2XKey: captureArea2X,
+      RpKeysConstants.captureArea2YKey: captureArea2Y,
+      RpKeysConstants.captureArea2WidthKey: captureArea2Width,
+      RpKeysConstants.captureArea2HeightKey: captureArea2Height,
+      RpKeysConstants.captureOutputDirectoryKey: captureOutputDirectory,
       RpKeysConstants.languageKey: language.code,
     };
   }

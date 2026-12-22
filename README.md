@@ -131,6 +131,18 @@ This release brings powerful new features and significant improvements:
 - Window actions (Always-on-top, minimize, maximize, fullscreen, close)
 - Player controls: Play, Pause, Stop, Open, Next, Previous
 - Drag-and-drop support for files and folders
+- Tools:
+  - Open a URL in the system browser
+  - Capture the full screen or configured areas
+  - Persist capture areas and output directory
+- Screen capture supports X11; Wayland requires a desktop portal
+- Wayland capture uses the XDG Desktop Portal Screenshot API
+- Open media from:
+  - File picker
+  - Folder picker
+  - HTTP/HTTPS/FTP/RTSP/RTMP/MMS URL
+  - Clipboard file paths and URLs
+- Load external audio files with the mpv backend
 - Playlist panel with folder highlighting for current video path
 - Right-click context menu with quick access to settings and features
 - Settings menu with customizable preferences
@@ -168,7 +180,9 @@ sudo apt install \
   gstreamer1.0-libav \
   libvlc5 \
   vlc \
-  xdg-user-dirs
+  xdg-user-dirs \
+  xdg-desktop-portal \
+  xdg-desktop-portal-gtk
 ```
 
 Build-only packages:

@@ -75,4 +75,28 @@ class SettingsController extends GetxController {
     await storage.saveData(RpKeysConstants.settingsKey, settings.toJson());
     update();
   }
+
+  Future<void> updateCaptureSettings({
+    required int area1X,
+    required int area1Y,
+    required int area1Width,
+    required int area1Height,
+    required int area2X,
+    required int area2Y,
+    required int area2Width,
+    required int area2Height,
+    required String outputDirectory,
+  }) async {
+    settings.captureArea1X = area1X;
+    settings.captureArea1Y = area1Y;
+    settings.captureArea1Width = area1Width;
+    settings.captureArea1Height = area1Height;
+    settings.captureArea2X = area2X;
+    settings.captureArea2Y = area2Y;
+    settings.captureArea2Width = area2Width;
+    settings.captureArea2Height = area2Height;
+    settings.captureOutputDirectory = outputDirectory;
+    await storage.saveData(RpKeysConstants.settingsKey, settings.toJson());
+    update();
+  }
 }

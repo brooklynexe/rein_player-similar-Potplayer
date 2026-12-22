@@ -21,6 +21,17 @@ class JaTranslations {
 
     // Menu
     LocaleKeys.menuOpenFile: 'ファイルを開く',
+    LocaleKeys.menuTools: 'ツール',
+    LocaleKeys.menuBrowserWindow: 'ブラウザーウィンドウ',
+    LocaleKeys.menuCaptureFullScreen: '全画面をキャプチャ',
+    LocaleKeys.menuCaptureArea1: '領域 1 をキャプチャ',
+    LocaleKeys.menuCaptureArea2: '領域 2 をキャプチャ',
+    LocaleKeys.menuScreenCaptureSettings: '画面キャプチャ設定',
+    LocaleKeys.menuOpenUrl: 'URL を開く',
+    LocaleKeys.menuOpenFolder: 'フォルダーを開く',
+    LocaleKeys.menuOpenClipboard: 'クリップボードからファイル/URL を開く',
+    LocaleKeys.menuLoadExternalAudio: '外部オーディオを読み込む',
+    LocaleKeys.menuReopenCurrentItem: '現在/最後の項目を再度開く',
     LocaleKeys.menuClosePlayback: '再生を閉じる',
     LocaleKeys.menuPlayback: '再生',
     LocaleKeys.menuPreviousItem: '前の項目',

@@ -21,6 +21,17 @@ class DeTranslations {
 
     // Menü
     LocaleKeys.menuOpenFile: 'Datei öffnen',
+    LocaleKeys.menuTools: 'Werkzeuge',
+    LocaleKeys.menuBrowserWindow: 'Browserfenster',
+    LocaleKeys.menuCaptureFullScreen: 'Gesamten Bildschirm aufnehmen',
+    LocaleKeys.menuCaptureArea1: 'Bereich 1 aufnehmen',
+    LocaleKeys.menuCaptureArea2: 'Bereich 2 aufnehmen',
+    LocaleKeys.menuScreenCaptureSettings: 'Bildschirmaufnahme-Einstellungen',
+    LocaleKeys.menuOpenUrl: 'URL öffnen',
+    LocaleKeys.menuOpenFolder: 'Ordner öffnen',
+    LocaleKeys.menuOpenClipboard: 'Dateien/URLs aus Zwischenablage öffnen',
+    LocaleKeys.menuLoadExternalAudio: 'Externe Audiodatei laden',
+    LocaleKeys.menuReopenCurrentItem: 'Aktuelles/letztes Element erneut öffnen',
     LocaleKeys.menuClosePlayback: 'Wiedergabe schließen',
     LocaleKeys.menuPlayback: 'Wiedergabe',
     LocaleKeys.menuPreviousItem: 'Vorheriges Element',

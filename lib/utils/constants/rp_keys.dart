@@ -47,6 +47,17 @@ class RpKeysConstants {
   /// playback backend
   static const String playbackBackendKey = "playbackBackendKey";
 
+  /// screen capture
+  static const String captureArea1XKey = "captureArea1XKey";
+  static const String captureArea1YKey = "captureArea1YKey";
+  static const String captureArea1WidthKey = "captureArea1WidthKey";
+  static const String captureArea1HeightKey = "captureArea1HeightKey";
+  static const String captureArea2XKey = "captureArea2XKey";
+  static const String captureArea2YKey = "captureArea2YKey";
+  static const String captureArea2WidthKey = "captureArea2WidthKey";
+  static const String captureArea2HeightKey = "captureArea2HeightKey";
+  static const String captureOutputDirectoryKey = "captureOutputDirectoryKey";
+
   /// video processing
   static const String videoBrightnessKey = "videoBrightnessKey";
   static const String videoContrastKey = "videoContrastKey";

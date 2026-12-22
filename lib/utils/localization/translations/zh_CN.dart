@@ -21,6 +21,17 @@ class ZhCnTranslations {
 
     // Menu
     LocaleKeys.menuOpenFile: '打开文件',
+    LocaleKeys.menuTools: '工具',
+    LocaleKeys.menuBrowserWindow: '浏览器窗口',
+    LocaleKeys.menuCaptureFullScreen: '捕获全屏',
+    LocaleKeys.menuCaptureArea1: '捕获区域 1',
+    LocaleKeys.menuCaptureArea2: '捕获区域 2',
+    LocaleKeys.menuScreenCaptureSettings: '屏幕捕获设置',
+    LocaleKeys.menuOpenUrl: '打开 URL',
+    LocaleKeys.menuOpenFolder: '打开文件夹',
+    LocaleKeys.menuOpenClipboard: '从剪贴板打开文件或 URL',
+    LocaleKeys.menuLoadExternalAudio: '加载外部音频',
+    LocaleKeys.menuReopenCurrentItem: '重新打开当前/上一个项目',
     LocaleKeys.menuClosePlayback: '关闭播放',
     LocaleKeys.menuPlayback: '播放',
     LocaleKeys.menuPreviousItem: '上一项',

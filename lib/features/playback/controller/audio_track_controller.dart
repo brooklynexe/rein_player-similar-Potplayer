@@ -1,7 +1,10 @@
 import 'package:get/get.dart';
+import 'package:file_picker/file_picker.dart';
+import 'package:rein_player/core/playback_backend.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:rein_player/common/widgets/rp_snackbar.dart';
 import 'package:rein_player/features/playback/controller/video_and_controls_controller.dart';
+import 'package:rein_player/features/settings/controller/settings_controller.dart';
 import 'package:rein_player/utils/localization/locale_keys.dart';
 import 'package:rein_player/utils/localization/tr_args.dart';
 
@@ -46,9 +49,44 @@ class AudioTrackController extends GetxController {
       );
     } catch (e) {
       RpSnackbar.error(
-        message: LocaleKeys.snackFailedSwitchAudioTrack.trArgsFmt([e.toString()]),
+        message:
+            LocaleKeys.snackFailedSwitchAudioTrack.trArgsFmt([e.toString()]),
       );
     }
+  }
+
+  Future<void> loadExternalAudio() async {
+    if (SettingsController.to.settings.playbackBackend !=
+        PlaybackBackendKind.mpv) {
+      RpSnackbar.warning(
+        message: 'External audio loading requires the mpv playback backend.',
+      );
+      return;
+    }
+
+    final result = await FilePicker.platform.pickFiles(
+      type: FileType.custom,
+      allowedExtensions: [
+        'aac',
+        'ac3',
+        'dts',
+        'flac',
+        'm4a',
+        'mp3',
+        'ogg',
+        'opus',
+        'wav'
+      ],
+      allowMultiple: false,
+    );
+    if (result == null || result.files.single.path == null) return;
+
+    final track = AudioTrack.uri(
+      result.files.single.path!,
+      title: result.files.single.name,
+    );
+    await player.setAudioTrack(track);
+    currentAudioTrack.value = track;
   }
 
   String getAudioTrackDisplayName(AudioTrack track) {
