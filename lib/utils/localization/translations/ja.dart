@@ -21,6 +21,17 @@ class JaTranslations {
 
     // Menu
     LocaleKeys.menuOpenFile: 'ファイルを開く',
+    LocaleKeys.menuClosePlayback: '再生を閉じる',
+    LocaleKeys.menuPlayback: '再生',
+    LocaleKeys.menuPreviousItem: '前の項目',
+    LocaleKeys.menuNextItem: '次の項目',
+    LocaleKeys.menuWindowSize: 'ウィンドウサイズ',
+    LocaleKeys.menuMinimize: '最小化',
+    LocaleKeys.menuMaximizeRestore: '最大化/元に戻す',
+    LocaleKeys.menuFullscreen: 'フルスクリーン',
+    LocaleKeys.menuExitFullscreen: 'フルスクリーンを終了',
+    LocaleKeys.menuControlPanel: 'コントロールパネル',
+    LocaleKeys.menuPlaybackSystemInfo: '再生/システム情報',
     LocaleKeys.menuSubtitles: '字幕',
     LocaleKeys.menuAddSubtitle: '字幕を追加',
     LocaleKeys.menuDisableSubtitle: '字幕を無効にする',

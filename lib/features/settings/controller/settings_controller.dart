@@ -61,4 +61,18 @@ class SettingsController extends GetxController {
     await storage.saveData(RpKeysConstants.settingsKey, settings.toJson());
     update();
   }
+
+  Future<void> updateVideoProcessing({
+    required double brightness,
+    required double contrast,
+    required double saturation,
+    required double hue,
+  }) async {
+    settings.videoBrightness = brightness;
+    settings.videoContrast = contrast;
+    settings.videoSaturation = saturation;
+    settings.videoHue = hue;
+    await storage.saveData(RpKeysConstants.settingsKey, settings.toJson());
+    update();
+  }
 }

@@ -21,6 +21,17 @@ class FrTranslations {
 
     // Menu
     LocaleKeys.menuOpenFile: 'Ouvrir un fichier',
+    LocaleKeys.menuClosePlayback: 'Fermer la lecture',
+    LocaleKeys.menuPlayback: 'Lecture',
+    LocaleKeys.menuPreviousItem: 'Élément précédent',
+    LocaleKeys.menuNextItem: 'Élément suivant',
+    LocaleKeys.menuWindowSize: 'Taille de fenêtre',
+    LocaleKeys.menuMinimize: 'Réduire',
+    LocaleKeys.menuMaximizeRestore: 'Agrandir/Restaurer',
+    LocaleKeys.menuFullscreen: 'Plein écran',
+    LocaleKeys.menuExitFullscreen: 'Quitter le plein écran',
+    LocaleKeys.menuControlPanel: 'Panneau de contrôle',
+    LocaleKeys.menuPlaybackSystemInfo: 'Lecture/Informations système',
     LocaleKeys.menuSubtitles: 'Sous-titres',
     LocaleKeys.menuAddSubtitle: 'Ajouter des sous-titres',
     LocaleKeys.menuDisableSubtitle: 'Désactiver les sous-titres',

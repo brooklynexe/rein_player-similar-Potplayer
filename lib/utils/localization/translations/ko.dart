@@ -21,6 +21,17 @@ class KoTranslations {
 
     // Menu
     LocaleKeys.menuOpenFile: '파일 열기',
+    LocaleKeys.menuClosePlayback: '재생 닫기',
+    LocaleKeys.menuPlayback: '재생',
+    LocaleKeys.menuPreviousItem: '이전 항목',
+    LocaleKeys.menuNextItem: '다음 항목',
+    LocaleKeys.menuWindowSize: '창 크기',
+    LocaleKeys.menuMinimize: '최소화',
+    LocaleKeys.menuMaximizeRestore: '최대화/복원',
+    LocaleKeys.menuFullscreen: '전체 화면',
+    LocaleKeys.menuExitFullscreen: '전체 화면 종료',
+    LocaleKeys.menuControlPanel: '컨트롤 패널',
+    LocaleKeys.menuPlaybackSystemInfo: '재생/시스템 정보',
     LocaleKeys.menuSubtitles: '자막',
     LocaleKeys.menuAddSubtitle: '자막 추가',
     LocaleKeys.menuDisableSubtitle: '자막 끄기',

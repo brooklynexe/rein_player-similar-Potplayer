@@ -21,6 +21,17 @@ class RuTranslations {
 
     // Меню
     LocaleKeys.menuOpenFile: 'Открыть файл',
+    LocaleKeys.menuClosePlayback: 'Закрыть воспроизведение',
+    LocaleKeys.menuPlayback: 'Воспроизведение',
+    LocaleKeys.menuPreviousItem: 'Предыдущий элемент',
+    LocaleKeys.menuNextItem: 'Следующий элемент',
+    LocaleKeys.menuWindowSize: 'Размер окна',
+    LocaleKeys.menuMinimize: 'Свернуть',
+    LocaleKeys.menuMaximizeRestore: 'Развернуть/Восстановить',
+    LocaleKeys.menuFullscreen: 'Полный экран',
+    LocaleKeys.menuExitFullscreen: 'Выйти из полного экрана',
+    LocaleKeys.menuControlPanel: 'Панель управления',
+    LocaleKeys.menuPlaybackSystemInfo: 'Воспроизведение/Системная информация',
     LocaleKeys.menuSubtitles: 'Субтитры',
     LocaleKeys.menuAddSubtitle: 'Добавить субтитры',
     LocaleKeys.menuDisableSubtitle: 'Отключить субтитры',

@@ -21,6 +21,17 @@ class DeTranslations {
 
     // Menü
     LocaleKeys.menuOpenFile: 'Datei öffnen',
+    LocaleKeys.menuClosePlayback: 'Wiedergabe schließen',
+    LocaleKeys.menuPlayback: 'Wiedergabe',
+    LocaleKeys.menuPreviousItem: 'Vorheriges Element',
+    LocaleKeys.menuNextItem: 'Nächstes Element',
+    LocaleKeys.menuWindowSize: 'Fenstergröße',
+    LocaleKeys.menuMinimize: 'Minimieren',
+    LocaleKeys.menuMaximizeRestore: 'Maximieren/Wiederherstellen',
+    LocaleKeys.menuFullscreen: 'Vollbild',
+    LocaleKeys.menuExitFullscreen: 'Vollbild verlassen',
+    LocaleKeys.menuControlPanel: 'Steuerungsbereich',
+    LocaleKeys.menuPlaybackSystemInfo: 'Wiedergabe/Systeminfo',
     LocaleKeys.menuSubtitles: 'Untertitel',
     LocaleKeys.menuAddSubtitle: 'Untertitel hinzufügen',
     LocaleKeys.menuDisableSubtitle: 'Untertitel deaktivieren',

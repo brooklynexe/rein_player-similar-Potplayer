@@ -21,6 +21,17 @@ class EsTranslations {
 
     // Menú
     LocaleKeys.menuOpenFile: 'Abrir archivo',
+    LocaleKeys.menuClosePlayback: 'Cerrar reproducción',
+    LocaleKeys.menuPlayback: 'Reproducción',
+    LocaleKeys.menuPreviousItem: 'Elemento anterior',
+    LocaleKeys.menuNextItem: 'Elemento siguiente',
+    LocaleKeys.menuWindowSize: 'Tamaño de ventana',
+    LocaleKeys.menuMinimize: 'Minimizar',
+    LocaleKeys.menuMaximizeRestore: 'Maximizar/Restaurar',
+    LocaleKeys.menuFullscreen: 'Pantalla completa',
+    LocaleKeys.menuExitFullscreen: 'Salir de pantalla completa',
+    LocaleKeys.menuControlPanel: 'Panel de control',
+    LocaleKeys.menuPlaybackSystemInfo: 'Reproducción/Información del sistema',
     LocaleKeys.menuSubtitles: 'Subtítulos',
     LocaleKeys.menuAddSubtitle: 'Añadir subtítulos',
     LocaleKeys.menuDisableSubtitle: 'Desactivar subtítulos',

@@ -47,6 +47,12 @@ class RpKeysConstants {
   /// playback backend
   static const String playbackBackendKey = "playbackBackendKey";
 
+  /// video processing
+  static const String videoBrightnessKey = "videoBrightnessKey";
+  static const String videoContrastKey = "videoContrastKey";
+  static const String videoSaturationKey = "videoSaturationKey";
+  static const String videoHueKey = "videoHueKey";
+
   /// keyboard bindings
   static const String keyboardBindingsKey = "keyboardBindingsKey";
 

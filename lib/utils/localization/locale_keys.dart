@@ -18,6 +18,17 @@ class LocaleKeys {
 
   // Menu
   static const menuOpenFile = 'menu.openFile';
+  static const menuClosePlayback = 'menu.closePlayback';
+  static const menuPlayback = 'menu.playback';
+  static const menuPreviousItem = 'menu.previousItem';
+  static const menuNextItem = 'menu.nextItem';
+  static const menuWindowSize = 'menu.windowSize';
+  static const menuMinimize = 'menu.minimize';
+  static const menuMaximizeRestore = 'menu.maximizeRestore';
+  static const menuFullscreen = 'menu.fullscreen';
+  static const menuExitFullscreen = 'menu.exitFullscreen';
+  static const menuControlPanel = 'menu.controlPanel';
+  static const menuPlaybackSystemInfo = 'menu.playbackSystemInfo';
   static const menuSubtitles = 'menu.subtitles';
   static const menuAddSubtitle = 'menu.addSubtitle';
   static const menuDisableSubtitle = 'menu.disableSubtitle';

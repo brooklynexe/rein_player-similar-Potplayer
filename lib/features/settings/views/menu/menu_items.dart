@@ -21,6 +21,8 @@ import 'package:rein_player/features/settings/views/keyboard_bindings_modal.dart
 import 'package:rein_player/features/settings/views/about_dialog.dart';
 import 'package:rein_player/features/settings/views/subtitle_settings_modal.dart';
 import 'package:rein_player/features/settings/views/seek_settings_modal.dart';
+import 'package:rein_player/features/settings/views/control_panel_modal.dart';
+import 'package:rein_player/features/settings/views/playback_system_info_dialog.dart';
 import 'package:rein_player/utils/constants/rp_enums.dart';
 import 'package:rein_player/utils/constants/rp_colors.dart';
 import 'package:rein_player/utils/localization/app_languages.dart';
@@ -38,6 +40,43 @@ List<RpMenuItem> get defaultMenuData {
       text: LocaleKeys.menuOpenFile.tr,
       icon: Icons.file_open,
       onTap: ControlsController.to.open,
+    ),
+
+    /// Close Playback
+    RpMenuItem(
+      text: LocaleKeys.menuClosePlayback.tr,
+      icon: Icons.close,
+      onTap: ControlsController.to.stop,
+    ),
+
+    /// Playback
+    RpMenuItem(
+      text: LocaleKeys.menuPlayback.tr,
+      icon: Icons.play_circle_outline,
+      subMenuItems: [
+        RpMenuItem(
+          icon: Icons.play_arrow,
+          text: LocaleKeys.menuPlayPauseVideo.tr,
+          onTap: ControlsController.to.pauseOrPlay,
+        ),
+        RpMenuItem(
+          icon: Icons.skip_previous,
+          text: LocaleKeys.menuPreviousItem.tr,
+          onTap: ControlsController.to.goPreviousItemInPlaylist,
+        ),
+        RpMenuItem(
+          icon: Icons.skip_next,
+          text: LocaleKeys.menuNextItem.tr,
+          onTap: ControlsController.to.goNextItemInPlaylist,
+        ),
+        RpMenuItem(
+          icon: Icons.shuffle,
+          text: LocaleKeys.menuShufflePlaylist.tr,
+          onTap: () {
+            AlbumContentController.to.shufflePlaylistContent();
+          },
+        ),
+      ],
     ),
 
     /// Subtitles
@@ -71,6 +110,34 @@ List<RpMenuItem> get defaultMenuData {
       icon: Icons.audiotrack,
       subMenuItems:
           _buildAudioTrackMenu(availableAudioTracks, currentAudioTrack),
+    ),
+
+    /// Window Size
+    RpMenuItem(
+      text: LocaleKeys.menuWindowSize.tr,
+      icon: Icons.aspect_ratio,
+      subMenuItems: [
+        RpMenuItem(
+          icon: Icons.minimize,
+          text: LocaleKeys.menuMinimize.tr,
+          onTap: WindowActionsController.to.minimizeWindow,
+        ),
+        RpMenuItem(
+          icon: Icons.open_in_full,
+          text: LocaleKeys.menuMaximizeRestore.tr,
+          onTap: WindowActionsController.to.toggleWindowSize,
+        ),
+        RpMenuItem(
+          icon: Icons.fullscreen,
+          text: LocaleKeys.menuFullscreen.tr,
+          onTap: WindowActionsController.to.toggleFullScreenWindow,
+        ),
+        RpMenuItem(
+          icon: Icons.fullscreen_exit,
+          text: LocaleKeys.menuExitFullscreen.tr,
+          onTap: WindowActionsController.to.exitFullscreen,
+        ),
+      ],
     ),
 
     // Preferences submenu
@@ -228,6 +295,24 @@ List<RpMenuItem> get defaultMenuData {
                   .changePlaylistType(PlaylistType.potPlayerPlaylistType),
             ),
           ],
+        ),
+
+        /// Control Panel
+        RpMenuItem(
+          text: LocaleKeys.menuControlPanel.tr,
+          icon: Icons.tune,
+          onTap: () {
+            Get.dialog(const ControlPanelModal());
+          },
+        ),
+
+        /// Playback/System Info
+        RpMenuItem(
+          text: LocaleKeys.menuPlaybackSystemInfo.tr,
+          icon: Icons.info_outline,
+          onTap: () {
+            Get.dialog(const PlaybackSystemInfoDialog());
+          },
         ),
 
         /// Shuffle Playlist

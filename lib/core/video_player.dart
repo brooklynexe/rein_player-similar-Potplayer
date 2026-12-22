@@ -67,7 +67,6 @@ class VideoPlayer {
             await (_player!.platform as dynamic)
                 .setProperty('force-seekable', 'yes');
             await (_player!.platform as dynamic).setProperty('hwdec', 'no');
-
           } catch (fallbackError) {
             //do nothing
           }
@@ -98,5 +97,20 @@ class VideoPlayer {
       //do nothing
       _player = null;
     }
+  }
+
+  Future<void> setProperty(String name, String value) async {
+    final player = _player;
+    if (player == null) {
+      throw Exception('VideoPlayer not initialized');
+    }
+
+    final platform = player.platform;
+    if (platform is NativePlayer) {
+      await platform.setProperty(name, value);
+      return;
+    }
+
+    throw Exception('Video property is not supported by this player platform');
   }
 }

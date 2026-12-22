@@ -10,6 +10,10 @@ class Settings {
   PlaylistLoadBehavior playlistLoadBehavior;
   PlaylistEndBehavior playlistEndBehavior;
   PlaybackBackendKind playbackBackend;
+  double videoBrightness;
+  double videoContrast;
+  double videoSaturation;
+  double videoHue;
   AppLanguage language;
 
   Settings({
@@ -19,6 +23,10 @@ class Settings {
     this.playlistLoadBehavior = PlaylistLoadBehavior.clearAndReplace,
     this.playlistEndBehavior = PlaylistEndBehavior.showHomeScreen,
     this.playbackBackend = PlaybackBackendKind.mpv,
+    this.videoBrightness = 0,
+    this.videoContrast = 0,
+    this.videoSaturation = 0,
+    this.videoHue = 0,
     this.language = AppLanguage.english,
   });
 
@@ -51,6 +59,13 @@ class Settings {
       playlistLoadBehavior: savedPlaylistLoadBehavior,
       playlistEndBehavior: savedPlaylistEndBehavior,
       playbackBackend: savedPlaybackBackend,
+      videoBrightness:
+          (json[RpKeysConstants.videoBrightnessKey] as num?)?.toDouble() ?? 0,
+      videoContrast:
+          (json[RpKeysConstants.videoContrastKey] as num?)?.toDouble() ?? 0,
+      videoSaturation:
+          (json[RpKeysConstants.videoSaturationKey] as num?)?.toDouble() ?? 0,
+      videoHue: (json[RpKeysConstants.videoHueKey] as num?)?.toDouble() ?? 0,
       language:
           AppLanguage.fromCode(json[RpKeysConstants.languageKey] as String?),
     );
@@ -64,6 +79,10 @@ class Settings {
       RpKeysConstants.playlistLoadBehaviorKey: playlistLoadBehavior.name,
       RpKeysConstants.playlistEndBehaviorKey: playlistEndBehavior.name,
       RpKeysConstants.playbackBackendKey: playbackBackend.name,
+      RpKeysConstants.videoBrightnessKey: videoBrightness,
+      RpKeysConstants.videoContrastKey: videoContrast,
+      RpKeysConstants.videoSaturationKey: videoSaturation,
+      RpKeysConstants.videoHueKey: videoHue,
       RpKeysConstants.languageKey: language.code,
     };
   }

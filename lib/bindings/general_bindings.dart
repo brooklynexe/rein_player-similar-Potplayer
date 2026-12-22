@@ -11,6 +11,7 @@ import 'package:rein_player/features/playback/controller/volume_controller.dart'
 import 'package:rein_player/features/playback/controller/playback_speed_controller.dart';
 import 'package:rein_player/features/playback/controller/seek_preview_controller.dart';
 import 'package:rein_player/features/playback/controller/native_playback_backend_controller.dart';
+import 'package:rein_player/features/playback/controller/video_processing_controller.dart';
 import 'package:rein_player/features/player_frame/controller/window_actions_controller.dart';
 import 'package:rein_player/features/player_frame/controller/fullscreen_overlay_controller.dart';
 import 'package:rein_player/features/playlist/controller/album_controller.dart';
@@ -44,6 +45,7 @@ class GeneralBindings extends Bindings {
     Get.put(VolumeController());
     Get.put(PlaybackSpeedController());
     Get.put(NativePlaybackBackendController());
+    Get.put(VideoProcessingController());
     Get.put(SeekPreviewController());
     Get.put(WindowInfoController());
     Get.put(AlbumController());

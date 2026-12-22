@@ -21,6 +21,17 @@ class ZhCnTranslations {
 
     // Menu
     LocaleKeys.menuOpenFile: '打开文件',
+    LocaleKeys.menuClosePlayback: '关闭播放',
+    LocaleKeys.menuPlayback: '播放',
+    LocaleKeys.menuPreviousItem: '上一项',
+    LocaleKeys.menuNextItem: '下一项',
+    LocaleKeys.menuWindowSize: '窗口大小',
+    LocaleKeys.menuMinimize: '最小化',
+    LocaleKeys.menuMaximizeRestore: '最大化/还原',
+    LocaleKeys.menuFullscreen: '全屏',
+    LocaleKeys.menuExitFullscreen: '退出全屏',
+    LocaleKeys.menuControlPanel: '控制面板',
+    LocaleKeys.menuPlaybackSystemInfo: '播放/系统信息',
     LocaleKeys.menuSubtitles: '字幕',
     LocaleKeys.menuAddSubtitle: '添加字幕',
     LocaleKeys.menuDisableSubtitle: '禁用字幕',

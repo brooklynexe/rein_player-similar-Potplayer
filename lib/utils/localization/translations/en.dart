@@ -21,6 +21,17 @@ class EnTranslations {
 
     // Menu
     LocaleKeys.menuOpenFile: 'Open File',
+    LocaleKeys.menuClosePlayback: 'Close Playback',
+    LocaleKeys.menuPlayback: 'Playback',
+    LocaleKeys.menuPreviousItem: 'Previous Item',
+    LocaleKeys.menuNextItem: 'Next Item',
+    LocaleKeys.menuWindowSize: 'Window Size',
+    LocaleKeys.menuMinimize: 'Minimize',
+    LocaleKeys.menuMaximizeRestore: 'Maximize/Restore',
+    LocaleKeys.menuFullscreen: 'Fullscreen',
+    LocaleKeys.menuExitFullscreen: 'Exit Fullscreen',
+    LocaleKeys.menuControlPanel: 'Control Panel',
+    LocaleKeys.menuPlaybackSystemInfo: 'Playback/System Info',
     LocaleKeys.menuSubtitles: 'Subtitles',
     LocaleKeys.menuAddSubtitle: 'Add Subtitle',
     LocaleKeys.menuDisableSubtitle: 'Disable Subtitle',
