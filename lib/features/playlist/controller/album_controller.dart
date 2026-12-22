@@ -2,6 +2,9 @@ import 'package:get/get.dart';
 import 'package:path/path.dart' as path;
 import 'package:rein_player/features/playback/controller/video_and_controls_controller.dart';
 import 'package:rein_player/features/playback/models/video_audio_item.dart';
+import 'package:rein_player/features/playlist/models/playlist_item.dart';
+import 'package:rein_player/features/playlist/controller/remote_playlist_controller.dart';
+import 'package:rein_player/features/playlist/controller/external_playlist_controller.dart';
 import 'package:rein_player/utils/constants/rp_keys.dart';
 import 'package:rein_player/utils/constants/rp_text.dart';
 import 'package:rein_player/utils/helpers/media_helper.dart';
@@ -38,9 +41,28 @@ class AlbumController extends GetxController {
     AlbumContentController.to.currentContent.value = [];
     if (index == 0) {
       await loadDefaultAlbumPlaylistContent();
-    } else {
+    } else if (albums[index].type == AlbumType.remoteFileNavigator) {
+      await RemotePlaylistController.to.loadAlbum(albums[index]);
+    } else if (albums[index].type == AlbumType.externalPlaylist) {
+      await ExternalPlaylistController.to.loadAlbum(albums[index]);
+    } else if (albums[index].type == AlbumType.favoriteItem) {
+      final album = albums[index];
+      AlbumContentController.to.currentContent.value = [
+        PlaylistItem(
+          name: path.basename(album.location),
+          location: album.location,
+          isDirectory: false,
+          type: RpMediaHelper.getPlaylistItemType(album.location),
+        ),
+      ];
+    } else if (albums[index].type == AlbumType.localFileNavigator ||
+        albums[index].type == AlbumType.internalPlaylist ||
+        albums[index].type == AlbumType.favoriteFolder) {
       await AlbumContentController.to.loadDirectory(albums[index].location);
     }
+    AlbumContentController.to.isReadOnly.value =
+        albums[index].type == AlbumType.externalPlaylist ||
+            albums[index].type == AlbumType.remoteFileNavigator;
   }
 
   Future<void> setDefaultAlbum(String filePath,
@@ -71,7 +93,12 @@ class AlbumController extends GetxController {
   Future<void> loadAllAlbumsFromStorage() async {
     List<dynamic> albumJson =
         storage.readData(RpKeysConstants.allAlbumsKey) ?? [];
-    final loadedAlbums = albumJson.map((el) => Album.fromJson(el)).toList();
+    final loadedAlbums = albumJson.map((el) => Album.fromJson(el)).map((album) {
+      if (album.id == RpKeysConstants.defaultAlbumKey) {
+        album.rememberPlaybackPositions = true;
+      }
+      return album;
+    }).toList();
 
     albums([
       if (!(loadedAlbums
@@ -80,6 +107,7 @@ class AlbumController extends GetxController {
           name: RpText.defaultAlbumName,
           location: "",
           id: RpKeysConstants.defaultAlbumKey,
+          rememberPlaybackPositions: true,
         ),
       ...loadedAlbums
     ]);
@@ -123,6 +151,63 @@ class AlbumController extends GetxController {
     } else {
       await AlbumContentController.to.loadDirectory(defaultAlbum.location);
     }
+  }
+
+  Future<void> addCurrentItemToFavorites() async {
+    final current = VideoAndControlController.to.currentVideo.value;
+    if (current == null || current.location.isEmpty) return;
+
+    final favorite = Album(
+      name: current.name,
+      location: current.location,
+      type: AlbumType.favoriteItem,
+      currentItemToPlay: current.location,
+      rememberPlaybackPositions: true,
+    );
+    await _addFavorite(favorite);
+  }
+
+  Future<void> addCurrentFolderToFavorites() async {
+    final current = VideoAndControlController.to.currentVideo.value;
+    if (current == null || current.location.isEmpty) return;
+
+    final folder = path.dirname(current.location);
+    final favorite = Album(
+      name: path.basename(folder),
+      location: folder,
+      type: AlbumType.favoriteFolder,
+      currentItemToPlay: current.location,
+      rememberPlaybackPositions: true,
+    );
+    await _addFavorite(favorite);
+  }
+
+  Future<void> _addFavorite(Album favorite) async {
+    if (albums.any((album) =>
+        album.type == favorite.type && album.location == favorite.location)) {
+      return;
+    }
+
+    albums.add(favorite);
+    await dumpAllAlbumsToStorage();
+  }
+
+  Future<void> renameFavorite(Album favorite, String name) async {
+    final trimmedName = name.trim();
+    if (trimmedName.isEmpty) return;
+
+    final index = albums.indexWhere((album) => album.id == favorite.id);
+    if (index == -1) return;
+
+    albums[index].name = trimmedName;
+    albums.refresh();
+    await dumpAllAlbumsToStorage();
+  }
+
+  bool shouldRememberPlaybackPositions() {
+    final index = selectedAlbumIndex.value;
+    if (index < 0 || index >= albums.length) return true;
+    return albums[index].rememberPlaybackPositions;
   }
 
   Future<void> loadDefaultAlbumPlaylistContent() async {

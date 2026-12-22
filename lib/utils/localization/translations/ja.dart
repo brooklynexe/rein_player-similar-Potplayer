@@ -21,6 +21,10 @@ class JaTranslations {
 
     // Menu
     LocaleKeys.menuOpenFile: 'ファイルを開く',
+    LocaleKeys.menuAlbumFavorites: 'アルバム/お気に入り',
+    LocaleKeys.menuAddCurrentItemToFavorites: '現在の項目をお気に入りに追加',
+    LocaleKeys.menuAddCurrentFolderToFavorites: '現在のフォルダーをお気に入りに追加',
+    LocaleKeys.menuEditFavorites: 'お気に入りを編集',
     LocaleKeys.menuTools: 'ツール',
     LocaleKeys.menuBrowserWindow: 'ブラウザーウィンドウ',
     LocaleKeys.menuCaptureFullScreen: '全画面をキャプチャ',

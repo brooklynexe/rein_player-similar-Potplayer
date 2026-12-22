@@ -58,6 +58,9 @@ class VideoAndControlController extends GetxController {
   // Load saved position for a video
   int? _getSavedPosition(String videoPath) {
     try {
+      if (!AlbumController.to.shouldRememberPlaybackPositions()) {
+        return null;
+      }
       final positions =
           storage.readData<Map>(RpKeysConstants.videoPositionsKey);
       if (positions == null) return null;
@@ -72,6 +75,9 @@ class VideoAndControlController extends GetxController {
   // Save current position to storage
   Future<void> _saveCurrentPosition() async {
     try {
+      if (!AlbumController.to.shouldRememberPlaybackPositions()) {
+        return;
+      }
       final video = currentVideo.value;
       final position = ControlsController.to.videoPosition.value;
 

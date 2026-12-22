@@ -21,6 +21,12 @@ class DeTranslations {
 
     // Menü
     LocaleKeys.menuOpenFile: 'Datei öffnen',
+    LocaleKeys.menuAlbumFavorites: 'Album/Favoriten',
+    LocaleKeys.menuAddCurrentItemToFavorites:
+        'Aktuelles Element zu Favoriten hinzufügen',
+    LocaleKeys.menuAddCurrentFolderToFavorites:
+        'Aktuellen Ordner zu Favoriten hinzufügen',
+    LocaleKeys.menuEditFavorites: 'Favoriten bearbeiten',
     LocaleKeys.menuTools: 'Werkzeuge',
     LocaleKeys.menuBrowserWindow: 'Browserfenster',
     LocaleKeys.menuCaptureFullScreen: 'Gesamten Bildschirm aufnehmen',

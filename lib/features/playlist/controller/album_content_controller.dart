@@ -7,6 +7,7 @@ import 'package:path/path.dart' as path;
 import 'package:rein_player/features/playback/controller/controls_controller.dart';
 import 'package:rein_player/features/playback/controller/video_and_controls_controller.dart';
 import 'package:rein_player/features/playlist/controller/album_controller.dart';
+import 'package:rein_player/features/playlist/controller/remote_playlist_controller.dart';
 import 'package:rein_player/features/playlist/controller/playlist_controller.dart';
 import 'package:rein_player/features/playlist/models/playlist_item.dart';
 import 'package:rein_player/utils/constants/rp_extensions.dart';
@@ -21,6 +22,7 @@ class AlbumContentController extends GetxController {
   final RxList<PlaylistItem> currentContent = <PlaylistItem>[].obs;
   final RxBool isLoading = false.obs;
   final RxBool canNavigateBack = false.obs;
+  final RxBool isReadOnly = false.obs;
 
   final List<String> _navigationStack = [];
 
@@ -42,7 +44,7 @@ class AlbumContentController extends GetxController {
       }
 
       currentContent.value = mediaFiles;
-      
+
       loadDurationsInBackground();
       _initializeNavigationPosition();
     } finally {
@@ -69,7 +71,7 @@ class AlbumContentController extends GetxController {
       selectedIndex.value = -1;
     }
     currentContent.addAll(items);
-    
+
     loadDurationsInBackground();
 
     // Initialize position after adding items
@@ -103,6 +105,23 @@ class AlbumContentController extends GetxController {
   }
 
   void handleItemOnTap(PlaylistItem media) async {
+    if (media.isDirectory &&
+        RemotePlaylistController.to.currentAlbum != null &&
+        Uri.tryParse(media.location)?.hasScheme == true) {
+      await RemotePlaylistController.to.loadRemoteDirectory(media.location);
+      return;
+    }
+
+    if (isReadOnly.value) {
+      if (RemotePlaylistController.to.currentAlbum != null) {
+        await RemotePlaylistController.to.openRemoteItem(media);
+      } else {
+        await VideoAndControlController.to
+            .loadVideoFromUrl(media.toVideoOrAudioItem());
+      }
+      return;
+    }
+
     if (media.isDirectory) {
       loadDirectory(media.location);
     } else if (isMediaFile(media.location)) {
@@ -129,26 +148,26 @@ class AlbumContentController extends GetxController {
       // Create a temporary player instance to extract metadata
       final tempPlayer = Player();
       await tempPlayer.open(Media(filePath));
-      
+
       // Wait for duration to be available (with timeout)
       Duration? duration;
       final completer = Completer<Duration?>();
-      
+
       final subscription = tempPlayer.stream.duration.listen((d) {
         if (d != Duration.zero) {
           completer.complete(d);
         }
       });
-      
+
       // Timeout after 2 seconds
       duration = await completer.future.timeout(
         const Duration(seconds: 2),
         onTimeout: () => null,
       );
-      
+
       subscription.cancel();
       await tempPlayer.dispose();
-      
+
       return duration;
     } catch (e) {
       return null;
@@ -215,7 +234,7 @@ class AlbumContentController extends GetxController {
   Future<void> loadDurationsInBackground() async {
     for (var item in currentContent) {
       if (item.isDirectory || item.duration.value.isNotEmpty) continue;
-      
+
       if (isMediaFile(item.location)) {
         final duration = await _extractVideoDuration(item.location);
         if (duration != null) {
@@ -419,7 +438,7 @@ class AlbumContentController extends GetxController {
 
     if (selectedIndex.value < (currentContent.length - 1)) {
       selectedIndex.value++;
-      lastNavigationIndex.value = selectedIndex.value; 
+      lastNavigationIndex.value = selectedIndex.value;
       isKeyboardNavigating.value = true;
       _scrollToSelected();
       _resetSelectionTimer();

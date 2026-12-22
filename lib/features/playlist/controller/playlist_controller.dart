@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:rein_player/common/widgets/rp_snackbar.dart';
 import 'package:rein_player/features/playback/controller/video_and_controls_controller.dart';
+import 'package:rein_player/core/remote_backend.dart';
 import 'package:rein_player/features/playlist/controller/album_controller.dart';
 import 'package:rein_player/features/playlist/models/album.dart';
 import 'package:rein_player/utils/constants/rp_sizes.dart';
@@ -23,6 +24,23 @@ class PlaylistController extends GetxController {
   /// add playlist
   final playlistNameController = TextEditingController();
   final RxString selectedFolderPath = "".obs;
+  final RxString selectedAlbumName = "".obs;
+  final Rx<AlbumType> selectedAlbumType = AlbumType.internalPlaylist.obs;
+  final RxString remoteProtocol = 'ftp'.obs;
+  final RxString remoteHost = ''.obs;
+  final RxInt remotePort = 21.obs;
+  final RxString remoteUsername = ''.obs;
+  final RxString remotePassword = ''.obs;
+  final RxBool remoteUseSsl = false.obs;
+  final RxBool remotePassive = true.obs;
+  final Rx<ExternalSourceMode> externalSourceMode =
+      ExternalSourceMode.fileSelection.obs;
+  final RxString externalSource = ''.obs;
+  final remoteHostController = TextEditingController();
+  final remoteUsernameController = TextEditingController();
+  final remotePasswordController = TextEditingController();
+  final externalSourceController = TextEditingController();
+  final RxBool rememberPlaybackPositions = false.obs;
   final FocusNode playlistNameFocusNode = FocusNode();
 
   void togglePlaylistWindow() {
@@ -34,17 +52,28 @@ class PlaylistController extends GetxController {
     _resizeWindowForPlaylist(wasOpened);
   }
 
+  Future<void> pickExternalPlaylist() async {
+    final result = await FilePicker.platform.pickFiles(
+      type: FileType.custom,
+      allowedExtensions: ['m3u', 'm3u8', 'pls'],
+      allowMultiple: false,
+    );
+    if (result == null || result.files.single.path == null) return;
+    externalSource.value = result.files.single.path!;
+    externalSourceController.text = externalSource.value;
+  }
+
   Future<void> _resizeWindowForPlaylist(bool wasOpened) async {
     final isMaximized = await windowManager.isMaximized();
-    
+
     // If maximized, don't resize - let the layout handle it
     if (isMaximized) {
       return;
     }
-    
+
     // If not maximized, resize the window
     final currentSize = await windowManager.getSize();
-    
+
     if (wasOpened) {
       // Closing playlist - subtract playlist width
       await windowManager.setSize(Size(
@@ -76,6 +105,80 @@ class PlaylistController extends GetxController {
   Future<void> pickFolder() async {
     String? folderPath = await FilePicker.platform.getDirectoryPath();
     selectedFolderPath.value = folderPath ?? "";
+  }
+
+  Future<void> createAlbum({
+    required String name,
+    required AlbumType type,
+    String folderPath = '',
+  }) async {
+    remoteHost.value = remoteHostController.text.trim();
+    remoteUsername.value = remoteUsernameController.text;
+    remotePassword.value = remotePasswordController.text;
+    externalSource.value = externalSourceController.text.trim();
+    if (name.trim().isEmpty) {
+      RpSnackbar.error(message: LocaleKeys.snackFillAllFields.tr);
+      return;
+    }
+
+    if ((type == AlbumType.internalPlaylist ||
+            type == AlbumType.localFileNavigator) &&
+        (folderPath.isEmpty ||
+            AlbumController.to.albums
+                .any((album) => album.location == folderPath))) {
+      RpSnackbar.error(message: LocaleKeys.snackFillAllFields.tr);
+      return;
+    }
+
+    if (type == AlbumType.remoteFileNavigator && remoteHost.value.isEmpty) {
+      RpSnackbar.error(message: LocaleKeys.snackFillAllFields.tr);
+      return;
+    }
+
+    if (type == AlbumType.externalPlaylist &&
+        externalSourceMode.value != ExternalSourceMode.playedItems &&
+        externalSourceMode.value != ExternalSourceMode.bookmarkedItems &&
+        externalSource.value.isEmpty) {
+      RpSnackbar.error(message: LocaleKeys.snackFillAllFields.tr);
+      return;
+    }
+
+    final albumId = type == AlbumType.remoteFileNavigator
+        ? 'remote-${DateTime.now().microsecondsSinceEpoch}'
+        : '';
+    if (type == AlbumType.remoteFileNavigator &&
+        remotePassword.value.isNotEmpty) {
+      await RemoteBackend().storePassword(
+        albumId,
+        remotePassword.value,
+      );
+    }
+
+    final album = Album(
+      id: albumId.isEmpty ? null : albumId,
+      name: name.trim(),
+      location: (type == AlbumType.internalPlaylist ||
+              type == AlbumType.localFileNavigator)
+          ? folderPath
+          : '',
+      type: type,
+      remoteProtocol: remoteProtocol.value,
+      remoteHost: remoteHost.value,
+      remotePort: remotePort.value,
+      remoteUsername: remoteUsername.value,
+      remoteKeyringAccount: albumId,
+      remoteUseSsl: remoteUseSsl.value,
+      remotePassive: remotePassive.value,
+      externalSource: externalSource.value,
+      externalSourceMode: externalSourceMode.value,
+      rememberPlaybackPositions: rememberPlaybackPositions.value,
+    );
+    AlbumController.to.albums.add(album);
+    await AlbumController.to.dumpAllAlbumsToStorage();
+    await AlbumController.to
+        .updateSelectedAlbumIndex(AlbumController.to.albums.length - 1);
+    clearForm();
+    Get.back();
   }
 
   void createNewPlaylist() async {
@@ -117,12 +220,32 @@ class PlaylistController extends GetxController {
   void clearForm() {
     playlistNameController.clear();
     selectedFolderPath.value = '';
+    selectedAlbumName.value = '';
+    selectedAlbumType.value = AlbumType.internalPlaylist;
+    remoteProtocol.value = 'ftp';
+    remoteHost.value = '';
+    remotePort.value = 21;
+    remoteUsername.value = '';
+    remotePassword.value = '';
+    remoteUseSsl.value = false;
+    remotePassive.value = true;
+    externalSourceMode.value = ExternalSourceMode.fileSelection;
+    externalSource.value = '';
+    remoteHostController.clear();
+    remoteUsernameController.clear();
+    remotePasswordController.clear();
+    externalSourceController.clear();
+    rememberPlaybackPositions.value = false;
   }
 
   @override
   void onClose() {
     playlistNameController.dispose();
     playlistNameFocusNode.dispose();
+    remoteHostController.dispose();
+    remoteUsernameController.dispose();
+    remotePasswordController.dispose();
+    externalSourceController.dispose();
     super.onClose();
   }
 }

@@ -18,6 +18,11 @@ class LocaleKeys {
 
   // Menu
   static const menuOpenFile = 'menu.openFile';
+  static const menuAlbumFavorites = 'menu.albumFavorites';
+  static const menuAddCurrentItemToFavorites = 'menu.addCurrentItemToFavorites';
+  static const menuAddCurrentFolderToFavorites =
+      'menu.addCurrentFolderToFavorites';
+  static const menuEditFavorites = 'menu.editFavorites';
   static const menuTools = 'menu.tools';
   static const menuBrowserWindow = 'menu.browserWindow';
   static const menuCaptureFullScreen = 'menu.captureFullScreen';

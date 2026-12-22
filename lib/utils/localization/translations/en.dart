@@ -21,6 +21,11 @@ class EnTranslations {
 
     // Menu
     LocaleKeys.menuOpenFile: 'Open File',
+    LocaleKeys.menuAlbumFavorites: 'Album/Favorites',
+    LocaleKeys.menuAddCurrentItemToFavorites: 'Add Current Item to Favorites',
+    LocaleKeys.menuAddCurrentFolderToFavorites:
+        'Add Current Folder to Favorites',
+    LocaleKeys.menuEditFavorites: 'Edit Favorites',
     LocaleKeys.menuTools: 'Tools',
     LocaleKeys.menuBrowserWindow: 'Browser Window',
     LocaleKeys.menuCaptureFullScreen: 'Capture Full Screen',

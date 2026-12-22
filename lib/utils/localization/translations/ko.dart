@@ -21,6 +21,10 @@ class KoTranslations {
 
     // Menu
     LocaleKeys.menuOpenFile: '파일 열기',
+    LocaleKeys.menuAlbumFavorites: '앨범/즐겨찾기',
+    LocaleKeys.menuAddCurrentItemToFavorites: '현재 항목을 즐겨찾기에 추가',
+    LocaleKeys.menuAddCurrentFolderToFavorites: '현재 폴더를 즐겨찾기에 추가',
+    LocaleKeys.menuEditFavorites: '즐겨찾기 편집',
     LocaleKeys.menuTools: '도구',
     LocaleKeys.menuBrowserWindow: '브라우저 창',
     LocaleKeys.menuCaptureFullScreen: '전체 화면 캡처',

@@ -21,6 +21,12 @@ class FrTranslations {
 
     // Menu
     LocaleKeys.menuOpenFile: 'Ouvrir un fichier',
+    LocaleKeys.menuAlbumFavorites: 'Album/Favoris',
+    LocaleKeys.menuAddCurrentItemToFavorites:
+        'Ajouter l’élément actuel aux favoris',
+    LocaleKeys.menuAddCurrentFolderToFavorites:
+        'Ajouter le dossier actuel aux favoris',
+    LocaleKeys.menuEditFavorites: 'Modifier les favoris',
     LocaleKeys.menuTools: 'Outils',
     LocaleKeys.menuBrowserWindow: 'Fenêtre du navigateur',
     LocaleKeys.menuCaptureFullScreen: 'Capturer tout l’écran',

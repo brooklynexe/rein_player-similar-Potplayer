@@ -24,6 +24,8 @@ import 'package:rein_player/features/settings/views/seek_settings_modal.dart';
 import 'package:rein_player/features/settings/views/control_panel_modal.dart';
 import 'package:rein_player/features/settings/views/playback_system_info_dialog.dart';
 import 'package:rein_player/features/settings/views/open_url_dialog.dart';
+import 'package:rein_player/features/playlist/controller/album_controller.dart';
+import 'package:rein_player/features/playlist/views/edit_favorites_modal.dart';
 import 'package:rein_player/features/settings/views/screen_capture_settings_modal.dart';
 import 'package:rein_player/features/tools/controller/tools_controller.dart';
 import 'package:rein_player/utils/constants/rp_enums.dart';
@@ -77,6 +79,31 @@ List<RpMenuItem> get defaultMenuData {
           icon: Icons.replay,
           text: LocaleKeys.menuReopenCurrentItem.tr,
           onTap: ControlsController.to.reopenCurrentItem,
+        ),
+      ],
+    ),
+
+    /// Album/Favorites
+    RpMenuItem(
+      text: LocaleKeys.menuAlbumFavorites.tr,
+      icon: Icons.favorite_border,
+      subMenuItems: [
+        RpMenuItem(
+          icon: Icons.add,
+          text: LocaleKeys.menuAddCurrentItemToFavorites.tr,
+          onTap: AlbumController.to.addCurrentItemToFavorites,
+        ),
+        RpMenuItem(
+          icon: Icons.create_new_folder,
+          text: LocaleKeys.menuAddCurrentFolderToFavorites.tr,
+          onTap: AlbumController.to.addCurrentFolderToFavorites,
+        ),
+        RpMenuItem(
+          icon: Icons.edit,
+          text: LocaleKeys.menuEditFavorites.tr,
+          onTap: () {
+            Get.dialog(const EditFavoritesModal());
+          },
         ),
       ],
     ),

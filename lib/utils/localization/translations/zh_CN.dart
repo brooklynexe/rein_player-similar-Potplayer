@@ -21,6 +21,10 @@ class ZhCnTranslations {
 
     // Menu
     LocaleKeys.menuOpenFile: '打开文件',
+    LocaleKeys.menuAlbumFavorites: '专辑/收藏夹',
+    LocaleKeys.menuAddCurrentItemToFavorites: '将当前项目添加到收藏夹',
+    LocaleKeys.menuAddCurrentFolderToFavorites: '将当前文件夹添加到收藏夹',
+    LocaleKeys.menuEditFavorites: '编辑收藏夹',
     LocaleKeys.menuTools: '工具',
     LocaleKeys.menuBrowserWindow: '浏览器窗口',
     LocaleKeys.menuCaptureFullScreen: '捕获全屏',

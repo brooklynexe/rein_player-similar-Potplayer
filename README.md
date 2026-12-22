@@ -143,6 +143,10 @@ This release brings powerful new features and significant improvements:
   - HTTP/HTTPS/FTP/RTSP/RTMP/MMS URL
   - Clipboard file paths and URLs
 - Load external audio files with the mpv backend
+- Album/Favorites:
+  - Add current media item to favorites
+  - Add current folder to favorites
+  - Rename or remove saved favorites
 - Playlist panel with folder highlighting for current video path
 - Right-click context menu with quick access to settings and features
 - Settings menu with customizable preferences

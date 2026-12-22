@@ -21,6 +21,12 @@ class EsTranslations {
 
     // Menú
     LocaleKeys.menuOpenFile: 'Abrir archivo',
+    LocaleKeys.menuAlbumFavorites: 'Álbum/Favoritos',
+    LocaleKeys.menuAddCurrentItemToFavorites:
+        'Añadir elemento actual a favoritos',
+    LocaleKeys.menuAddCurrentFolderToFavorites:
+        'Añadir carpeta actual a favoritos',
+    LocaleKeys.menuEditFavorites: 'Editar favoritos',
     LocaleKeys.menuTools: 'Herramientas',
     LocaleKeys.menuBrowserWindow: 'Ventana del navegador',
     LocaleKeys.menuCaptureFullScreen: 'Capturar pantalla completa',

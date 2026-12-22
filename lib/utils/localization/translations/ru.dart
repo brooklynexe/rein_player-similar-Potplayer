@@ -21,6 +21,12 @@ class RuTranslations {
 
     // Меню
     LocaleKeys.menuOpenFile: 'Открыть файл',
+    LocaleKeys.menuAlbumFavorites: 'Альбом/Избранное',
+    LocaleKeys.menuAddCurrentItemToFavorites:
+        'Добавить текущий элемент в избранное',
+    LocaleKeys.menuAddCurrentFolderToFavorites:
+        'Добавить текущую папку в избранное',
+    LocaleKeys.menuEditFavorites: 'Редактировать избранное',
     LocaleKeys.menuTools: 'Инструменты',
     LocaleKeys.menuBrowserWindow: 'Окно браузера',
     LocaleKeys.menuCaptureFullScreen: 'Захватить весь экран',
