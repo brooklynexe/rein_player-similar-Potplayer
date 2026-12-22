@@ -5,6 +5,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:path/path.dart' as path;
+import 'package:rein_player/core/playback_backend.dart';
+import 'package:rein_player/features/playback/controller/native_playback_backend_controller.dart';
 import 'package:rein_player/features/playback/controller/video_and_controls_controller.dart';
 import 'package:rein_player/features/playback/controller/volume_controller.dart';
 import 'package:rein_player/features/player_frame/controller/window_actions_controller.dart';
@@ -38,26 +40,56 @@ class ControlsController extends GetxController {
   Rx<Duration?> videoPosition = Rx<Duration?>(null);
   Rx<Duration?> videoDuration = Rx<Duration?>(null);
 
+  bool get _usesNativeBackend =>
+      SettingsController.to.settings.playbackBackend != PlaybackBackendKind.mpv;
+
+  Future<void> _seek(Duration position) async {
+    if (_usesNativeBackend) {
+      await NativePlaybackBackendController.to
+          .seek(position.inMilliseconds / 1000);
+    } else {
+      await player.seek(position);
+    }
+  }
+
   void play() async {
     final currentVideoUrl = VideoAndControlController.to.currentVideoUrl;
     if (currentVideoUrl.isEmpty) {
       await _pickFileAndPlay();
+    } else if (_usesNativeBackend) {
+      await NativePlaybackBackendController.to.play();
     } else {
       await player.play();
     }
   }
 
   void pause() async {
-    await player.pause();
+    if (_usesNativeBackend) {
+      await NativePlaybackBackendController.to.pause();
+    } else {
+      await player.pause();
+    }
   }
 
-  void stop() async {
-    await player.stop();
+  Future<void> stop() async {
+    if (_usesNativeBackend) {
+      await NativePlaybackBackendController.to.stop();
+    } else {
+      await player.stop();
+    }
     resetPlayer();
   }
 
   void pauseOrPlay() async {
-    await player.playOrPause();
+    if (_usesNativeBackend) {
+      if (NativePlaybackBackendController.to.isPlaying.value) {
+        await NativePlaybackBackendController.to.pause();
+      } else {
+        await NativePlaybackBackendController.to.play();
+      }
+    } else {
+      await player.playOrPause();
+    }
   }
 
   void open() async {
@@ -79,21 +111,21 @@ class ControlsController extends GetxController {
 
   Duration _calculateSeekTime({required bool isBigSeek}) {
     final seekSettings = SeekSettingsController.to.settings.value;
-    
+
     if (seekSettings.mode == SeekMode.adaptive) {
       // Percentage-based (adaptive)
       final duration = videoDuration.value;
       if (duration == null) {
         return const Duration(seconds: 10);
       }
-      final percentage = isBigSeek 
-          ? seekSettings.bigSeekPercentage 
+      final percentage = isBigSeek
+          ? seekSettings.bigSeekPercentage
           : seekSettings.regularSeekPercentage;
       return Duration(seconds: (duration.inSeconds * percentage).round());
     } else {
       // Fixed seconds
-      final seconds = isBigSeek 
-          ? seekSettings.bigSeekSeconds 
+      final seconds = isBigSeek
+          ? seekSettings.bigSeekSeconds
           : seekSettings.regularSeekSeconds;
       return Duration(seconds: seconds);
     }
@@ -104,14 +136,14 @@ class ControlsController extends GetxController {
     final position = videoPosition.value?.inSeconds ?? 0;
     final seekTo = position - seekTime.inSeconds;
     if (seekTo < 0) return;
-    await player.seek(Duration(seconds: seekTo));
+    await _seek(Duration(seconds: seekTo));
   }
 
   Future<void> seekForward() async {
     final seekTime = _calculateSeekTime(isBigSeek: false);
     final position = videoPosition.value?.inSeconds ?? 0;
     final seekTo = position + seekTime.inSeconds;
-    await player.seek(Duration(seconds: seekTo));
+    await _seek(Duration(seconds: seekTo));
   }
 
   Future<void> bigSeekBackward() async {
@@ -119,14 +151,14 @@ class ControlsController extends GetxController {
     final position = videoPosition.value?.inSeconds ?? 0;
     final seekTo = position - seekTime.inSeconds;
     if (seekTo < 0) return;
-    await player.seek(Duration(seconds: seekTo));
+    await _seek(Duration(seconds: seekTo));
   }
 
   Future<void> bigSeekForward() async {
     final seekTime = _calculateSeekTime(isBigSeek: true);
     final position = videoPosition.value?.inSeconds ?? 0;
     final seekTo = position + seekTime.inSeconds;
-    await player.seek(Duration(seconds: seekTo));
+    await _seek(Duration(seconds: seekTo));
   }
 
   String getFormattedTotalDuration() {
@@ -152,7 +184,7 @@ class ControlsController extends GetxController {
     final seekPosition =
         Duration(seconds: (progress * duration.inSeconds).toInt());
 
-    await player.seek(seekPosition);
+    await _seek(seekPosition);
     isProgressIndicatorOnDrag.value = false;
   }
 
@@ -167,7 +199,7 @@ class ControlsController extends GetxController {
       final duration = ControlsController.to.videoDuration.value!;
       final seekPosition =
           Duration(seconds: (newProgress * duration.inSeconds).toInt());
-      await player.seek(seekPosition);
+      await _seek(seekPosition);
     }
   }
 
@@ -196,15 +228,18 @@ class ControlsController extends GetxController {
     if (delayUiUpdate) {
       _seekDebounceTimer?.cancel();
       _seekDebounceTimer = Timer(const Duration(milliseconds: 300), () async {
-        await player.seek(seekPosition);
+        await _seek(seekPosition);
       });
     } else {
       _seekDebounceTimer?.cancel();
-      await player.seek(seekPosition);
+      await _seek(seekPosition);
     }
   }
 
   void resetPlayer() {
+    if (_usesNativeBackend) {
+      unawaited(NativePlaybackBackendController.to.stop());
+    }
     videoDuration.value = null;
     videoPosition.value = null;
     currentVideoProgress.value = 0;
@@ -240,9 +275,9 @@ class ControlsController extends GetxController {
 
       VideoOrAudioItem srcFile =
           VideoOrAudioItem(file.name, filePath, size: file.size);
-      VideoAndControlController.to.loadVideoFromUrl(srcFile);
-      final shouldClear = SettingsController.to.settings.playlistLoadBehavior == 
-                          PlaylistLoadBehavior.clearAndReplace;
+      await VideoAndControlController.to.loadVideoFromUrl(srcFile);
+      final shouldClear = SettingsController.to.settings.playlistLoadBehavior ==
+          PlaylistLoadBehavior.clearAndReplace;
       if (shouldClear) {
         AlbumContentController.to.currentContent.clear();
       }
@@ -262,7 +297,11 @@ class ControlsController extends GetxController {
       AlbumContentController.to.updatePlaylistItemDuration(filePath);
 
       WindowActionsController.to.maximizeWindow();
-      await player.play();
+      if (_usesNativeBackend) {
+        await NativePlaybackBackendController.to.play();
+      } else {
+        await player.play();
+      }
     }
   }
 }

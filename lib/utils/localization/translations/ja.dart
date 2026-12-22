@@ -36,6 +36,7 @@ class JaTranslations {
     LocaleKeys.menuShowHomeScreen: 'ホーム画面を表示',
     LocaleKeys.menuShutdownApplication: 'アプリケーションを終了',
     LocaleKeys.menuLanguage: '言語',
+    LocaleKeys.menuPlaybackBackend: '再生バックエンド',
     LocaleKeys.menuPlaylist: 'プレイリスト',
     LocaleKeys.menuPlaylistType: 'プレイリスト形式',
     LocaleKeys.menuDefault: 'デフォルト',
@@ -71,8 +72,7 @@ class JaTranslations {
     LocaleKeys.dialogClearAllSegmentsMessage:
         'この動画のすべての A-B ループセグメントが削除されます。この操作は取り消せません。',
     LocaleKeys.dialogDeleteFileTitle: 'ファイルを削除',
-    LocaleKeys.dialogDeleteFileMessage:
-        '"%s" をディスクから完全に削除してもよろしいですか？',
+    LocaleKeys.dialogDeleteFileMessage: '"%s" をディスクから完全に削除してもよろしいですか？',
 
     // Snackbars
     LocaleKeys.snackPlaylistShuffled: 'プレイリストをシャッフルしました',
@@ -179,8 +179,7 @@ class JaTranslations {
     LocaleKeys.subtitleDown: '下',
     LocaleKeys.subtitleLeft: '左',
     LocaleKeys.subtitleRight: '右',
-    LocaleKeys.subtitleVerticalHorizontal:
-        '垂直: %1\$spx  |  水平: %2\$spx',
+    LocaleKeys.subtitleVerticalHorizontal: '垂直: %1\$spx  |  水平: %2\$spx',
     LocaleKeys.subtitleTextAlignment: 'テキスト配置',
     LocaleKeys.subtitleTextColor: 'テキストの色',
     LocaleKeys.subtitleText: 'テキスト',
@@ -249,7 +248,8 @@ class JaTranslations {
     LocaleKeys.abLoopExportPBF: 'PBF を書き出し',
     LocaleKeys.abLoopClearAll: 'すべてクリア',
     LocaleKeys.abLoopEmptyTitle: 'A-B ループセグメントがまだありません',
-    LocaleKeys.abLoopEmptyHint: 'Ctrl+L を押すか「新しいセグメント」をクリックして\nセグメントを設定して追加してください',
+    LocaleKeys.abLoopEmptyHint:
+        'Ctrl+L を押すか「新しいセグメント」をクリックして\nセグメントを設定して追加してください',
     LocaleKeys.abLoopKeyNew: '新規',
     LocaleKeys.abLoopKeyToggle: '切替',
     LocaleKeys.abLoopKeyPrev: '前',

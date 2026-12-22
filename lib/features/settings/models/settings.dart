@@ -1,6 +1,7 @@
 import 'package:rein_player/utils/constants/rp_enums.dart';
 import 'package:rein_player/utils/constants/rp_keys.dart';
 import 'package:rein_player/utils/localization/app_languages.dart';
+import 'package:rein_player/core/playback_backend.dart';
 
 class Settings {
   bool isSubtitleEnabled;
@@ -8,6 +9,7 @@ class Settings {
   DoubleClickAction doubleClickAction;
   PlaylistLoadBehavior playlistLoadBehavior;
   PlaylistEndBehavior playlistEndBehavior;
+  PlaybackBackendKind playbackBackend;
   AppLanguage language;
 
   Settings({
@@ -16,6 +18,7 @@ class Settings {
     this.doubleClickAction = DoubleClickAction.toggleWindowSize,
     this.playlistLoadBehavior = PlaylistLoadBehavior.clearAndReplace,
     this.playlistEndBehavior = PlaylistEndBehavior.showHomeScreen,
+    this.playbackBackend = PlaybackBackendKind.mpv,
     this.language = AppLanguage.english,
   });
 
@@ -28,13 +31,17 @@ class Settings {
         json[RpKeysConstants.doubleClickActionKey] ??
             DoubleClickAction.toggleWindowSize.name);
 
-    PlaylistLoadBehavior savedPlaylistLoadBehavior = PlaylistLoadBehavior.values.byName(
-        json[RpKeysConstants.playlistLoadBehaviorKey] ??
+    PlaylistLoadBehavior savedPlaylistLoadBehavior = PlaylistLoadBehavior.values
+        .byName(json[RpKeysConstants.playlistLoadBehaviorKey] ??
             PlaylistLoadBehavior.clearAndReplace.name);
 
-    PlaylistEndBehavior savedPlaylistEndBehavior = PlaylistEndBehavior.values.byName(
-        json[RpKeysConstants.playlistEndBehaviorKey] ??
+    PlaylistEndBehavior savedPlaylistEndBehavior = PlaylistEndBehavior.values
+        .byName(json[RpKeysConstants.playlistEndBehaviorKey] ??
             PlaylistEndBehavior.showHomeScreen.name);
+
+    PlaybackBackendKind savedPlaybackBackend = PlaybackBackendKind.values
+        .byName(json[RpKeysConstants.playbackBackendKey] ??
+            PlaybackBackendKind.mpv.name);
 
     return Settings(
       isSubtitleEnabled:
@@ -43,7 +50,9 @@ class Settings {
       doubleClickAction: savedDoubleClickAction,
       playlistLoadBehavior: savedPlaylistLoadBehavior,
       playlistEndBehavior: savedPlaylistEndBehavior,
-      language: AppLanguage.fromCode(json[RpKeysConstants.languageKey] as String?),
+      playbackBackend: savedPlaybackBackend,
+      language:
+          AppLanguage.fromCode(json[RpKeysConstants.languageKey] as String?),
     );
   }
 
@@ -54,6 +63,7 @@ class Settings {
       RpKeysConstants.doubleClickActionKey: doubleClickAction.name,
       RpKeysConstants.playlistLoadBehaviorKey: playlistLoadBehavior.name,
       RpKeysConstants.playlistEndBehaviorKey: playlistEndBehavior.name,
+      RpKeysConstants.playbackBackendKey: playbackBackend.name,
       RpKeysConstants.languageKey: language.code,
     };
   }

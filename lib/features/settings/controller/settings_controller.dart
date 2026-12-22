@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:rein_player/core/playback_backend.dart';
 import 'package:rein_player/features/settings/models/settings.dart';
 import 'package:rein_player/utils/constants/rp_enums.dart';
 import 'package:rein_player/utils/local_storage/rp_local_storage.dart';
@@ -51,6 +52,12 @@ class SettingsController extends GetxController {
 
   Future<void> updatePlaylistEndBehavior(PlaylistEndBehavior behavior) async {
     settings.playlistEndBehavior = behavior;
+    await storage.saveData(RpKeysConstants.settingsKey, settings.toJson());
+    update();
+  }
+
+  Future<void> updatePlaybackBackend(PlaybackBackendKind backend) async {
+    settings.playbackBackend = backend;
     await storage.saveData(RpKeysConstants.settingsKey, settings.toJson());
     update();
   }

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_context_menu/flutter_context_menu.dart';
 import 'package:get/get.dart';
 import 'package:media_kit_video/media_kit_video.dart';
+import 'package:rein_player/core/playback_backend.dart';
 import 'package:rein_player/features/playback/controller/controls_controller.dart';
 import 'package:rein_player/features/playback/controller/video_and_controls_controller.dart';
 import 'package:rein_player/features/playback/controller/volume_controller.dart';
@@ -13,6 +14,7 @@ import 'package:rein_player/features/settings/controller/menu_controller.dart';
 import 'package:rein_player/features/settings/controller/settings_controller.dart';
 import 'package:rein_player/features/settings/controller/subtitle_styling_controller.dart';
 import 'package:rein_player/features/playback/views/playback_speed_overlay.dart';
+import 'package:rein_player/features/playback/views/native_backend_video.dart';
 import 'package:rein_player/features/playback/views/bookmark_overlay.dart';
 import 'package:rein_player/features/playback/views/ab_loop_overlay.dart';
 import 'package:rein_player/features/settings/views/menu/menu_items.dart';
@@ -47,9 +49,11 @@ class RpVideoScreen extends StatelessWidget {
                         NavigationContextController.to.switchToPlayer();
                       },
                       onDoubleTap: () {
-                        final doubleClickAction = SettingsController.to.settings.doubleClickAction;
-                        
-                        if (doubleClickAction == DoubleClickAction.toggleWindowSize) {
+                        final doubleClickAction =
+                            SettingsController.to.settings.doubleClickAction;
+
+                        if (doubleClickAction ==
+                            DoubleClickAction.toggleWindowSize) {
                           WindowActionsController.to.toggleWindowSize();
                         } else {
                           ControlsController.to.pauseOrPlay();
@@ -64,6 +68,12 @@ class RpVideoScreen extends StatelessWidget {
                         if (VideoAndControlController
                             .to.currentVideoUrl.isEmpty) {
                           return const RpNoMediaPlaceholder();
+                        }
+
+                        final playbackBackend =
+                            SettingsController.to.settings.playbackBackend;
+                        if (playbackBackend != PlaybackBackendKind.mpv) {
+                          return const NativeBackendVideo();
                         }
 
                         // Get subtitle styling controller

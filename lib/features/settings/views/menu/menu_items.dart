@@ -2,12 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_context_menu/flutter_context_menu.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:get/get.dart';
+import 'package:rein_player/core/playback_backend.dart';
 import 'package:rein_player/common/widgets/rp_snackbar.dart';
 import 'package:rein_player/features/playback/controller/audio_track_controller.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:rein_player/features/playback/controller/ab_loop_controller.dart';
 import 'package:rein_player/features/playback/controller/bookmark_controller.dart';
 import 'package:rein_player/features/playback/controller/controls_controller.dart';
+import 'package:rein_player/features/playback/controller/native_playback_backend_controller.dart';
 import 'package:rein_player/features/playback/controller/playlist_type_controller.dart';
 import 'package:rein_player/features/playback/controller/subtitle_controller.dart';
 import 'package:rein_player/features/playback/controller/video_and_controls_controller.dart';
@@ -88,8 +90,8 @@ List<RpMenuItem> get defaultMenuData {
           icon: Icons.mouse,
           subMenuItems: [
             RpMenuItem(
-              icon: SettingsController.to.settings.doubleClickAction == 
-                    DoubleClickAction.toggleWindowSize
+              icon: SettingsController.to.settings.doubleClickAction ==
+                      DoubleClickAction.toggleWindowSize
                   ? Icons.check
                   : null,
               text: LocaleKeys.menuMaximizeMinimizeWindow.tr,
@@ -100,8 +102,8 @@ List<RpMenuItem> get defaultMenuData {
               },
             ),
             RpMenuItem(
-              icon: SettingsController.to.settings.doubleClickAction == 
-                    DoubleClickAction.playPause
+              icon: SettingsController.to.settings.doubleClickAction ==
+                      DoubleClickAction.playPause
                   ? Icons.check
                   : null,
               text: LocaleKeys.menuPlayPauseVideo.tr,
@@ -128,6 +130,27 @@ List<RpMenuItem> get defaultMenuData {
           ],
         ),
         RpMenuItem(
+          text: LocaleKeys.menuPlaybackBackend.tr,
+          icon: Icons.memory,
+          subMenuItems: [
+            for (final backend in PlaybackBackendKind.values)
+              RpMenuItem(
+                icon: SettingsController.to.settings.playbackBackend == backend
+                    ? Icons.check
+                    : null,
+                text: _playbackBackendName(backend),
+                onTap: () async {
+                  if (SettingsController.to.settings.playbackBackend !=
+                      backend) {
+                    await ControlsController.to.stop();
+                  }
+                  await SettingsController.to.updatePlaybackBackend(backend);
+                  await NativePlaybackBackendController.to.setBackend(backend);
+                },
+              ),
+          ],
+        ),
+        RpMenuItem(
           icon: Icons.fast_forward,
           text: LocaleKeys.menuSeekIntervals.tr,
           onTap: () {
@@ -142,8 +165,8 @@ List<RpMenuItem> get defaultMenuData {
           icon: Icons.playlist_remove,
           subMenuItems: [
             RpMenuItem(
-              icon: SettingsController.to.settings.playlistEndBehavior == 
-                    PlaylistEndBehavior.showHomeScreen
+              icon: SettingsController.to.settings.playlistEndBehavior ==
+                      PlaylistEndBehavior.showHomeScreen
                   ? Icons.check
                   : null,
               text: LocaleKeys.menuShowHomeScreen.tr,
@@ -158,8 +181,8 @@ List<RpMenuItem> get defaultMenuData {
               },
             ),
             RpMenuItem(
-              icon: SettingsController.to.settings.playlistEndBehavior == 
-                    PlaylistEndBehavior.shutdown
+              icon: SettingsController.to.settings.playlistEndBehavior ==
+                      PlaylistEndBehavior.shutdown
                   ? Icons.check
                   : null,
               text: LocaleKeys.menuShutdownApplication.tr,
@@ -226,8 +249,8 @@ List<RpMenuItem> get defaultMenuData {
           icon: Icons.playlist_add,
           subMenuItems: [
             RpMenuItem(
-              icon: SettingsController.to.settings.playlistLoadBehavior == 
-                    PlaylistLoadBehavior.clearAndReplace
+              icon: SettingsController.to.settings.playlistLoadBehavior ==
+                      PlaylistLoadBehavior.clearAndReplace
                   ? Icons.check
                   : null,
               text: LocaleKeys.menuClearAndReplacePlaylist.tr,
@@ -242,8 +265,8 @@ List<RpMenuItem> get defaultMenuData {
               },
             ),
             RpMenuItem(
-              icon: SettingsController.to.settings.playlistLoadBehavior == 
-                    PlaylistLoadBehavior.appendToExisting
+              icon: SettingsController.to.settings.playlistLoadBehavior ==
+                      PlaylistLoadBehavior.appendToExisting
                   ? Icons.check
                   : null,
               text: LocaleKeys.menuAppendToExistingPlaylist.tr,
@@ -391,7 +414,8 @@ List<RpMenuItem> get defaultMenuData {
               allowedExtensions: ['pbf'],
             );
             if (result != null && result.files.single.path != null) {
-              await ABLoopController.to.importFromPBF(result.files.single.path!);
+              await ABLoopController.to
+                  .importFromPBF(result.files.single.path!);
             }
           },
         ),
@@ -467,6 +491,17 @@ List<RpMenuItem> get defaultMenuData {
       },
     ),
   ];
+}
+
+String _playbackBackendName(PlaybackBackendKind backend) {
+  switch (backend) {
+    case PlaybackBackendKind.mpv:
+      return 'mpv';
+    case PlaybackBackendKind.gstreamer:
+      return 'GStreamer';
+    case PlaybackBackendKind.vlc:
+      return 'VLC';
+  }
 }
 
 List<RpMenuItem> _buildAudioTrackMenu(

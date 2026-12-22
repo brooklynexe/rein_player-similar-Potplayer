@@ -44,11 +44,15 @@ class RpKeysConstants {
   static const String regularSeekSecondsKey = "regularSeekSecondsKey";
   static const String bigSeekSecondsKey = "bigSeekSecondsKey";
 
+  /// playback backend
+  static const String playbackBackendKey = "playbackBackendKey";
+
   /// keyboard bindings
   static const String keyboardBindingsKey = "keyboardBindingsKey";
 
   /// keyboard shortcuts enabled
-  static const String keyboardShortcutsEnabledKey = "keyboardShortcutsEnabledKey";
+  static const String keyboardShortcutsEnabledKey =
+      "keyboardShortcutsEnabledKey";
 
   /// video playback positions
   static const String videoPositionsKey = "videoPositionsKey";

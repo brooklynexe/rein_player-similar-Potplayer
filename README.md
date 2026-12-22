@@ -85,6 +85,10 @@ This release brings powerful new features and significant improvements:
 ### 🖥️ Player
 
 - Modern, intuitive UI with right-click context menu
+- Selectable Linux playback backend:
+  - `mpv` (default)
+  - `GStreamer`
+  - `VLC`
 - Supports all FFmpeg-compatible video formats ([see full list](https://www.ffmpeg.org/general.html#Video-Codecs))
 - Context-aware keyboard shortcuts - Arrow keys dynamically control volume/seeking (player mode) or navigate playlist (playlist mode) based on focus
 - Customizable keyboard shortcuts with visual configuration interface:
@@ -146,6 +150,38 @@ This release brings powerful new features and significant improvements:
 - Configurable double-click behavior:
   - Maximize/Minimize window (default)
   - Play/Pause video (PotPlayer style)
+
+#### Linux playback backend dependencies
+
+Runtime packages for the `.deb` build:
+
+```bash
+sudo apt install \
+  libgtk-3-0 \
+  libmpv2 \
+  libgstreamer1.0-0 \
+  libgstreamer-plugins-base1.0-0 \
+  gstreamer1.0-plugins-base \
+  gstreamer1.0-plugins-good \
+  gstreamer1.0-plugins-bad \
+  gstreamer1.0-plugins-ugly \
+  gstreamer1.0-libav \
+  libvlc5 \
+  vlc \
+  xdg-user-dirs
+```
+
+Build-only packages:
+
+```bash
+sudo apt install \
+  ninja-build \
+  libgtk-3-dev \
+  libmpv-dev \
+  libgstreamer1.0-dev \
+  libgstreamer-plugins-base1.0-dev \
+  libvlc-dev
+```
 
 ---
 

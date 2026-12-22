@@ -36,6 +36,7 @@ class EnTranslations {
     LocaleKeys.menuShowHomeScreen: 'Show Home Screen',
     LocaleKeys.menuShutdownApplication: 'Shutdown Application',
     LocaleKeys.menuLanguage: 'Language',
+    LocaleKeys.menuPlaybackBackend: 'Playback Backend',
     LocaleKeys.menuPlaylist: 'Playlist',
     LocaleKeys.menuPlaylistType: 'Playlist Type',
     LocaleKeys.menuDefault: 'Default',
@@ -51,7 +52,8 @@ class EnTranslations {
     LocaleKeys.menuPreviousBookmark: 'Previous Bookmark',
     LocaleKeys.menuClearAllBookmarks: 'Clear All Bookmarks',
     LocaleKeys.menuAbLoopSegments: 'A-B Loop Segments',
-    LocaleKeys.menuAddSegmentAtCurrentPosition: 'Add Segment at Current Position',
+    LocaleKeys.menuAddSegmentAtCurrentPosition:
+        'Add Segment at Current Position',
     LocaleKeys.menuShowSegments: 'Show Segments',
     LocaleKeys.menuStartStopABLoopPlayback: 'Start/Stop A-B Loop Playback',
     LocaleKeys.menuNextSegment: 'Next Segment',
@@ -78,11 +80,13 @@ class EnTranslations {
     LocaleKeys.snackPlaylistShuffled: 'Playlist Shuffled',
     LocaleKeys.snackPlaylistShuffledMsg: 'Playlist order has been randomized',
     LocaleKeys.snackPlaylistEndBehaviorUpdated: 'Playlist End Behavior Updated',
-    LocaleKeys.snackPlaylistEndHomeMsg: 'Will show home screen when playlist ends',
+    LocaleKeys.snackPlaylistEndHomeMsg:
+        'Will show home screen when playlist ends',
     LocaleKeys.snackPlaylistEndShutdownMsg: 'Will shutdown when playlist ends',
     LocaleKeys.snackPlaylistBehaviorUpdated: 'Playlist Behavior Updated',
     LocaleKeys.snackPlaylistLoadClearMsg: 'New files will clear the playlist',
-    LocaleKeys.snackPlaylistLoadAppendMsg: 'New files will be added to playlist',
+    LocaleKeys.snackPlaylistLoadAppendMsg:
+        'New files will be added to playlist',
     LocaleKeys.snackBookmarkAdded: 'Bookmark Added',
     LocaleKeys.snackBookmarkAddedMsg: 'Bookmark saved at %s',
     LocaleKeys.snackFailedAddBookmark: 'Failed to add bookmark',
@@ -141,7 +145,8 @@ class EnTranslations {
     LocaleKeys.snackAlreadyAdded: 'Already Added',
     LocaleKeys.snackAlreadyAddedMsg: 'This album is already in your playlist',
     LocaleKeys.snackPlaylistCreated: 'Playlist Created',
-    LocaleKeys.snackPlaylistCreatedMsg: 'New playlist has been added successfully',
+    LocaleKeys.snackPlaylistCreatedMsg:
+        'New playlist has been added successfully',
     LocaleKeys.snackFailedDeleteFile: 'Failed to delete file',
     LocaleKeys.snackDeleted: 'Deleted',
     LocaleKeys.snackDeletedAndSkipped: 'File deleted and skipped to next',
@@ -162,7 +167,8 @@ class EnTranslations {
     LocaleKeys.seekRegularSeek: 'Regular Seek',
     LocaleKeys.seekBigSeek: 'Big Seek',
     LocaleKeys.seekAdaptive: 'Adaptive (Percentage-based)',
-    LocaleKeys.seekAdaptiveDesc: 'Seek based on video duration (e.g., 1% or 5%)',
+    LocaleKeys.seekAdaptiveDesc:
+        'Seek based on video duration (e.g., 1% or 5%)',
     LocaleKeys.seekFixed: 'Fixed (Seconds-based)',
     LocaleKeys.seekFixedDesc: 'Seek fixed number of seconds (e.g., 5s or 30s)',
     LocaleKeys.seekRangePercentSmall: 'Range: 0.5% - 10%',

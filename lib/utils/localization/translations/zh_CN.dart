@@ -36,6 +36,7 @@ class ZhCnTranslations {
     LocaleKeys.menuShowHomeScreen: '显示主界面',
     LocaleKeys.menuShutdownApplication: '关闭应用程序',
     LocaleKeys.menuLanguage: '语言',
+    LocaleKeys.menuPlaybackBackend: '播放后端',
     LocaleKeys.menuPlaylist: '播放列表',
     LocaleKeys.menuPlaylistType: '播放列表类型',
     LocaleKeys.menuDefault: '默认',
@@ -65,14 +66,11 @@ class ZhCnTranslations {
 
     // Dialogs
     LocaleKeys.dialogClearAllBookmarksTitle: '清除所有书签？',
-    LocaleKeys.dialogClearAllBookmarksMessage:
-        '这将删除该视频的所有书签。此操作无法撤销。',
+    LocaleKeys.dialogClearAllBookmarksMessage: '这将删除该视频的所有书签。此操作无法撤销。',
     LocaleKeys.dialogClearAllSegmentsTitle: '清除所有片段？',
-    LocaleKeys.dialogClearAllSegmentsMessage:
-        '这将删除该视频的所有 A-B 循环片段。此操作无法撤销。',
+    LocaleKeys.dialogClearAllSegmentsMessage: '这将删除该视频的所有 A-B 循环片段。此操作无法撤销。',
     LocaleKeys.dialogDeleteFileTitle: '删除文件',
-    LocaleKeys.dialogDeleteFileMessage:
-        '确定要从磁盘永久删除"%s"吗？',
+    LocaleKeys.dialogDeleteFileMessage: '确定要从磁盘永久删除"%s"吗？',
 
     // Snackbars
     LocaleKeys.snackPlaylistShuffled: '播放列表已随机化',
@@ -179,8 +177,7 @@ class ZhCnTranslations {
     LocaleKeys.subtitleDown: '下',
     LocaleKeys.subtitleLeft: '左',
     LocaleKeys.subtitleRight: '右',
-    LocaleKeys.subtitleVerticalHorizontal:
-        '垂直：%1\$spx  |  水平：%2\$spx',
+    LocaleKeys.subtitleVerticalHorizontal: '垂直：%1\$spx  |  水平：%2\$spx',
     LocaleKeys.subtitleTextAlignment: '文本对齐',
     LocaleKeys.subtitleTextColor: '文本颜色',
     LocaleKeys.subtitleText: '文本',

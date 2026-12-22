@@ -36,6 +36,7 @@ class EsTranslations {
     LocaleKeys.menuShowHomeScreen: 'Mostrar pantalla de inicio',
     LocaleKeys.menuShutdownApplication: 'Cerrar la aplicación',
     LocaleKeys.menuLanguage: 'Idioma',
+    LocaleKeys.menuPlaybackBackend: 'Backend de reproducción',
     LocaleKeys.menuPlaylist: 'Lista de reproducción',
     LocaleKeys.menuPlaylistType: 'Tipo de lista',
     LocaleKeys.menuDefault: 'Predeterminado',
@@ -51,7 +52,8 @@ class EsTranslations {
     LocaleKeys.menuPreviousBookmark: 'Marcador anterior',
     LocaleKeys.menuClearAllBookmarks: 'Borrar todos los marcadores',
     LocaleKeys.menuAbLoopSegments: 'Segmentos de bucle A-B',
-    LocaleKeys.menuAddSegmentAtCurrentPosition: 'Añadir segmento en la posición actual',
+    LocaleKeys.menuAddSegmentAtCurrentPosition:
+        'Añadir segmento en la posición actual',
     LocaleKeys.menuShowSegments: 'Mostrar segmentos',
     LocaleKeys.menuStartStopABLoopPlayback: 'Iniciar/Detener el bucle A-B',
     LocaleKeys.menuNextSegment: 'Segmento siguiente',
@@ -61,7 +63,8 @@ class EsTranslations {
     LocaleKeys.menuClearAllSegments: 'Borrar todos los segmentos',
     LocaleKeys.menuAbout: 'Acerca de',
     LocaleKeys.menuExit: 'Salir',
-    LocaleKeys.menuNoAdditionalTracks: 'No hay pistas de audio adicionales disponibles',
+    LocaleKeys.menuNoAdditionalTracks:
+        'No hay pistas de audio adicionales disponibles',
 
     // Diálogos
     LocaleKeys.dialogClearAllBookmarksTitle: '¿Borrar todos los marcadores?',
@@ -76,13 +79,20 @@ class EsTranslations {
 
     // Notificaciones
     LocaleKeys.snackPlaylistShuffled: 'Lista de reproducción aleatoria',
-    LocaleKeys.snackPlaylistShuffledMsg: 'El orden de la lista se ha aleatorizado',
-    LocaleKeys.snackPlaylistEndBehaviorUpdated: 'Comportamiento al final de la lista actualizado',
-    LocaleKeys.snackPlaylistEndHomeMsg: 'Mostrará la pantalla de inicio cuando termine la lista',
-    LocaleKeys.snackPlaylistEndShutdownMsg: 'Cerrará la aplicación cuando termine la lista',
-    LocaleKeys.snackPlaylistBehaviorUpdated: 'Comportamiento de la lista actualizado',
-    LocaleKeys.snackPlaylistLoadClearMsg: 'Los archivos nuevos borrarán la lista',
-    LocaleKeys.snackPlaylistLoadAppendMsg: 'Los archivos nuevos se añadirán a la lista',
+    LocaleKeys.snackPlaylistShuffledMsg:
+        'El orden de la lista se ha aleatorizado',
+    LocaleKeys.snackPlaylistEndBehaviorUpdated:
+        'Comportamiento al final de la lista actualizado',
+    LocaleKeys.snackPlaylistEndHomeMsg:
+        'Mostrará la pantalla de inicio cuando termine la lista',
+    LocaleKeys.snackPlaylistEndShutdownMsg:
+        'Cerrará la aplicación cuando termine la lista',
+    LocaleKeys.snackPlaylistBehaviorUpdated:
+        'Comportamiento de la lista actualizado',
+    LocaleKeys.snackPlaylistLoadClearMsg:
+        'Los archivos nuevos borrarán la lista',
+    LocaleKeys.snackPlaylistLoadAppendMsg:
+        'Los archivos nuevos se añadirán a la lista',
     LocaleKeys.snackBookmarkAdded: 'Marcador añadido',
     LocaleKeys.snackBookmarkAddedMsg: 'Marcador guardado en %s',
     LocaleKeys.snackFailedAddBookmark: 'Error al añadir el marcador',
@@ -90,17 +100,21 @@ class EsTranslations {
     LocaleKeys.snackBookmarkDeleted: 'Marcador eliminado',
     LocaleKeys.snackBookmarkDeletedMsg: 'Marcador eliminado en %s',
     LocaleKeys.snackFailedDeleteBookmark: 'Error al eliminar el marcador',
-    LocaleKeys.snackFailedUpdateBookmarkName: 'Error al actualizar el nombre del marcador',
-    LocaleKeys.snackNoBookmarksAvailable: 'No hay marcadores disponibles. Pulse Ctrl+B para añadir uno.',
+    LocaleKeys.snackFailedUpdateBookmarkName:
+        'Error al actualizar el nombre del marcador',
+    LocaleKeys.snackNoBookmarksAvailable:
+        'No hay marcadores disponibles. Pulse Ctrl+B para añadir uno.',
     LocaleKeys.snackJumpedFirstBookmark: 'Saltado al primer marcador: %s',
     LocaleKeys.snackJumpedBookmark: 'Saltado al marcador: %s',
     LocaleKeys.snackJumpedLastBookmark: 'Saltado al último marcador: %s',
     LocaleKeys.snackJumpedToTime: 'Saltado a: %s',
     LocaleKeys.snackBookmarksCleared: 'Marcadores borrados',
-    LocaleKeys.snackBookmarksClearedMsg: 'Se han eliminado todos los marcadores de este vídeo',
+    LocaleKeys.snackBookmarksClearedMsg:
+        'Se han eliminado todos los marcadores de este vídeo',
     LocaleKeys.snackFailedClearBookmarks: 'Error al borrar los marcadores',
     LocaleKeys.snackABLoopsLoaded: 'Bucles A-B cargados',
-    LocaleKeys.snackSegmentsLoadedFrom: '%1\$d segmento(s) cargado(s) desde %2\$s',
+    LocaleKeys.snackSegmentsLoadedFrom:
+        '%1\$d segmento(s) cargado(s) desde %2\$s',
     LocaleKeys.snackFailedLoadPBF: 'Error al cargar el archivo PBF: %s',
     LocaleKeys.snackSegmentAdded: 'Segmento añadido',
     LocaleKeys.snackSegmentAddedMsg: 'Segmento de bucle A-B añadido en %s',
@@ -112,54 +126,68 @@ class EsTranslations {
     LocaleKeys.snackSegmentDeletedMsg: 'Segmento eliminado en %s',
     LocaleKeys.snackFailedDeleteSegment: 'Error al eliminar el segmento',
     LocaleKeys.snackSegmentsCleared: 'Segmentos borrados',
-    LocaleKeys.snackSegmentsClearedMsg: 'Se han eliminado todos los segmentos de bucle A-B',
+    LocaleKeys.snackSegmentsClearedMsg:
+        'Se han eliminado todos los segmentos de bucle A-B',
     LocaleKeys.snackFailedClearSegments: 'Error al borrar los segmentos',
     LocaleKeys.snackImportSuccessful: 'Importación correcta',
-    LocaleKeys.snackImportSuccessfulMsg: '%1\$d segmento(s) importado(s) desde el archivo PBF',
+    LocaleKeys.snackImportSuccessfulMsg:
+        '%1\$d segmento(s) importado(s) desde el archivo PBF',
     LocaleKeys.snackFailedImportPBF: 'Error al importar el archivo PBF: %s',
     LocaleKeys.snackNoSegmentsToExport: 'No hay segmentos para exportar',
     LocaleKeys.snackExportABLoopsTitle: 'Exportar bucles A-B',
     LocaleKeys.snackExportSuccessful: 'Exportación correcta',
     LocaleKeys.snackExportSuccessfulMsg: 'Bucles A-B exportados a %s',
     LocaleKeys.snackFailedExportPBF: 'Error al exportar el archivo PBF: %s',
-    LocaleKeys.snackNoABLoopSegments: 'No hay segmentos de bucle A-B disponibles',
-    LocaleKeys.snackABLoopStarted: 'Reproducción en bucle A-B iniciada (%1\$d segmento(s))',
+    LocaleKeys.snackNoABLoopSegments:
+        'No hay segmentos de bucle A-B disponibles',
+    LocaleKeys.snackABLoopStarted:
+        'Reproducción en bucle A-B iniciada (%1\$d segmento(s))',
     LocaleKeys.snackABLoopStopped: 'Reproducción en bucle A-B detenida',
     LocaleKeys.snackNoSegments: 'No hay segmentos disponibles',
     LocaleKeys.snackJumpedToSegment: 'Saltado al segmento %d',
     LocaleKeys.snackAudioTrackChanged: 'Pista de audio cambiada',
     LocaleKeys.snackAudioTrackChangedMsg: 'Cambiado a %s',
-    LocaleKeys.snackFailedSwitchAudioTrack: 'Error al cambiar la pista de audio: %s',
+    LocaleKeys.snackFailedSwitchAudioTrack:
+        'Error al cambiar la pista de audio: %s',
     LocaleKeys.snackSubtitleLoaded: 'Subtítulos cargados',
-    LocaleKeys.snackSubtitleLoadedMsg: 'Archivo de subtítulos cargado correctamente',
-    LocaleKeys.snackSubtitleFormatError: 'Solo se admiten los formatos SRT, VTT, ASS y SSA',
+    LocaleKeys.snackSubtitleLoadedMsg:
+        'Archivo de subtítulos cargado correctamente',
+    LocaleKeys.snackSubtitleFormatError:
+        'Solo se admiten los formatos SRT, VTT, ASS y SSA',
     LocaleKeys.snackFillAllFields: 'Rellene todos los campos',
     LocaleKeys.snackAlreadyAdded: 'Ya añadido',
-    LocaleKeys.snackAlreadyAddedMsg: 'Este álbum ya está en su lista de reproducción',
+    LocaleKeys.snackAlreadyAddedMsg:
+        'Este álbum ya está en su lista de reproducción',
     LocaleKeys.snackPlaylistCreated: 'Lista de reproducción creada',
-    LocaleKeys.snackPlaylistCreatedMsg: 'La nueva lista de reproducción se ha añadido correctamente',
+    LocaleKeys.snackPlaylistCreatedMsg:
+        'La nueva lista de reproducción se ha añadido correctamente',
     LocaleKeys.snackFailedDeleteFile: 'Error al eliminar el archivo',
     LocaleKeys.snackDeleted: 'Eliminado',
-    LocaleKeys.snackDeletedAndSkipped: 'Archivo eliminado y saltado al siguiente',
+    LocaleKeys.snackDeletedAndSkipped:
+        'Archivo eliminado y saltado al siguiente',
     LocaleKeys.snackDeletedSuccessfully: 'Archivo eliminado correctamente',
     LocaleKeys.snackKeyBindingUpdated: 'Atajo de teclado actualizado',
     LocaleKeys.snackSwappedKeys: 'Teclas intercambiadas para «%1\$s» y «%2\$s»',
     LocaleKeys.snackKeyAssignedTo: '%1\$s ahora está asignado a %2\$s',
     LocaleKeys.snackResetComplete: 'Restablecimiento completado',
-    LocaleKeys.snackResetCompleteMsg: 'Los atajos de teclado se han restablecido a los valores predeterminados',
+    LocaleKeys.snackResetCompleteMsg:
+        'Los atajos de teclado se han restablecido a los valores predeterminados',
     LocaleKeys.snackErrorLaunchingUrl: 'Error al abrir la URL: %s',
 
     // Ajustes de avance
     LocaleKeys.seekTitle: 'Ajustes de intervalos de avance',
-    LocaleKeys.seekResetMsg: 'Ajustes de avance restablecidos a los valores predeterminados',
+    LocaleKeys.seekResetMsg:
+        'Ajustes de avance restablecidos a los valores predeterminados',
     LocaleKeys.seekResetToDefaults: 'Restablecer valores predeterminados',
     LocaleKeys.seekSeekMode: 'Modo de avance',
     LocaleKeys.seekRegularSeek: 'Avance normal',
     LocaleKeys.seekBigSeek: 'Avance grande',
     LocaleKeys.seekAdaptive: 'Adaptativo (según porcentaje)',
-    LocaleKeys.seekAdaptiveDesc: 'Avanza según la duración del vídeo (p. ej., 1 % o 5 %)',
+    LocaleKeys.seekAdaptiveDesc:
+        'Avanza según la duración del vídeo (p. ej., 1 % o 5 %)',
     LocaleKeys.seekFixed: 'Fijo (según segundos)',
-    LocaleKeys.seekFixedDesc: 'Avanza un número fijo de segundos (p. ej., 5 s o 30 s)',
+    LocaleKeys.seekFixedDesc:
+        'Avanza un número fijo de segundos (p. ej., 5 s o 30 s)',
     LocaleKeys.seekRangePercentSmall: 'Rango: 0,5 % - 10 %',
     LocaleKeys.seekRangePercentBig: 'Rango: 1 % - 20 %',
     LocaleKeys.seekRangeSeconds: 'Rango: %1\$d - %2\$d s',
@@ -170,7 +198,8 @@ class EsTranslations {
     LocaleKeys.subtitleTabPosition: 'Posición',
     LocaleKeys.subtitleTabAdvanced: 'Avanzado',
     LocaleKeys.subtitleResetToDefaults: 'Restablecer valores predeterminados',
-    LocaleKeys.subtitleResetMsg: 'Ajustes de subtítulos restablecidos a los valores predeterminados',
+    LocaleKeys.subtitleResetMsg:
+        'Ajustes de subtítulos restablecidos a los valores predeterminados',
     LocaleKeys.subtitleFont: 'Fuente',
     LocaleKeys.subtitleSize: 'Tamaño',
     LocaleKeys.subtitlePreview: 'Vista previa',
@@ -197,8 +226,10 @@ class EsTranslations {
     LocaleKeys.keyboardTitle: 'Atajos de teclado',
     LocaleKeys.keyboardEnabled: 'Activado',
     LocaleKeys.keyboardDisabled: 'Desactivado',
-    LocaleKeys.keyboardInstruction: 'Haga clic en un atajo para cambiarlo y pulse la nueva tecla que desea asignar.',
-    LocaleKeys.keyboardDisabledWarning: 'Los atajos de teclado están desactivados. Use el interruptor superior para activarlos.',
+    LocaleKeys.keyboardInstruction:
+        'Haga clic en un atajo para cambiarlo y pulse la nueva tecla que desea asignar.',
+    LocaleKeys.keyboardDisabledWarning:
+        'Los atajos de teclado están desactivados. Use el interruptor superior para activarlos.',
     LocaleKeys.keyboardPressAnyKey: 'Pulse cualquier tecla...',
     LocaleKeys.keyboardUnassigned: 'Sin asignar',
     LocaleKeys.keyboardHoldCtrlShift: 'Mantener Ctrl + Mayús + tecla',
@@ -224,7 +255,8 @@ class EsTranslations {
     LocaleKeys.kbdIncreaseSpeed: 'Aumentar velocidad',
     LocaleKeys.kbdNextTrack: 'Pista siguiente',
     LocaleKeys.kbdPreviousTrack: 'Pista anterior',
-    LocaleKeys.kbdDeleteAndSkip: 'Eliminar elemento de la lista y saltar al siguiente',
+    LocaleKeys.kbdDeleteAndSkip:
+        'Eliminar elemento de la lista y saltar al siguiente',
     LocaleKeys.kbdShufflePlaylist: 'Reproducción aleatoria',
     LocaleKeys.kbdAddBookmark: 'Añadir marcador',
     LocaleKeys.kbdNextBookmark: 'Ir al marcador siguiente',
@@ -249,7 +281,8 @@ class EsTranslations {
     LocaleKeys.abLoopExportPBF: 'Exportar PBF',
     LocaleKeys.abLoopClearAll: 'Borrar todo',
     LocaleKeys.abLoopEmptyTitle: 'Aún no hay segmentos de bucle A-B',
-    LocaleKeys.abLoopEmptyHint: 'Pulse Ctrl+L o haga clic en «Nuevo segmento»\npara configurar y añadir un segmento',
+    LocaleKeys.abLoopEmptyHint:
+        'Pulse Ctrl+L o haga clic en «Nuevo segmento»\npara configurar y añadir un segmento',
     LocaleKeys.abLoopKeyNew: 'Nuevo',
     LocaleKeys.abLoopKeyToggle: 'Alternar',
     LocaleKeys.abLoopKeyPrev: 'Ant.',
@@ -271,22 +304,27 @@ class EsTranslations {
     LocaleKeys.abLoopEditorLoopCountHint: 'Número de repeticiones',
     LocaleKeys.abLoopEditorEnableRepeatDelay: 'Activar retardo de repetición',
     LocaleKeys.abLoopEditorRepeatDelay: 'Retardo de repetición (milisegundos)',
-    LocaleKeys.abLoopEditorRepeatDelayHint: 'Duración de la pausa en el último fotograma',
+    LocaleKeys.abLoopEditorRepeatDelayHint:
+        'Duración de la pausa en el último fotograma',
     LocaleKeys.abLoopEditorTitle: 'Título (opcional)',
     LocaleKeys.abLoopEditorTitleHint: 'Descripción o etiqueta del segmento',
     LocaleKeys.abLoopEditorUpdate: 'Actualizar',
     LocaleKeys.abLoopEditorAdd: 'Añadir',
     LocaleKeys.abLoopEditorInvalidLoopCount: 'Número de bucles no válido',
-    LocaleKeys.abLoopEditorInvalidLoopCountMsg: 'El número de bucles debe ser al menos 1',
+    LocaleKeys.abLoopEditorInvalidLoopCountMsg:
+        'El número de bucles debe ser al menos 1',
     LocaleKeys.abLoopEditorInvalidDuration: 'Duración no válida',
-    LocaleKeys.abLoopEditorInvalidDurationMsg: 'La duración debe ser de al menos 0,1 segundos',
+    LocaleKeys.abLoopEditorInvalidDurationMsg:
+        'La duración debe ser de al menos 0,1 segundos',
     LocaleKeys.abLoopEditorInvalidInput: 'Entrada no válida',
-    LocaleKeys.abLoopEditorInvalidInputMsg: 'Compruebe sus valores de entrada: %s',
+    LocaleKeys.abLoopEditorInvalidInputMsg:
+        'Compruebe sus valores de entrada: %s',
 
     // Marcadores
     LocaleKeys.bookmarkTitle: 'Marcadores',
     LocaleKeys.bookmarkEmptyTitle: 'Aún no hay marcadores',
-    LocaleKeys.bookmarkEmptyHint: 'Pulse Ctrl+B para añadir un marcador\nen la posición actual',
+    LocaleKeys.bookmarkEmptyHint:
+        'Pulse Ctrl+B para añadir un marcador\nen la posición actual',
     LocaleKeys.bookmarkKeyAdd: 'Añadir',
     LocaleKeys.bookmarkKeyNext: 'Sig.',
     LocaleKeys.bookmarkKeyPrevious: 'Ant.',
@@ -304,7 +342,8 @@ class EsTranslations {
     LocaleKeys.playlistTitle: 'Lista de reproducción',
     LocaleKeys.playlistAddNewPlaylist: 'Añadir nueva lista de reproducción',
     LocaleKeys.playlistName: 'Nombre de la lista',
-    LocaleKeys.playlistNoFolderSelected: 'No se ha seleccionado ninguna carpeta',
+    LocaleKeys.playlistNoFolderSelected:
+        'No se ha seleccionado ninguna carpeta',
     LocaleKeys.playlistBrowse: 'Explorar',
     LocaleKeys.playlistCreatePlaylist: 'Crear lista de reproducción',
 
@@ -324,7 +363,8 @@ class EsTranslations {
     LocaleKeys.albumLocation: 'Ubicación:',
     LocaleKeys.albumNa: 'N/D',
     LocaleKeys.albumFileNotFound: 'No se ha encontrado el archivo',
-    LocaleKeys.albumFailedGetProperties: 'Error al obtener las propiedades del archivo',
+    LocaleKeys.albumFailedGetProperties:
+        'Error al obtener las propiedades del archivo',
 
     // Acerca de
     LocaleKeys.aboutViewOnGitHub: 'Ver en GitHub',

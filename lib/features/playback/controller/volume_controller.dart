@@ -1,7 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/gestures.dart';
 import 'package:get/get.dart';
 import 'package:media_kit/media_kit.dart';
+import 'package:rein_player/core/playback_backend.dart';
+import 'package:rein_player/features/playback/controller/native_playback_backend_controller.dart';
 import 'package:rein_player/features/playback/controller/video_and_controls_controller.dart';
+import 'package:rein_player/features/settings/controller/settings_controller.dart';
 import 'package:rein_player/utils/constants/rp_keys.dart';
 import 'package:rein_player/utils/constants/rp_sizes.dart';
 import 'package:rein_player/utils/local_storage/rp_local_storage.dart';
@@ -39,7 +44,12 @@ class VolumeController extends GetxController {
   // Apply the current UI volume to the player
   Future<void> _applyVolumeToPlayer() async {
     double playerVolume = _uiVolumeToPlayerVolume(currentVolume.value);
-    await player.setVolume(playerVolume);
+    if (SettingsController.to.settings.playbackBackend ==
+        PlaybackBackendKind.mpv) {
+      await player.setVolume(playerVolume);
+    } else {
+      await NativePlaybackBackendController.to.setVolume(playerVolume / 100);
+    }
   }
 
   Future<void> updateVolume(double volume) async {
@@ -71,7 +81,12 @@ class VolumeController extends GetxController {
 
   void resetVolume() {
     currentVolume.value = 0;
-    player.setVolume(0);
+    if (SettingsController.to.settings.playbackBackend ==
+        PlaybackBackendKind.mpv) {
+      player.setVolume(0);
+    } else {
+      unawaited(NativePlaybackBackendController.to.setVolume(0));
+    }
   }
 
   Future<void> ensureVolume() async {

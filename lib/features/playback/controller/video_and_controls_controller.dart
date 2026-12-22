@@ -4,10 +4,12 @@ import 'dart:io';
 import 'package:get/get.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:media_kit_video/media_kit_video.dart';
+import 'package:rein_player/core/playback_backend.dart';
 import 'package:rein_player/features/developer/controller/developer_log_controller.dart';
 import 'package:rein_player/features/playback/controller/ab_loop_controller.dart';
 import 'package:rein_player/features/playback/controller/bookmark_controller.dart';
 import 'package:rein_player/features/playback/controller/subtitle_controller.dart';
+import 'package:rein_player/features/playback/controller/native_playback_backend_controller.dart';
 import 'package:rein_player/features/playback/controller/volume_controller.dart';
 import 'package:rein_player/features/playback/models/video_audio_item.dart';
 import 'package:rein_player/features/player_frame/controller/window_actions_controller.dart';
@@ -142,7 +144,13 @@ class VideoAndControlController extends GetxController {
 
     /// Add media streams to gather info
     addMediaStreamsForInfo();
-    await videoPlayerController.player.open(Media(media.location));
+    final playbackBackend = SettingsController.to.settings.playbackBackend;
+    await NativePlaybackBackendController.to.setBackend(playbackBackend);
+    if (playbackBackend == PlaybackBackendKind.mpv) {
+      await videoPlayerController.player.open(Media(media.location));
+    } else {
+      await NativePlaybackBackendController.to.open(media.location);
+    }
     await VolumeController.to.ensureVolume();
 
     // Restore saved position (wait a bit for player to be ready)
@@ -150,7 +158,12 @@ class VideoAndControlController extends GetxController {
     if (savedPosition != null && savedPosition > 5) {
       // Small delay to ensure player is ready
       await Future.delayed(const Duration(milliseconds: 100));
-      await videoPlayerController.player.seek(Duration(seconds: savedPosition));
+      if (playbackBackend == PlaybackBackendKind.mpv) {
+        await videoPlayerController.player
+            .seek(Duration(seconds: savedPosition));
+      } else {
+        await NativePlaybackBackendController.to.seek(savedPosition.toDouble());
+      }
     }
 
     if (!SubtitleController.to.isSubtitleEnabled.value) {
@@ -158,9 +171,17 @@ class VideoAndControlController extends GetxController {
     }
 
     if (play) {
-      await videoPlayerController.player.play();
+      if (playbackBackend == PlaybackBackendKind.mpv) {
+        await videoPlayerController.player.play();
+      } else {
+        await NativePlaybackBackendController.to.play();
+      }
     } else {
-      await videoPlayerController.player.pause();
+      if (playbackBackend == PlaybackBackendKind.mpv) {
+        await videoPlayerController.player.pause();
+      } else {
+        await NativePlaybackBackendController.to.pause();
+      }
     }
 
     // Start saving position periodically
@@ -168,6 +189,27 @@ class VideoAndControlController extends GetxController {
   }
 
   void addMediaStreamsForInfo() {
+    final playbackBackend = SettingsController.to.settings.playbackBackend;
+    if (playbackBackend != PlaybackBackendKind.mpv) {
+      final nativeController = NativePlaybackBackendController.to;
+      nativeController.isPlaying.listen((playing) {
+        isVideoPlaying.value = playing;
+      });
+      nativeController.duration.listen((duration) {
+        ControlsController.to.videoDuration.value = duration;
+      });
+      nativeController.position.listen((position) {
+        ControlsController.to.videoPosition.value = position;
+        ControlsController.to.updateProgressFromPosition();
+      });
+      nativeController.completed.listen((completed) async {
+        if (completed) {
+          await _handlePlaybackCompleted();
+        }
+      });
+      return;
+    }
+
     /// playing listener
     player.stream.playing.listen((playing) {
       isVideoPlaying.value = playing;
@@ -187,40 +229,41 @@ class VideoAndControlController extends GetxController {
     /// current video completion status
     player.stream.completed.listen((isCompleted) async {
       if (isCompleted && !isVideoCompleted.value) {
-        isVideoCompleted.value = true;
-
-        // Clear saved position when video completes
-        final video = currentVideo.value;
-        if (video != null) {
-          final positions =
-              storage.readData<Map>(RpKeysConstants.videoPositionsKey) ?? {};
-          positions.remove(video.location);
-          await storage.saveData(RpKeysConstants.videoPositionsKey, positions);
-        }
-
-        // Check if there's a next item in the playlist
-        final currentVideoIndex = AlbumContentController.to.getIndexOfCurrentItemInPlaylist();
-        final hasNextItem = currentVideoIndex != -1 && 
-                           currentVideoIndex + 1 < AlbumContentController.to.currentContent.length;
-
-        if (hasNextItem) {
-          // Play next item
-          await AlbumContentController.to.goNextItemInPlaylist();
-        } else {
-          final behavior = SettingsController.to.settings.playlistEndBehavior;
-          if (behavior == PlaylistEndBehavior.showHomeScreen) {
-            // Clear the video to show home screen
-            currentVideoUrl.value = '';
-            currentVideo.value = null;
-          } else if (behavior == PlaylistEndBehavior.shutdown) {
-            // Close the application
-            WindowActionsController.to.closeWindow();
-          }
-        }
-        
-        isVideoCompleted.value = false;
+        await _handlePlaybackCompleted();
       }
     });
+  }
+
+  Future<void> _handlePlaybackCompleted() async {
+    if (isVideoCompleted.value) return;
+    isVideoCompleted.value = true;
+
+    final video = currentVideo.value;
+    if (video != null) {
+      final positions =
+          storage.readData<Map>(RpKeysConstants.videoPositionsKey) ?? {};
+      positions.remove(video.location);
+      await storage.saveData(RpKeysConstants.videoPositionsKey, positions);
+    }
+
+    final currentVideoIndex =
+        AlbumContentController.to.getIndexOfCurrentItemInPlaylist();
+    final hasNextItem = currentVideoIndex != -1 &&
+        currentVideoIndex + 1 < AlbumContentController.to.currentContent.length;
+
+    if (hasNextItem) {
+      await AlbumContentController.to.goNextItemInPlaylist();
+    } else {
+      final behavior = SettingsController.to.settings.playlistEndBehavior;
+      if (behavior == PlaylistEndBehavior.showHomeScreen) {
+        currentVideoUrl.value = '';
+        currentVideo.value = null;
+      } else if (behavior == PlaylistEndBehavior.shutdown) {
+        WindowActionsController.to.closeWindow();
+      }
+    }
+
+    isVideoCompleted.value = false;
   }
 
   Future<void> handleCommandLineArgs(List<String> args) async {
@@ -249,10 +292,11 @@ class VideoAndControlController extends GetxController {
           type: RpMediaHelper.getPlaylistItemType(filePath),
         );
 
-        final shouldClear = SettingsController.to.settings.playlistLoadBehavior == 
-                            PlaylistLoadBehavior.clearAndReplace;
-        AlbumContentController.to
-            .addItemsToPlaylistContent([playlistItem], clearBefore: shouldClear);
+        final shouldClear =
+            SettingsController.to.settings.playlistLoadBehavior ==
+                PlaylistLoadBehavior.clearAndReplace;
+        AlbumContentController.to.addItemsToPlaylistContent([playlistItem],
+            clearBefore: shouldClear);
 
         await loadVideoFromUrl(media);
         WindowActionsController.to.maximizeWindow();

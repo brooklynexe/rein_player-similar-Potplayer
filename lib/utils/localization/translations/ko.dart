@@ -36,6 +36,7 @@ class KoTranslations {
     LocaleKeys.menuShowHomeScreen: '홈 화면 표시',
     LocaleKeys.menuShutdownApplication: '애플리케이션 종료',
     LocaleKeys.menuLanguage: '언어',
+    LocaleKeys.menuPlaybackBackend: '재생 백엔드',
     LocaleKeys.menuPlaylist: '재생 목록',
     LocaleKeys.menuPlaylistType: '재생 목록 형식',
     LocaleKeys.menuDefault: '기본',
@@ -71,8 +72,7 @@ class KoTranslations {
     LocaleKeys.dialogClearAllSegmentsMessage:
         '이 동영상의 모든 A-B 루프 세그먼트가 삭제됩니다. 이 작업은 되돌릴 수 없습니다.',
     LocaleKeys.dialogDeleteFileTitle: '파일 삭제',
-    LocaleKeys.dialogDeleteFileMessage:
-        '"%s" 파일을 디스크에서 영구적으로 삭제하시겠습니까?',
+    LocaleKeys.dialogDeleteFileMessage: '"%s" 파일을 디스크에서 영구적으로 삭제하시겠습니까?',
 
     // Snackbars
     LocaleKeys.snackPlaylistShuffled: '재생 목록을 섞었습니다',
@@ -179,8 +179,7 @@ class KoTranslations {
     LocaleKeys.subtitleDown: '아래',
     LocaleKeys.subtitleLeft: '왼쪽',
     LocaleKeys.subtitleRight: '오른쪽',
-    LocaleKeys.subtitleVerticalHorizontal:
-        '세로: %1\$spx  |  가로: %2\$spx',
+    LocaleKeys.subtitleVerticalHorizontal: '세로: %1\$spx  |  가로: %2\$spx',
     LocaleKeys.subtitleTextAlignment: '텍스트 정렬',
     LocaleKeys.subtitleTextColor: '텍스트 색상',
     LocaleKeys.subtitleText: '텍스트',
@@ -198,7 +197,8 @@ class KoTranslations {
     LocaleKeys.keyboardEnabled: '사용',
     LocaleKeys.keyboardDisabled: '사용 안 함',
     LocaleKeys.keyboardInstruction: '변경할 단축키를 클릭한 다음 할당할 새 키를 누르세요.',
-    LocaleKeys.keyboardDisabledWarning: '키보드 단축키가 현재 비활성화되어 있습니다. 위의 스위치로 활성화하세요.',
+    LocaleKeys.keyboardDisabledWarning:
+        '키보드 단축키가 현재 비활성화되어 있습니다. 위의 스위치로 활성화하세요.',
     LocaleKeys.keyboardPressAnyKey: '아무 키나 누르세요...',
     LocaleKeys.keyboardUnassigned: '할당되지 않음',
     LocaleKeys.keyboardHoldCtrlShift: 'Ctrl + Shift + 키를 누른 상태',

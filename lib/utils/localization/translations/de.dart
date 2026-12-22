@@ -36,14 +36,17 @@ class DeTranslations {
     LocaleKeys.menuShowHomeScreen: 'Startbildschirm anzeigen',
     LocaleKeys.menuShutdownApplication: 'Anwendung beenden',
     LocaleKeys.menuLanguage: 'Sprache',
+    LocaleKeys.menuPlaybackBackend: 'Wiedergabe-Backend',
     LocaleKeys.menuPlaylist: 'Wiedergabeliste',
     LocaleKeys.menuPlaylistType: 'Wiedergabelistentyp',
     LocaleKeys.menuDefault: 'Standard',
     LocaleKeys.menuPotPlayer: 'Pot Player',
     LocaleKeys.menuShufflePlaylist: 'Wiedergabeliste mischen',
     LocaleKeys.menuWhenLoadingFiles: 'Beim Laden von Dateien',
-    LocaleKeys.menuClearAndReplacePlaylist: 'Wiedergabeliste leeren und ersetzen',
-    LocaleKeys.menuAppendToExistingPlaylist: 'An vorhandene Wiedergabeliste anhängen',
+    LocaleKeys.menuClearAndReplacePlaylist:
+        'Wiedergabeliste leeren und ersetzen',
+    LocaleKeys.menuAppendToExistingPlaylist:
+        'An vorhandene Wiedergabeliste anhängen',
     LocaleKeys.menuBookmarks: 'Lesezeichen',
     LocaleKeys.menuAddBookmark: 'Lesezeichen hinzufügen',
     LocaleKeys.menuShowBookmarks: 'Lesezeichen anzeigen',
@@ -51,7 +54,8 @@ class DeTranslations {
     LocaleKeys.menuPreviousBookmark: 'Vorheriges Lesezeichen',
     LocaleKeys.menuClearAllBookmarks: 'Alle Lesezeichen löschen',
     LocaleKeys.menuAbLoopSegments: 'A-B-Schleifensegmente',
-    LocaleKeys.menuAddSegmentAtCurrentPosition: 'Segment an aktueller Position hinzufügen',
+    LocaleKeys.menuAddSegmentAtCurrentPosition:
+        'Segment an aktueller Position hinzufügen',
     LocaleKeys.menuShowSegments: 'Segmente anzeigen',
     LocaleKeys.menuStartStopABLoopPlayback: 'A-B-Schleife starten/stoppen',
     LocaleKeys.menuNextSegment: 'Nächstes Segment',
@@ -61,7 +65,8 @@ class DeTranslations {
     LocaleKeys.menuClearAllSegments: 'Alle Segmente löschen',
     LocaleKeys.menuAbout: 'Über',
     LocaleKeys.menuExit: 'Beenden',
-    LocaleKeys.menuNoAdditionalTracks: 'Keine zusätzlichen Audiospuren verfügbar',
+    LocaleKeys.menuNoAdditionalTracks:
+        'Keine zusätzlichen Audiospuren verfügbar',
 
     // Dialoge
     LocaleKeys.dialogClearAllBookmarksTitle: 'Alle Lesezeichen löschen?',
@@ -76,38 +81,55 @@ class DeTranslations {
 
     // Benachrichtigungen
     LocaleKeys.snackPlaylistShuffled: 'Wiedergabeliste gemischt',
-    LocaleKeys.snackPlaylistShuffledMsg: 'Die Reihenfolge der Wiedergabeliste wurde zufällig angeordnet',
-    LocaleKeys.snackPlaylistEndBehaviorUpdated: 'Endverhalten der Wiedergabeliste aktualisiert',
-    LocaleKeys.snackPlaylistEndHomeMsg: 'Zeigt den Startbildschirm, wenn die Wiedergabeliste endet',
-    LocaleKeys.snackPlaylistEndShutdownMsg: 'Beendet die Anwendung, wenn die Wiedergabeliste endet',
-    LocaleKeys.snackPlaylistBehaviorUpdated: 'Wiedergabelistenverhalten aktualisiert',
-    LocaleKeys.snackPlaylistLoadClearMsg: 'Neue Dateien leeren die Wiedergabeliste',
-    LocaleKeys.snackPlaylistLoadAppendMsg: 'Neue Dateien werden zur Wiedergabeliste hinzugefügt',
+    LocaleKeys.snackPlaylistShuffledMsg:
+        'Die Reihenfolge der Wiedergabeliste wurde zufällig angeordnet',
+    LocaleKeys.snackPlaylistEndBehaviorUpdated:
+        'Endverhalten der Wiedergabeliste aktualisiert',
+    LocaleKeys.snackPlaylistEndHomeMsg:
+        'Zeigt den Startbildschirm, wenn die Wiedergabeliste endet',
+    LocaleKeys.snackPlaylistEndShutdownMsg:
+        'Beendet die Anwendung, wenn die Wiedergabeliste endet',
+    LocaleKeys.snackPlaylistBehaviorUpdated:
+        'Wiedergabelistenverhalten aktualisiert',
+    LocaleKeys.snackPlaylistLoadClearMsg:
+        'Neue Dateien leeren die Wiedergabeliste',
+    LocaleKeys.snackPlaylistLoadAppendMsg:
+        'Neue Dateien werden zur Wiedergabeliste hinzugefügt',
     LocaleKeys.snackBookmarkAdded: 'Lesezeichen hinzugefügt',
     LocaleKeys.snackBookmarkAddedMsg: 'Lesezeichen bei %s gespeichert',
-    LocaleKeys.snackFailedAddBookmark: 'Hinzufügen des Lesezeichens fehlgeschlagen',
+    LocaleKeys.snackFailedAddBookmark:
+        'Hinzufügen des Lesezeichens fehlgeschlagen',
     LocaleKeys.snackBookmarkExists: 'Lesezeichen existiert bereits bei %s',
     LocaleKeys.snackBookmarkDeleted: 'Lesezeichen gelöscht',
     LocaleKeys.snackBookmarkDeletedMsg: 'Lesezeichen bei %s entfernt',
-    LocaleKeys.snackFailedDeleteBookmark: 'Löschen des Lesezeichens fehlgeschlagen',
-    LocaleKeys.snackFailedUpdateBookmarkName: 'Aktualisieren des Lesezeichennamens fehlgeschlagen',
-    LocaleKeys.snackNoBookmarksAvailable: 'Keine Lesezeichen verfügbar. Drücken Sie Strg+B, um eins hinzuzufügen.',
-    LocaleKeys.snackJumpedFirstBookmark: 'Zum ersten Lesezeichen gesprungen: %s',
+    LocaleKeys.snackFailedDeleteBookmark:
+        'Löschen des Lesezeichens fehlgeschlagen',
+    LocaleKeys.snackFailedUpdateBookmarkName:
+        'Aktualisieren des Lesezeichennamens fehlgeschlagen',
+    LocaleKeys.snackNoBookmarksAvailable:
+        'Keine Lesezeichen verfügbar. Drücken Sie Strg+B, um eins hinzuzufügen.',
+    LocaleKeys.snackJumpedFirstBookmark:
+        'Zum ersten Lesezeichen gesprungen: %s',
     LocaleKeys.snackJumpedBookmark: 'Zum Lesezeichen gesprungen: %s',
-    LocaleKeys.snackJumpedLastBookmark: 'Zum letzten Lesezeichen gesprungen: %s',
+    LocaleKeys.snackJumpedLastBookmark:
+        'Zum letzten Lesezeichen gesprungen: %s',
     LocaleKeys.snackJumpedToTime: 'Gesprungen zu: %s',
     LocaleKeys.snackBookmarksCleared: 'Lesezeichen geleert',
-    LocaleKeys.snackBookmarksClearedMsg: 'Alle Lesezeichen für dieses Video entfernt',
-    LocaleKeys.snackFailedClearBookmarks: 'Leeren der Lesezeichen fehlgeschlagen',
+    LocaleKeys.snackBookmarksClearedMsg:
+        'Alle Lesezeichen für dieses Video entfernt',
+    LocaleKeys.snackFailedClearBookmarks:
+        'Leeren der Lesezeichen fehlgeschlagen',
     LocaleKeys.snackABLoopsLoaded: 'A-B-Schleifen geladen',
     LocaleKeys.snackSegmentsLoadedFrom: '%1\$d Segment(e) von %2\$s geladen',
     LocaleKeys.snackFailedLoadPBF: 'Laden der PBF-Datei fehlgeschlagen: %s',
     LocaleKeys.snackSegmentAdded: 'Segment hinzugefügt',
     LocaleKeys.snackSegmentAddedMsg: 'A-B-Schleifensegment bei %s hinzugefügt',
     LocaleKeys.snackFailedAddSegment: 'Hinzufügen des Segments fehlgeschlagen',
-    LocaleKeys.snackUnableGetPosition: 'Aktuelle Position kann nicht ermittelt werden',
+    LocaleKeys.snackUnableGetPosition:
+        'Aktuelle Position kann nicht ermittelt werden',
     LocaleKeys.snackSegmentUpdated: 'Segment aktualisiert',
-    LocaleKeys.snackFailedUpdateSegment: 'Aktualisieren des Segments fehlgeschlagen',
+    LocaleKeys.snackFailedUpdateSegment:
+        'Aktualisieren des Segments fehlgeschlagen',
     LocaleKeys.snackSegmentDeleted: 'Segment gelöscht',
     LocaleKeys.snackSegmentDeletedMsg: 'Segment bei %s entfernt',
     LocaleKeys.snackFailedDeleteSegment: 'Löschen des Segments fehlgeschlagen',
@@ -115,7 +137,8 @@ class DeTranslations {
     LocaleKeys.snackSegmentsClearedMsg: 'Alle A-B-Schleifensegmente entfernt',
     LocaleKeys.snackFailedClearSegments: 'Leeren der Segmente fehlgeschlagen',
     LocaleKeys.snackImportSuccessful: 'Import erfolgreich',
-    LocaleKeys.snackImportSuccessfulMsg: '%1\$d Segment(e) aus PBF-Datei importiert',
+    LocaleKeys.snackImportSuccessfulMsg:
+        '%1\$d Segment(e) aus PBF-Datei importiert',
     LocaleKeys.snackFailedImportPBF: 'Import der PBF-Datei fehlgeschlagen: %s',
     LocaleKeys.snackNoSegmentsToExport: 'Keine Segmente zum Exportieren',
     LocaleKeys.snackExportABLoopsTitle: 'A-B-Schleifen exportieren',
@@ -123,30 +146,37 @@ class DeTranslations {
     LocaleKeys.snackExportSuccessfulMsg: 'A-B-Schleifen nach %s exportiert',
     LocaleKeys.snackFailedExportPBF: 'Export der PBF-Datei fehlgeschlagen: %s',
     LocaleKeys.snackNoABLoopSegments: 'Keine A-B-Schleifensegmente verfügbar',
-    LocaleKeys.snackABLoopStarted: 'A-B-Schleifenwiedergabe gestartet (%1\$d Segment(e))',
+    LocaleKeys.snackABLoopStarted:
+        'A-B-Schleifenwiedergabe gestartet (%1\$d Segment(e))',
     LocaleKeys.snackABLoopStopped: 'A-B-Schleifenwiedergabe gestoppt',
     LocaleKeys.snackNoSegments: 'Keine Segmente verfügbar',
     LocaleKeys.snackJumpedToSegment: 'Zu Segment %d gesprungen',
     LocaleKeys.snackAudioTrackChanged: 'Audiospur geändert',
     LocaleKeys.snackAudioTrackChangedMsg: 'Zu %s gewechselt',
-    LocaleKeys.snackFailedSwitchAudioTrack: 'Wechseln der Audiospur fehlgeschlagen: %s',
+    LocaleKeys.snackFailedSwitchAudioTrack:
+        'Wechseln der Audiospur fehlgeschlagen: %s',
     LocaleKeys.snackSubtitleLoaded: 'Untertitel geladen',
     LocaleKeys.snackSubtitleLoadedMsg: 'Untertiteldatei erfolgreich geladen',
-    LocaleKeys.snackSubtitleFormatError: 'Es werden nur die SRT-, VTT-, ASS- und SSA-Untertitelformate unterstützt',
+    LocaleKeys.snackSubtitleFormatError:
+        'Es werden nur die SRT-, VTT-, ASS- und SSA-Untertitelformate unterstützt',
     LocaleKeys.snackFillAllFields: 'Bitte füllen Sie alle Felder aus',
     LocaleKeys.snackAlreadyAdded: 'Bereits hinzugefügt',
-    LocaleKeys.snackAlreadyAddedMsg: 'Dieses Album befindet sich bereits in Ihrer Wiedergabeliste',
+    LocaleKeys.snackAlreadyAddedMsg:
+        'Dieses Album befindet sich bereits in Ihrer Wiedergabeliste',
     LocaleKeys.snackPlaylistCreated: 'Wiedergabeliste erstellt',
-    LocaleKeys.snackPlaylistCreatedMsg: 'Neue Wiedergabeliste erfolgreich hinzugefügt',
+    LocaleKeys.snackPlaylistCreatedMsg:
+        'Neue Wiedergabeliste erfolgreich hinzugefügt',
     LocaleKeys.snackFailedDeleteFile: 'Löschen der Datei fehlgeschlagen',
     LocaleKeys.snackDeleted: 'Gelöscht',
-    LocaleKeys.snackDeletedAndSkipped: 'Datei gelöscht und zum nächsten übersprungen',
+    LocaleKeys.snackDeletedAndSkipped:
+        'Datei gelöscht und zum nächsten übersprungen',
     LocaleKeys.snackDeletedSuccessfully: 'Datei erfolgreich gelöscht',
     LocaleKeys.snackKeyBindingUpdated: 'Tastenzuordnung aktualisiert',
     LocaleKeys.snackSwappedKeys: 'Tasten für „%1\$s" und „%2\$s" getauscht',
     LocaleKeys.snackKeyAssignedTo: '%1\$s ist jetzt %2\$s zugewiesen',
     LocaleKeys.snackResetComplete: 'Zurücksetzen abgeschlossen',
-    LocaleKeys.snackResetCompleteMsg: 'Tastenzuordnungen auf Standardwerte zurückgesetzt',
+    LocaleKeys.snackResetCompleteMsg:
+        'Tastenzuordnungen auf Standardwerte zurückgesetzt',
     LocaleKeys.snackErrorLaunchingUrl: 'Fehler beim Öffnen der URL: %s',
 
     // Sprungintervalle
@@ -157,9 +187,11 @@ class DeTranslations {
     LocaleKeys.seekRegularSeek: 'Normales Springen',
     LocaleKeys.seekBigSeek: 'Großes Springen',
     LocaleKeys.seekAdaptive: 'Adaptiv (prozentbasiert)',
-    LocaleKeys.seekAdaptiveDesc: 'Springen anhand der Videodauer (z. B. 1 % oder 5 %)',
+    LocaleKeys.seekAdaptiveDesc:
+        'Springen anhand der Videodauer (z. B. 1 % oder 5 %)',
     LocaleKeys.seekFixed: 'Fest (sekundenbasiert)',
-    LocaleKeys.seekFixedDesc: 'Festgelegte Anzahl Sekunden springen (z. B. 5 s oder 30 s)',
+    LocaleKeys.seekFixedDesc:
+        'Festgelegte Anzahl Sekunden springen (z. B. 5 s oder 30 s)',
     LocaleKeys.seekRangePercentSmall: 'Bereich: 0,5 % - 10 %',
     LocaleKeys.seekRangePercentBig: 'Bereich: 1 % - 20 %',
     LocaleKeys.seekRangeSeconds: 'Bereich: %1\$d - %2\$d s',
@@ -170,7 +202,8 @@ class DeTranslations {
     LocaleKeys.subtitleTabPosition: 'Position',
     LocaleKeys.subtitleTabAdvanced: 'Erweitert',
     LocaleKeys.subtitleResetToDefaults: 'Auf Standard zurücksetzen',
-    LocaleKeys.subtitleResetMsg: 'Untertiteleinstellungen auf Standard zurückgesetzt',
+    LocaleKeys.subtitleResetMsg:
+        'Untertiteleinstellungen auf Standard zurückgesetzt',
     LocaleKeys.subtitleFont: 'Schriftart',
     LocaleKeys.subtitleSize: 'Größe',
     LocaleKeys.subtitlePreview: 'Vorschau',
@@ -197,8 +230,10 @@ class DeTranslations {
     LocaleKeys.keyboardTitle: 'Tastaturbelegung',
     LocaleKeys.keyboardEnabled: 'Aktiviert',
     LocaleKeys.keyboardDisabled: 'Deaktiviert',
-    LocaleKeys.keyboardInstruction: 'Klicken Sie auf eine Tastenzuordnung, um sie zu ändern. Drücken Sie danach die neue Taste.',
-    LocaleKeys.keyboardDisabledWarning: 'Tastaturkürzel sind derzeit deaktiviert. Verwenden Sie den obigen Schalter, um sie zu aktivieren.',
+    LocaleKeys.keyboardInstruction:
+        'Klicken Sie auf eine Tastenzuordnung, um sie zu ändern. Drücken Sie danach die neue Taste.',
+    LocaleKeys.keyboardDisabledWarning:
+        'Tastaturkürzel sind derzeit deaktiviert. Verwenden Sie den obigen Schalter, um sie zu aktivieren.',
     LocaleKeys.keyboardPressAnyKey: 'Beliebige Taste drücken...',
     LocaleKeys.keyboardUnassigned: 'Nicht zugeordnet',
     LocaleKeys.keyboardHoldCtrlShift: 'Strg + Umschalt + Taste gedrückt halten',
@@ -224,7 +259,8 @@ class DeTranslations {
     LocaleKeys.kbdIncreaseSpeed: 'Wiedergabegeschwindigkeit erhöhen',
     LocaleKeys.kbdNextTrack: 'Nächster Titel',
     LocaleKeys.kbdPreviousTrack: 'Vorheriger Titel',
-    LocaleKeys.kbdDeleteAndSkip: 'Wiedergabelistenelement löschen und zum nächsten springen',
+    LocaleKeys.kbdDeleteAndSkip:
+        'Wiedergabelistenelement löschen und zum nächsten springen',
     LocaleKeys.kbdShufflePlaylist: 'Wiedergabeliste mischen',
     LocaleKeys.kbdAddBookmark: 'Lesezeichen hinzufügen',
     LocaleKeys.kbdNextBookmark: 'Zum nächsten Lesezeichen springen',
@@ -232,9 +268,12 @@ class DeTranslations {
     LocaleKeys.kbdToggleBookmarkList: 'Lesezeichenliste umschalten',
     LocaleKeys.kbdAddAbLoopSegment: 'A-B-Schleifensegment hinzufügen',
     LocaleKeys.kbdToggleAbLoopOverlay: 'A-B-Schleifenpanel umschalten',
-    LocaleKeys.kbdToggleAbLoopPlayback: 'A-B-Schleifenwiedergabe starten/stoppen',
-    LocaleKeys.kbdPreviousAbLoopSegment: 'Zum vorherigen A-B-Schleifensegment springen',
-    LocaleKeys.kbdNextAbLoopSegment: 'Zum nächsten A-B-Schleifensegment springen',
+    LocaleKeys.kbdToggleAbLoopPlayback:
+        'A-B-Schleifenwiedergabe starten/stoppen',
+    LocaleKeys.kbdPreviousAbLoopSegment:
+        'Zum vorherigen A-B-Schleifensegment springen',
+    LocaleKeys.kbdNextAbLoopSegment:
+        'Zum nächsten A-B-Schleifensegment springen',
     LocaleKeys.kbdExportAbLoops: 'A-B-Schleifen als PBF-Datei exportieren',
 
     // A-B-Schleife
@@ -249,7 +288,8 @@ class DeTranslations {
     LocaleKeys.abLoopExportPBF: 'PBF exportieren',
     LocaleKeys.abLoopClearAll: 'Alle löschen',
     LocaleKeys.abLoopEmptyTitle: 'Noch keine A-B-Schleifensegmente',
-    LocaleKeys.abLoopEmptyHint: 'Drücken Sie Strg+L oder klicken Sie auf „Neues Segment",\num ein Segment zu konfigurieren und hinzuzufügen',
+    LocaleKeys.abLoopEmptyHint:
+        'Drücken Sie Strg+L oder klicken Sie auf „Neues Segment",\num ein Segment zu konfigurieren und hinzuzufügen',
     LocaleKeys.abLoopKeyNew: 'Neu',
     LocaleKeys.abLoopKeyToggle: 'Umschalten',
     LocaleKeys.abLoopKeyPrev: 'Zuvor',
@@ -269,24 +309,31 @@ class DeTranslations {
     LocaleKeys.abLoopEditorSec: 'Sek.',
     LocaleKeys.abLoopEditorLoopCount: 'Schleifenanzahl',
     LocaleKeys.abLoopEditorLoopCountHint: 'Häufigkeit der Wiederholung',
-    LocaleKeys.abLoopEditorEnableRepeatDelay: 'Wiederholungsverzögerung aktivieren',
-    LocaleKeys.abLoopEditorRepeatDelay: 'Wiederholungsverzögerung (Millisekunden)',
+    LocaleKeys.abLoopEditorEnableRepeatDelay:
+        'Wiederholungsverzögerung aktivieren',
+    LocaleKeys.abLoopEditorRepeatDelay:
+        'Wiederholungsverzögerung (Millisekunden)',
     LocaleKeys.abLoopEditorRepeatDelayHint: 'Pausendauer auf dem letzten Bild',
     LocaleKeys.abLoopEditorTitle: 'Titel (optional)',
-    LocaleKeys.abLoopEditorTitleHint: 'Beschreibung oder Bezeichnung des Segments',
+    LocaleKeys.abLoopEditorTitleHint:
+        'Beschreibung oder Bezeichnung des Segments',
     LocaleKeys.abLoopEditorUpdate: 'Aktualisieren',
     LocaleKeys.abLoopEditorAdd: 'Hinzufügen',
     LocaleKeys.abLoopEditorInvalidLoopCount: 'Ungültige Schleifenanzahl',
-    LocaleKeys.abLoopEditorInvalidLoopCountMsg: 'Die Schleifenanzahl muss mindestens 1 betragen',
+    LocaleKeys.abLoopEditorInvalidLoopCountMsg:
+        'Die Schleifenanzahl muss mindestens 1 betragen',
     LocaleKeys.abLoopEditorInvalidDuration: 'Ungültige Dauer',
-    LocaleKeys.abLoopEditorInvalidDurationMsg: 'Die Dauer muss mindestens 0,1 Sekunden betragen',
+    LocaleKeys.abLoopEditorInvalidDurationMsg:
+        'Die Dauer muss mindestens 0,1 Sekunden betragen',
     LocaleKeys.abLoopEditorInvalidInput: 'Ungültige Eingabe',
-    LocaleKeys.abLoopEditorInvalidInputMsg: 'Bitte überprüfen Sie Ihre Eingabewerte: %s',
+    LocaleKeys.abLoopEditorInvalidInputMsg:
+        'Bitte überprüfen Sie Ihre Eingabewerte: %s',
 
     // Lesezeichen
     LocaleKeys.bookmarkTitle: 'Lesezeichen',
     LocaleKeys.bookmarkEmptyTitle: 'Noch keine Lesezeichen',
-    LocaleKeys.bookmarkEmptyHint: 'Drücken Sie Strg+B, um ein Lesezeichen\nan der aktuellen Position hinzuzufügen',
+    LocaleKeys.bookmarkEmptyHint:
+        'Drücken Sie Strg+B, um ein Lesezeichen\nan der aktuellen Position hinzuzufügen',
     LocaleKeys.bookmarkKeyAdd: 'Hinzufügen',
     LocaleKeys.bookmarkKeyNext: 'Weiter',
     LocaleKeys.bookmarkKeyPrevious: 'Zuvor',
@@ -324,7 +371,8 @@ class DeTranslations {
     LocaleKeys.albumLocation: 'Speicherort:',
     LocaleKeys.albumNa: 'N/A',
     LocaleKeys.albumFileNotFound: 'Datei nicht gefunden',
-    LocaleKeys.albumFailedGetProperties: 'Dateieigenschaften konnten nicht abgerufen werden',
+    LocaleKeys.albumFailedGetProperties:
+        'Dateieigenschaften konnten nicht abgerufen werden',
 
     // Über
     LocaleKeys.aboutViewOnGitHub: 'Auf GitHub ansehen',

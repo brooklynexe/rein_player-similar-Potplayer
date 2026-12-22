@@ -36,6 +36,7 @@ class RuTranslations {
     LocaleKeys.menuShowHomeScreen: 'Показать главный экран',
     LocaleKeys.menuShutdownApplication: 'Завершить приложение',
     LocaleKeys.menuLanguage: 'Язык',
+    LocaleKeys.menuPlaybackBackend: 'Бэкенд воспроизведения',
     LocaleKeys.menuPlaylist: 'Плейлист',
     LocaleKeys.menuPlaylistType: 'Тип плейлиста',
     LocaleKeys.menuDefault: 'По умолчанию',
@@ -43,7 +44,8 @@ class RuTranslations {
     LocaleKeys.menuShufflePlaylist: 'Перемешать плейлист',
     LocaleKeys.menuWhenLoadingFiles: 'При загрузке файлов',
     LocaleKeys.menuClearAndReplacePlaylist: 'Очистить и заменить плейлист',
-    LocaleKeys.menuAppendToExistingPlaylist: 'Добавить к существующему плейлисту',
+    LocaleKeys.menuAppendToExistingPlaylist:
+        'Добавить к существующему плейлисту',
     LocaleKeys.menuBookmarks: 'Закладки',
     LocaleKeys.menuAddBookmark: 'Добавить закладку',
     LocaleKeys.menuShowBookmarks: 'Показать закладки',
@@ -51,7 +53,8 @@ class RuTranslations {
     LocaleKeys.menuPreviousBookmark: 'Предыдущая закладка',
     LocaleKeys.menuClearAllBookmarks: 'Удалить все закладки',
     LocaleKeys.menuAbLoopSegments: 'Сегменты цикла A-B',
-    LocaleKeys.menuAddSegmentAtCurrentPosition: 'Добавить сегмент в текущей позиции',
+    LocaleKeys.menuAddSegmentAtCurrentPosition:
+        'Добавить сегмент в текущей позиции',
     LocaleKeys.menuShowSegments: 'Показать сегменты',
     LocaleKeys.menuStartStopABLoopPlayback: 'Запустить/Остановить цикл A-B',
     LocaleKeys.menuNextSegment: 'Следующий сегмент',
@@ -61,7 +64,8 @@ class RuTranslations {
     LocaleKeys.menuClearAllSegments: 'Удалить все сегменты',
     LocaleKeys.menuAbout: 'О программе',
     LocaleKeys.menuExit: 'Выход',
-    LocaleKeys.menuNoAdditionalTracks: 'Нет доступных дополнительных аудиодорожек',
+    LocaleKeys.menuNoAdditionalTracks:
+        'Нет доступных дополнительных аудиодорожек',
 
     // Диалоги
     LocaleKeys.dialogClearAllBookmarksTitle: 'Удалить все закладки?',
@@ -77,12 +81,16 @@ class RuTranslations {
     // Уведомления
     LocaleKeys.snackPlaylistShuffled: 'Плейлист перемешан',
     LocaleKeys.snackPlaylistShuffledMsg: 'Порядок плейлиста был перемешан',
-    LocaleKeys.snackPlaylistEndBehaviorUpdated: 'Поведение при завершении плейлиста обновлено',
-    LocaleKeys.snackPlaylistEndHomeMsg: 'При завершении плейлиста будет показан главный экран',
-    LocaleKeys.snackPlaylistEndShutdownMsg: 'При завершении плейлиста приложение закроется',
+    LocaleKeys.snackPlaylistEndBehaviorUpdated:
+        'Поведение при завершении плейлиста обновлено',
+    LocaleKeys.snackPlaylistEndHomeMsg:
+        'При завершении плейлиста будет показан главный экран',
+    LocaleKeys.snackPlaylistEndShutdownMsg:
+        'При завершении плейлиста приложение закроется',
     LocaleKeys.snackPlaylistBehaviorUpdated: 'Поведение плейлиста обновлено',
     LocaleKeys.snackPlaylistLoadClearMsg: 'Новые файлы очистят плейлист',
-    LocaleKeys.snackPlaylistLoadAppendMsg: 'Новые файлы будут добавлены в плейлист',
+    LocaleKeys.snackPlaylistLoadAppendMsg:
+        'Новые файлы будут добавлены в плейлист',
     LocaleKeys.snackBookmarkAdded: 'Закладка добавлена',
     LocaleKeys.snackBookmarkAddedMsg: 'Закладка сохранена в %s',
     LocaleKeys.snackFailedAddBookmark: 'Не удалось добавить закладку',
@@ -90,8 +98,10 @@ class RuTranslations {
     LocaleKeys.snackBookmarkDeleted: 'Закладка удалена',
     LocaleKeys.snackBookmarkDeletedMsg: 'Закладка в %s удалена',
     LocaleKeys.snackFailedDeleteBookmark: 'Не удалось удалить закладку',
-    LocaleKeys.snackFailedUpdateBookmarkName: 'Не удалось обновить имя закладки',
-    LocaleKeys.snackNoBookmarksAvailable: 'Нет закладок. Нажмите Ctrl+B, чтобы добавить.',
+    LocaleKeys.snackFailedUpdateBookmarkName:
+        'Не удалось обновить имя закладки',
+    LocaleKeys.snackNoBookmarksAvailable:
+        'Нет закладок. Нажмите Ctrl+B, чтобы добавить.',
     LocaleKeys.snackJumpedFirstBookmark: 'Переход к первой закладке: %s',
     LocaleKeys.snackJumpedBookmark: 'Переход к закладке: %s',
     LocaleKeys.snackJumpedLastBookmark: 'Переход к последней закладке: %s',
@@ -115,7 +125,8 @@ class RuTranslations {
     LocaleKeys.snackSegmentsClearedMsg: 'Все сегменты цикла A-B удалены',
     LocaleKeys.snackFailedClearSegments: 'Не удалось очистить сегменты',
     LocaleKeys.snackImportSuccessful: 'Импорт выполнен',
-    LocaleKeys.snackImportSuccessfulMsg: 'Импортировано сегментов: %1\$d, из файла PBF',
+    LocaleKeys.snackImportSuccessfulMsg:
+        'Импортировано сегментов: %1\$d, из файла PBF',
     LocaleKeys.snackFailedImportPBF: 'Не удалось импортировать файл PBF: %s',
     LocaleKeys.snackNoSegmentsToExport: 'Нет сегментов для экспорта',
     LocaleKeys.snackExportABLoopsTitle: 'Экспорт циклов A-B',
@@ -123,16 +134,19 @@ class RuTranslations {
     LocaleKeys.snackExportSuccessfulMsg: 'Циклы A-B экспортированы в %s',
     LocaleKeys.snackFailedExportPBF: 'Не удалось экспортировать файл PBF: %s',
     LocaleKeys.snackNoABLoopSegments: 'Нет доступных сегментов цикла A-B',
-    LocaleKeys.snackABLoopStarted: 'Воспроизведение цикла A-B запущено (сегментов: %1\$d)',
+    LocaleKeys.snackABLoopStarted:
+        'Воспроизведение цикла A-B запущено (сегментов: %1\$d)',
     LocaleKeys.snackABLoopStopped: 'Воспроизведение цикла A-B остановлено',
     LocaleKeys.snackNoSegments: 'Нет доступных сегментов',
     LocaleKeys.snackJumpedToSegment: 'Переход к сегменту %d',
     LocaleKeys.snackAudioTrackChanged: 'Аудиодорожка изменена',
     LocaleKeys.snackAudioTrackChangedMsg: 'Переключено на %s',
-    LocaleKeys.snackFailedSwitchAudioTrack: 'Не удалось переключить аудиодорожку: %s',
+    LocaleKeys.snackFailedSwitchAudioTrack:
+        'Не удалось переключить аудиодорожку: %s',
     LocaleKeys.snackSubtitleLoaded: 'Субтитры загружены',
     LocaleKeys.snackSubtitleLoadedMsg: 'Файл субтитров успешно загружен',
-    LocaleKeys.snackSubtitleFormatError: 'Поддерживаются только форматы субтитров SRT, VTT, ASS и SSA',
+    LocaleKeys.snackSubtitleFormatError:
+        'Поддерживаются только форматы субтитров SRT, VTT, ASS и SSA',
     LocaleKeys.snackFillAllFields: 'Пожалуйста, заполните все поля',
     LocaleKeys.snackAlreadyAdded: 'Уже добавлено',
     LocaleKeys.snackAlreadyAddedMsg: 'Этот альбом уже есть в вашем плейлисте',
@@ -140,26 +154,32 @@ class RuTranslations {
     LocaleKeys.snackPlaylistCreatedMsg: 'Новый плейлист успешно добавлен',
     LocaleKeys.snackFailedDeleteFile: 'Не удалось удалить файл',
     LocaleKeys.snackDeleted: 'Удалено',
-    LocaleKeys.snackDeletedAndSkipped: 'Файл удалён и выполнен переход к следующему',
+    LocaleKeys.snackDeletedAndSkipped:
+        'Файл удалён и выполнен переход к следующему',
     LocaleKeys.snackDeletedSuccessfully: 'Файл успешно удалён',
     LocaleKeys.snackKeyBindingUpdated: 'Назначение клавиш обновлено',
-    LocaleKeys.snackSwappedKeys: 'Клавиши для «%1\$s» и «%2\$s» поменяны местами',
+    LocaleKeys.snackSwappedKeys:
+        'Клавиши для «%1\$s» и «%2\$s» поменяны местами',
     LocaleKeys.snackKeyAssignedTo: '%1\$s теперь назначено на %2\$s',
     LocaleKeys.snackResetComplete: 'Сброс завершён',
-    LocaleKeys.snackResetCompleteMsg: 'Горячие клавиши сброшены к значениям по умолчанию',
+    LocaleKeys.snackResetCompleteMsg:
+        'Горячие клавиши сброшены к значениям по умолчанию',
     LocaleKeys.snackErrorLaunchingUrl: 'Ошибка при открытии URL: %s',
 
     // Настройки перемотки
     LocaleKeys.seekTitle: 'Настройки интервалов перемотки',
-LocaleKeys.seekResetMsg: 'Настройки перемотки сброшены к значениям по умолчанию',
+    LocaleKeys.seekResetMsg:
+        'Настройки перемотки сброшены к значениям по умолчанию',
     LocaleKeys.seekResetToDefaults: 'Сбросить',
     LocaleKeys.seekSeekMode: 'Режим перемотки',
     LocaleKeys.seekRegularSeek: 'Обычная перемотка',
     LocaleKeys.seekBigSeek: 'Большая перемотка',
     LocaleKeys.seekAdaptive: 'Адаптивно (по процентам)',
-    LocaleKeys.seekAdaptiveDesc: 'Перемотка в зависимости от длительности видео (напр., 1% или 5%)',
+    LocaleKeys.seekAdaptiveDesc:
+        'Перемотка в зависимости от длительности видео (напр., 1% или 5%)',
     LocaleKeys.seekFixed: 'Фиксировано (по секундам)',
-    LocaleKeys.seekFixedDesc: 'Перемотка на фиксированное число секунд (напр., 5 с или 30 с)',
+    LocaleKeys.seekFixedDesc:
+        'Перемотка на фиксированное число секунд (напр., 5 с или 30 с)',
     LocaleKeys.seekRangePercentSmall: 'Диапазон: 0,5% - 10%',
     LocaleKeys.seekRangePercentBig: 'Диапазон: 1% - 20%',
     LocaleKeys.seekRangeSeconds: 'Диапазон: %1\$d - %2\$d с',
@@ -170,7 +190,8 @@ LocaleKeys.seekResetMsg: 'Настройки перемотки сброшены
     LocaleKeys.subtitleTabPosition: 'Положение',
     LocaleKeys.subtitleTabAdvanced: 'Дополнительно',
     LocaleKeys.subtitleResetToDefaults: 'Сбросить к значениям по умолчанию',
-    LocaleKeys.subtitleResetMsg: 'Настройки субтитров сброшены к значениям по умолчанию',
+    LocaleKeys.subtitleResetMsg:
+        'Настройки субтитров сброшены к значениям по умолчанию',
     LocaleKeys.subtitleFont: 'Шрифт',
     LocaleKeys.subtitleSize: 'Размер',
     LocaleKeys.subtitlePreview: 'Предпросмотр',
@@ -197,8 +218,10 @@ LocaleKeys.seekResetMsg: 'Настройки перемотки сброшены
     LocaleKeys.keyboardTitle: 'Горячие клавиши',
     LocaleKeys.keyboardEnabled: 'Включено',
     LocaleKeys.keyboardDisabled: 'Отключено',
-    LocaleKeys.keyboardInstruction: 'Нажмите на назначение клавиши, чтобы изменить его, затем нажмите новую клавишу.',
-    LocaleKeys.keyboardDisabledWarning: 'Горячие клавиши сейчас отключены. Используйте переключатель сверху, чтобы включить их.',
+    LocaleKeys.keyboardInstruction:
+        'Нажмите на назначение клавиши, чтобы изменить его, затем нажмите новую клавишу.',
+    LocaleKeys.keyboardDisabledWarning:
+        'Горячие клавиши сейчас отключены. Используйте переключатель сверху, чтобы включить их.',
     LocaleKeys.keyboardPressAnyKey: 'Нажмите любую клавишу...',
     LocaleKeys.keyboardUnassigned: 'Не назначено',
     LocaleKeys.keyboardHoldCtrlShift: 'Удерживайте Ctrl + Shift + клавишу',
@@ -224,7 +247,8 @@ LocaleKeys.seekResetMsg: 'Настройки перемотки сброшены
     LocaleKeys.kbdIncreaseSpeed: 'Увеличить скорость',
     LocaleKeys.kbdNextTrack: 'Следующая дорожка',
     LocaleKeys.kbdPreviousTrack: 'Предыдущая дорожка',
-    LocaleKeys.kbdDeleteAndSkip: 'Удалить элемент плейлиста и перейти к следующему',
+    LocaleKeys.kbdDeleteAndSkip:
+        'Удалить элемент плейлиста и перейти к следующему',
     LocaleKeys.kbdShufflePlaylist: 'Перемешать плейлист',
     LocaleKeys.kbdAddBookmark: 'Добавить закладку',
     LocaleKeys.kbdNextBookmark: 'Перейти к следующей закладке',
@@ -233,7 +257,8 @@ LocaleKeys.seekResetMsg: 'Настройки перемотки сброшены
     LocaleKeys.kbdAddAbLoopSegment: 'Добавить сегмент цикла A-B',
     LocaleKeys.kbdToggleAbLoopOverlay: 'Панель цикла A-B',
     LocaleKeys.kbdToggleAbLoopPlayback: 'Запустить/Остановить цикл A-B',
-    LocaleKeys.kbdPreviousAbLoopSegment: 'Перейти к предыдущему сегменту цикла A-B',
+    LocaleKeys.kbdPreviousAbLoopSegment:
+        'Перейти к предыдущему сегменту цикла A-B',
     LocaleKeys.kbdNextAbLoopSegment: 'Перейти к следующему сегменту цикла A-B',
     LocaleKeys.kbdExportAbLoops: 'Экспорт циклов A-B в файл PBF',
 
@@ -249,7 +274,8 @@ LocaleKeys.seekResetMsg: 'Настройки перемотки сброшены
     LocaleKeys.abLoopExportPBF: 'Экспорт PBF',
     LocaleKeys.abLoopClearAll: 'Очистить',
     LocaleKeys.abLoopEmptyTitle: 'Пока нет сегментов цикла A-B',
-    LocaleKeys.abLoopEmptyHint: 'Нажмите Ctrl+L или кликните «Новый сегмент»,\nчтобы настроить и добавить сегмент',
+    LocaleKeys.abLoopEmptyHint:
+        'Нажмите Ctrl+L или кликните «Новый сегмент»,\nчтобы настроить и добавить сегмент',
     LocaleKeys.abLoopKeyNew: 'Новый',
     LocaleKeys.abLoopKeyToggle: 'Переключить',
     LocaleKeys.abLoopKeyPrev: 'Пред.',
@@ -277,16 +303,19 @@ LocaleKeys.seekResetMsg: 'Настройки перемотки сброшены
     LocaleKeys.abLoopEditorUpdate: 'Обновить',
     LocaleKeys.abLoopEditorAdd: 'Добавить',
     LocaleKeys.abLoopEditorInvalidLoopCount: 'Недопустимое количество циклов',
-    LocaleKeys.abLoopEditorInvalidLoopCountMsg: 'Количество циклов должно быть не меньше 1',
+    LocaleKeys.abLoopEditorInvalidLoopCountMsg:
+        'Количество циклов должно быть не меньше 1',
     LocaleKeys.abLoopEditorInvalidDuration: 'Недопустимая длительность',
-    LocaleKeys.abLoopEditorInvalidDurationMsg: 'Длительность должна быть не менее 0,1 секунды',
+    LocaleKeys.abLoopEditorInvalidDurationMsg:
+        'Длительность должна быть не менее 0,1 секунды',
     LocaleKeys.abLoopEditorInvalidInput: 'Недопустимый ввод',
     LocaleKeys.abLoopEditorInvalidInputMsg: 'Проверьте введённые значения: %s',
 
     // Закладки
     LocaleKeys.bookmarkTitle: 'Закладки',
     LocaleKeys.bookmarkEmptyTitle: 'Пока нет закладок',
-    LocaleKeys.bookmarkEmptyHint: 'Нажмите Ctrl+B, чтобы добавить закладку\nв текущей позиции',
+    LocaleKeys.bookmarkEmptyHint:
+        'Нажмите Ctrl+B, чтобы добавить закладку\nв текущей позиции',
     LocaleKeys.bookmarkKeyAdd: 'Добавить',
     LocaleKeys.bookmarkKeyNext: 'След.',
     LocaleKeys.bookmarkKeyPrevious: 'Пред.',

@@ -33,6 +33,7 @@ class LocaleKeys {
   static const menuShowHomeScreen = 'menu.showHomeScreen';
   static const menuShutdownApplication = 'menu.shutdownApplication';
   static const menuLanguage = 'menu.language';
+  static const menuPlaybackBackend = 'menu.playbackBackend';
   static const menuPlaylist = 'menu.playlist';
   static const menuPlaylistType = 'menu.playlistType';
   static const menuDefault = 'menu.default';
@@ -48,7 +49,8 @@ class LocaleKeys {
   static const menuPreviousBookmark = 'menu.previousBookmark';
   static const menuClearAllBookmarks = 'menu.clearAllBookmarks';
   static const menuAbLoopSegments = 'menu.abLoopSegments';
-  static const menuAddSegmentAtCurrentPosition = 'menu.addSegmentAtCurrentPosition';
+  static const menuAddSegmentAtCurrentPosition =
+      'menu.addSegmentAtCurrentPosition';
   static const menuShowSegments = 'menu.showSegments';
   static const menuStartStopABLoopPlayback = 'menu.startStopABLoopPlayback';
   static const menuNextSegment = 'menu.nextSegment';
@@ -62,7 +64,8 @@ class LocaleKeys {
 
   // Dialogs
   static const dialogClearAllBookmarksTitle = 'dialog.clearAllBookmarksTitle';
-  static const dialogClearAllBookmarksMessage = 'dialog.clearAllBookmarksMessage';
+  static const dialogClearAllBookmarksMessage =
+      'dialog.clearAllBookmarksMessage';
   static const dialogClearAllSegmentsTitle = 'dialog.clearAllSegmentsTitle';
   static const dialogClearAllSegmentsMessage = 'dialog.clearAllSegmentsMessage';
   static const dialogDeleteFileTitle = 'dialog.deleteFileTitle';
@@ -71,7 +74,8 @@ class LocaleKeys {
   // Snackbars
   static const snackPlaylistShuffled = 'snack.playlistShuffled';
   static const snackPlaylistShuffledMsg = 'snack.playlistShuffledMsg';
-  static const snackPlaylistEndBehaviorUpdated = 'snack.playlistEndBehaviorUpdated';
+  static const snackPlaylistEndBehaviorUpdated =
+      'snack.playlistEndBehaviorUpdated';
   static const snackPlaylistEndHomeMsg = 'snack.playlistEndHomeMsg';
   static const snackPlaylistEndShutdownMsg = 'snack.playlistEndShutdownMsg';
   static const snackPlaylistBehaviorUpdated = 'snack.playlistBehaviorUpdated';
@@ -256,7 +260,8 @@ class LocaleKeys {
   static const abLoopEditorAddTitle = 'abLoopEditor.addTitle';
   static const abLoopEditorPointA = 'abLoopEditor.pointA';
   static const abLoopEditorHhmmss = 'abLoopEditor.hhmmss';
-  static const abLoopEditorUseCurrentPosition = 'abLoopEditor.useCurrentPosition';
+  static const abLoopEditorUseCurrentPosition =
+      'abLoopEditor.useCurrentPosition';
   static const abLoopEditorDuration = 'abLoopEditor.duration';
   static const abLoopEditorDurationHint = 'abLoopEditor.durationHint';
   static const abLoopEditorSec = 'abLoopEditor.sec';
@@ -270,9 +275,11 @@ class LocaleKeys {
   static const abLoopEditorUpdate = 'abLoopEditor.update';
   static const abLoopEditorAdd = 'abLoopEditor.add';
   static const abLoopEditorInvalidLoopCount = 'abLoopEditor.invalidLoopCount';
-  static const abLoopEditorInvalidLoopCountMsg = 'abLoopEditor.invalidLoopCountMsg';
+  static const abLoopEditorInvalidLoopCountMsg =
+      'abLoopEditor.invalidLoopCountMsg';
   static const abLoopEditorInvalidDuration = 'abLoopEditor.invalidDuration';
-  static const abLoopEditorInvalidDurationMsg = 'abLoopEditor.invalidDurationMsg';
+  static const abLoopEditorInvalidDurationMsg =
+      'abLoopEditor.invalidDurationMsg';
   static const abLoopEditorInvalidInput = 'abLoopEditor.invalidInput';
   static const abLoopEditorInvalidInputMsg = 'abLoopEditor.invalidInputMsg';
 

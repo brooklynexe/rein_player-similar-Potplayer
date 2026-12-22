@@ -36,6 +36,7 @@ class FrTranslations {
     LocaleKeys.menuShowHomeScreen: 'Afficher l’écran d’accueil',
     LocaleKeys.menuShutdownApplication: 'Fermer l’application',
     LocaleKeys.menuLanguage: 'Langue',
+    LocaleKeys.menuPlaybackBackend: 'Moteur de lecture',
     LocaleKeys.menuPlaylist: 'Playlist',
     LocaleKeys.menuPlaylistType: 'Type de playlist',
     LocaleKeys.menuDefault: 'Par défaut',
@@ -51,7 +52,8 @@ class FrTranslations {
     LocaleKeys.menuPreviousBookmark: 'Signet précédent',
     LocaleKeys.menuClearAllBookmarks: 'Effacer tous les signets',
     LocaleKeys.menuAbLoopSegments: 'Segments de boucle A-B',
-    LocaleKeys.menuAddSegmentAtCurrentPosition: 'Ajouter un segment à la position actuelle',
+    LocaleKeys.menuAddSegmentAtCurrentPosition:
+        'Ajouter un segment à la position actuelle',
     LocaleKeys.menuShowSegments: 'Afficher les segments',
     LocaleKeys.menuStartStopABLoopPlayback: 'Démarrer/Arrêter la boucle A-B',
     LocaleKeys.menuNextSegment: 'Segment suivant',
@@ -76,13 +78,20 @@ class FrTranslations {
 
     // Notifications
     LocaleKeys.snackPlaylistShuffled: 'Playlist mélangée',
-    LocaleKeys.snackPlaylistShuffledMsg: 'L’ordre de la playlist a été randomisé',
-    LocaleKeys.snackPlaylistEndBehaviorUpdated: 'Comportement de fin de playlist mis à jour',
-    LocaleKeys.snackPlaylistEndHomeMsg: 'Affichera l’écran d’accueil en fin de playlist',
-    LocaleKeys.snackPlaylistEndShutdownMsg: 'Fermera l’application en fin de playlist',
-    LocaleKeys.snackPlaylistBehaviorUpdated: 'Comportement de playlist mis à jour',
-    LocaleKeys.snackPlaylistLoadClearMsg: 'Les nouveaux fichiers effaceront la playlist',
-    LocaleKeys.snackPlaylistLoadAppendMsg: 'Les nouveaux fichiers seront ajoutés à la playlist',
+    LocaleKeys.snackPlaylistShuffledMsg:
+        'L’ordre de la playlist a été randomisé',
+    LocaleKeys.snackPlaylistEndBehaviorUpdated:
+        'Comportement de fin de playlist mis à jour',
+    LocaleKeys.snackPlaylistEndHomeMsg:
+        'Affichera l’écran d’accueil en fin de playlist',
+    LocaleKeys.snackPlaylistEndShutdownMsg:
+        'Fermera l’application en fin de playlist',
+    LocaleKeys.snackPlaylistBehaviorUpdated:
+        'Comportement de playlist mis à jour',
+    LocaleKeys.snackPlaylistLoadClearMsg:
+        'Les nouveaux fichiers effaceront la playlist',
+    LocaleKeys.snackPlaylistLoadAppendMsg:
+        'Les nouveaux fichiers seront ajoutés à la playlist',
     LocaleKeys.snackBookmarkAdded: 'Signet ajouté',
     LocaleKeys.snackBookmarkAddedMsg: 'Signet enregistré à %s',
     LocaleKeys.snackFailedAddBookmark: 'Échec de l’ajout du signet',
@@ -90,49 +99,62 @@ class FrTranslations {
     LocaleKeys.snackBookmarkDeleted: 'Signet supprimé',
     LocaleKeys.snackBookmarkDeletedMsg: 'Signet supprimé à %s',
     LocaleKeys.snackFailedDeleteBookmark: 'Échec de la suppression du signet',
-    LocaleKeys.snackFailedUpdateBookmarkName: 'Échec de la mise à jour du nom du signet',
-    LocaleKeys.snackNoBookmarksAvailable: 'Aucun signet disponible. Appuyez sur Ctrl+B pour en ajouter.',
+    LocaleKeys.snackFailedUpdateBookmarkName:
+        'Échec de la mise à jour du nom du signet',
+    LocaleKeys.snackNoBookmarksAvailable:
+        'Aucun signet disponible. Appuyez sur Ctrl+B pour en ajouter.',
     LocaleKeys.snackJumpedFirstBookmark: 'Aller au premier signet : %s',
     LocaleKeys.snackJumpedBookmark: 'Aller au signet : %s',
     LocaleKeys.snackJumpedLastBookmark: 'Aller au dernier signet : %s',
     LocaleKeys.snackJumpedToTime: 'Aller à : %s',
     LocaleKeys.snackBookmarksCleared: 'Signets effacés',
-    LocaleKeys.snackBookmarksClearedMsg: 'Tous les signets de cette vidéo ont été supprimés',
+    LocaleKeys.snackBookmarksClearedMsg:
+        'Tous les signets de cette vidéo ont été supprimés',
     LocaleKeys.snackFailedClearBookmarks: 'Échec de l’effacement des signets',
     LocaleKeys.snackABLoopsLoaded: 'Boucles A-B chargées',
-    LocaleKeys.snackSegmentsLoadedFrom: '%1\$d segment(s) chargé(s) depuis %2\$s',
+    LocaleKeys.snackSegmentsLoadedFrom:
+        '%1\$d segment(s) chargé(s) depuis %2\$s',
     LocaleKeys.snackFailedLoadPBF: 'Échec du chargement du fichier PBF : %s',
     LocaleKeys.snackSegmentAdded: 'Segment ajouté',
     LocaleKeys.snackSegmentAddedMsg: 'Segment de boucle A-B ajouté à %s',
     LocaleKeys.snackFailedAddSegment: 'Échec de l’ajout du segment',
-    LocaleKeys.snackUnableGetPosition: 'Impossible d’obtenir la position actuelle',
+    LocaleKeys.snackUnableGetPosition:
+        'Impossible d’obtenir la position actuelle',
     LocaleKeys.snackSegmentUpdated: 'Segment mis à jour',
     LocaleKeys.snackFailedUpdateSegment: 'Échec de la mise à jour du segment',
     LocaleKeys.snackSegmentDeleted: 'Segment supprimé',
     LocaleKeys.snackSegmentDeletedMsg: 'Segment supprimé à %s',
     LocaleKeys.snackFailedDeleteSegment: 'Échec de la suppression du segment',
     LocaleKeys.snackSegmentsCleared: 'Segments effacés',
-    LocaleKeys.snackSegmentsClearedMsg: 'Tous les segments de boucle A-B ont été supprimés',
+    LocaleKeys.snackSegmentsClearedMsg:
+        'Tous les segments de boucle A-B ont été supprimés',
     LocaleKeys.snackFailedClearSegments: 'Échec de l’effacement des segments',
     LocaleKeys.snackImportSuccessful: 'Importation réussie',
-    LocaleKeys.snackImportSuccessfulMsg: '%1\$d segment(s) importé(s) depuis le fichier PBF',
-    LocaleKeys.snackFailedImportPBF: 'Échec de l’importation du fichier PBF : %s',
+    LocaleKeys.snackImportSuccessfulMsg:
+        '%1\$d segment(s) importé(s) depuis le fichier PBF',
+    LocaleKeys.snackFailedImportPBF:
+        'Échec de l’importation du fichier PBF : %s',
     LocaleKeys.snackNoSegmentsToExport: 'Aucun segment à exporter',
     LocaleKeys.snackExportABLoopsTitle: 'Exporter les boucles A-B',
     LocaleKeys.snackExportSuccessful: 'Exportation réussie',
     LocaleKeys.snackExportSuccessfulMsg: 'Boucles A-B exportées vers %s',
-    LocaleKeys.snackFailedExportPBF: 'Échec de l’exportation du fichier PBF : %s',
+    LocaleKeys.snackFailedExportPBF:
+        'Échec de l’exportation du fichier PBF : %s',
     LocaleKeys.snackNoABLoopSegments: 'Aucun segment de boucle A-B disponible',
-    LocaleKeys.snackABLoopStarted: 'Lecture en boucle A-B démarrée (%1\$d segment(s))',
+    LocaleKeys.snackABLoopStarted:
+        'Lecture en boucle A-B démarrée (%1\$d segment(s))',
     LocaleKeys.snackABLoopStopped: 'Lecture en boucle A-B arrêtée',
     LocaleKeys.snackNoSegments: 'Aucun segment disponible',
     LocaleKeys.snackJumpedToSegment: 'Aller au segment %d',
     LocaleKeys.snackAudioTrackChanged: 'Piste audio changée',
     LocaleKeys.snackAudioTrackChangedMsg: 'Passage à %s',
-    LocaleKeys.snackFailedSwitchAudioTrack: 'Échec du changement de piste audio : %s',
+    LocaleKeys.snackFailedSwitchAudioTrack:
+        'Échec du changement de piste audio : %s',
     LocaleKeys.snackSubtitleLoaded: 'Sous-titres chargés',
-    LocaleKeys.snackSubtitleLoadedMsg: 'Fichier de sous-titres chargé avec succès',
-    LocaleKeys.snackSubtitleFormatError: 'Seuls les formats SRT, VTT, ASS et SSA sont pris en charge',
+    LocaleKeys.snackSubtitleLoadedMsg:
+        'Fichier de sous-titres chargé avec succès',
+    LocaleKeys.snackSubtitleFormatError:
+        'Seuls les formats SRT, VTT, ASS et SSA sont pris en charge',
     LocaleKeys.snackFillAllFields: 'Veuillez remplir tous les champs',
     LocaleKeys.snackAlreadyAdded: 'Déjà ajouté',
     LocaleKeys.snackAlreadyAddedMsg: 'Cet album est déjà dans votre playlist',
@@ -143,11 +165,14 @@ class FrTranslations {
     LocaleKeys.snackDeletedAndSkipped: 'Fichier supprimé et passage au suivant',
     LocaleKeys.snackDeletedSuccessfully: 'Fichier supprimé avec succès',
     LocaleKeys.snackKeyBindingUpdated: 'Raccourci mis à jour',
-    LocaleKeys.snackSwappedKeys: 'Raccourcis échangés entre « %1\$s » et « %2\$s »',
+    LocaleKeys.snackSwappedKeys:
+        'Raccourcis échangés entre « %1\$s » et « %2\$s »',
     LocaleKeys.snackKeyAssignedTo: '%1\$s est maintenant affecté à %2\$s',
     LocaleKeys.snackResetComplete: 'Réinitialisation terminée',
-    LocaleKeys.snackResetCompleteMsg: 'Les raccourcis clavier ont été réinitialisés',
-    LocaleKeys.snackErrorLaunchingUrl: 'Erreur lors de l’ouverture de l’URL : %s',
+    LocaleKeys.snackResetCompleteMsg:
+        'Les raccourcis clavier ont été réinitialisés',
+    LocaleKeys.snackErrorLaunchingUrl:
+        'Erreur lors de l’ouverture de l’URL : %s',
 
     // Paramètres de lecture
     LocaleKeys.seekTitle: 'Paramètres des intervalles de lecture',
@@ -157,9 +182,11 @@ class FrTranslations {
     LocaleKeys.seekRegularSeek: 'Lecture normale',
     LocaleKeys.seekBigSeek: 'Grande lecture',
     LocaleKeys.seekAdaptive: 'Adaptatif (basé sur le pourcentage)',
-    LocaleKeys.seekAdaptiveDesc: 'Lecture selon la durée de la vidéo (ex. 1 % ou 5 %)',
+    LocaleKeys.seekAdaptiveDesc:
+        'Lecture selon la durée de la vidéo (ex. 1 % ou 5 %)',
     LocaleKeys.seekFixed: 'Fixe (basé sur les secondes)',
-    LocaleKeys.seekFixedDesc: 'Lecture d’un nombre fixe de secondes (ex. 5 s ou 30 s)',
+    LocaleKeys.seekFixedDesc:
+        'Lecture d’un nombre fixe de secondes (ex. 5 s ou 30 s)',
     LocaleKeys.seekRangePercentSmall: 'Plage : 0,5 % - 10 %',
     LocaleKeys.seekRangePercentBig: 'Plage : 1 % - 20 %',
     LocaleKeys.seekRangeSeconds: 'Plage : %1\$d - %2\$d s',
@@ -197,8 +224,10 @@ class FrTranslations {
     LocaleKeys.keyboardTitle: 'Raccourcis clavier',
     LocaleKeys.keyboardEnabled: 'Activé',
     LocaleKeys.keyboardDisabled: 'Désactivé',
-    LocaleKeys.keyboardInstruction: 'Cliquez sur un raccourci pour le modifier, puis appuyez sur la nouvelle touche à affecter.',
-    LocaleKeys.keyboardDisabledWarning: 'Les raccourcis clavier sont actuellement désactivés. Utilisez l’interrupteur ci-dessus pour les activer.',
+    LocaleKeys.keyboardInstruction:
+        'Cliquez sur un raccourci pour le modifier, puis appuyez sur la nouvelle touche à affecter.',
+    LocaleKeys.keyboardDisabledWarning:
+        'Les raccourcis clavier sont actuellement désactivés. Utilisez l’interrupteur ci-dessus pour les activer.',
     LocaleKeys.keyboardPressAnyKey: 'Appuyez sur une touche...',
     LocaleKeys.keyboardUnassigned: 'Non affecté',
     LocaleKeys.keyboardHoldCtrlShift: 'Maintenir Ctrl + Maj + touche',
@@ -233,7 +262,8 @@ class FrTranslations {
     LocaleKeys.kbdAddAbLoopSegment: 'Ajouter un segment de boucle A-B',
     LocaleKeys.kbdToggleAbLoopOverlay: 'Afficher le panneau de boucle A-B',
     LocaleKeys.kbdToggleAbLoopPlayback: 'Démarrer/Arrêter la boucle A-B',
-    LocaleKeys.kbdPreviousAbLoopSegment: 'Aller au segment de boucle A-B précédent',
+    LocaleKeys.kbdPreviousAbLoopSegment:
+        'Aller au segment de boucle A-B précédent',
     LocaleKeys.kbdNextAbLoopSegment: 'Aller au segment de boucle A-B suivant',
     LocaleKeys.kbdExportAbLoops: 'Exporter les boucles A-B en fichier PBF',
 
@@ -249,7 +279,8 @@ class FrTranslations {
     LocaleKeys.abLoopExportPBF: 'Exporter PBF',
     LocaleKeys.abLoopClearAll: 'Tout effacer',
     LocaleKeys.abLoopEmptyTitle: 'Aucun segment de boucle A-B pour l’instant',
-    LocaleKeys.abLoopEmptyHint: 'Appuyez sur Ctrl+L ou cliquez sur « Nouveau segment »\npour configurer et ajouter un segment',
+    LocaleKeys.abLoopEmptyHint:
+        'Appuyez sur Ctrl+L ou cliquez sur « Nouveau segment »\npour configurer et ajouter un segment',
     LocaleKeys.abLoopKeyNew: 'Nouveau',
     LocaleKeys.abLoopKeyToggle: 'Activer',
     LocaleKeys.abLoopKeyPrev: 'Préc.',
@@ -271,22 +302,27 @@ class FrTranslations {
     LocaleKeys.abLoopEditorLoopCountHint: 'Nombre de répétitions',
     LocaleKeys.abLoopEditorEnableRepeatDelay: 'Activer le délai de répétition',
     LocaleKeys.abLoopEditorRepeatDelay: 'Délai de répétition (millisecondes)',
-    LocaleKeys.abLoopEditorRepeatDelayHint: 'Durée de pause sur la dernière image',
+    LocaleKeys.abLoopEditorRepeatDelayHint:
+        'Durée de pause sur la dernière image',
     LocaleKeys.abLoopEditorTitle: 'Titre (optionnel)',
     LocaleKeys.abLoopEditorTitleHint: 'Description ou étiquette du segment',
     LocaleKeys.abLoopEditorUpdate: 'Mettre à jour',
     LocaleKeys.abLoopEditorAdd: 'Ajouter',
     LocaleKeys.abLoopEditorInvalidLoopCount: 'Nombre de boucles invalide',
-    LocaleKeys.abLoopEditorInvalidLoopCountMsg: 'Le nombre de boucles doit être au moins 1',
+    LocaleKeys.abLoopEditorInvalidLoopCountMsg:
+        'Le nombre de boucles doit être au moins 1',
     LocaleKeys.abLoopEditorInvalidDuration: 'Durée invalide',
-    LocaleKeys.abLoopEditorInvalidDurationMsg: 'La durée doit être d’au moins 0,1 seconde',
+    LocaleKeys.abLoopEditorInvalidDurationMsg:
+        'La durée doit être d’au moins 0,1 seconde',
     LocaleKeys.abLoopEditorInvalidInput: 'Entrée invalide',
-    LocaleKeys.abLoopEditorInvalidInputMsg: 'Veuillez vérifier vos valeurs : %s',
+    LocaleKeys.abLoopEditorInvalidInputMsg:
+        'Veuillez vérifier vos valeurs : %s',
 
     // Signets
     LocaleKeys.bookmarkTitle: 'Signets',
     LocaleKeys.bookmarkEmptyTitle: 'Aucun signet pour l’instant',
-    LocaleKeys.bookmarkEmptyHint: 'Appuyez sur Ctrl+B pour ajouter un signet\nà la position actuelle',
+    LocaleKeys.bookmarkEmptyHint:
+        'Appuyez sur Ctrl+B pour ajouter un signet\nà la position actuelle',
     LocaleKeys.bookmarkKeyAdd: 'Ajouter',
     LocaleKeys.bookmarkKeyNext: 'Suiv.',
     LocaleKeys.bookmarkKeyPrevious: 'Préc.',
@@ -324,7 +360,8 @@ class FrTranslations {
     LocaleKeys.albumLocation: 'Emplacement :',
     LocaleKeys.albumNa: 'N/D',
     LocaleKeys.albumFileNotFound: 'Fichier introuvable',
-    LocaleKeys.albumFailedGetProperties: 'Échec de l’obtention des propriétés du fichier',
+    LocaleKeys.albumFailedGetProperties:
+        'Échec de l’obtention des propriétés du fichier',
 
     // À propos
     LocaleKeys.aboutViewOnGitHub: 'Voir sur GitHub',
