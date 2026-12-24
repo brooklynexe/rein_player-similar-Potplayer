@@ -1,6 +1,9 @@
 import 'dart:async';
 import 'package:get/get.dart';
+import 'package:rein_player/core/playback_backend.dart';
 import 'package:rein_player/core/video_player.dart';
+import 'package:rein_player/features/playback/controller/native_playback_backend_controller.dart';
+import 'package:rein_player/features/settings/controller/settings_controller.dart';
 
 class PlaybackSpeedController extends GetxController {
   static PlaybackSpeedController get to => Get.find();
@@ -40,7 +43,12 @@ class PlaybackSpeedController extends GetxController {
 
   void updateSpeed(double speed) {
     currentSpeed.value = speed;
-    VideoPlayer.getInstance.player.setRate(speed);
+    if (SettingsController.to.settings.playbackBackend ==
+        PlaybackBackendKind.mpv) {
+      unawaited(VideoPlayer.getInstance.player.setRate(speed));
+    } else {
+      unawaited(NativePlaybackBackendController.to.setRate(speed));
+    }
 
     showOverlay.value = true;
 

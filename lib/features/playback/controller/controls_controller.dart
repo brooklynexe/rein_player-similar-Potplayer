@@ -54,6 +54,8 @@ class ControlsController extends GetxController {
     }
   }
 
+  Future<void> seekToStart() => _seek(Duration.zero);
+
   void play() async {
     final currentVideoUrl = VideoAndControlController.to.currentVideoUrl;
     if (currentVideoUrl.isEmpty) {
@@ -377,6 +379,8 @@ class ControlsController extends GetxController {
     );
     await _loadSourceAndAddToPlaylist(item);
   }
+
+  Future<void> openFilePath(String filePath) => _openLocalFile(filePath);
 
   Future<void> _loadSourceAndAddToPlaylist(VideoOrAudioItem item) async {
     await VideoAndControlController.to.loadVideoFromUrl(item);

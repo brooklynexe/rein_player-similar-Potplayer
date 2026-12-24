@@ -11,6 +11,8 @@ import 'package:rein_player/features/playback/controller/bookmark_controller.dar
 import 'package:rein_player/features/playback/controller/subtitle_controller.dart';
 import 'package:rein_player/features/playback/controller/native_playback_backend_controller.dart';
 import 'package:rein_player/features/playback/controller/volume_controller.dart';
+import 'package:rein_player/features/playback/controller/video_processing_controller.dart';
+import 'package:rein_player/features/playback/controller/playback_speed_controller.dart';
 import 'package:rein_player/features/playback/models/video_audio_item.dart';
 import 'package:rein_player/features/player_frame/controller/window_actions_controller.dart';
 import 'package:rein_player/features/playlist/controller/album_content_controller.dart';
@@ -153,9 +155,19 @@ class VideoAndControlController extends GetxController {
     final playbackBackend = SettingsController.to.settings.playbackBackend;
     await NativePlaybackBackendController.to.setBackend(playbackBackend);
     if (playbackBackend == PlaybackBackendKind.mpv) {
-      await videoPlayerController.player.open(Media(media.location));
+      await videoPlayerController.player.open(
+        Media(media.playbackLocation ?? media.location),
+      );
     } else {
-      await NativePlaybackBackendController.to.open(media.location);
+      await NativePlaybackBackendController.to
+          .open(media.playbackLocation ?? media.location);
+    }
+    if (Get.isRegistered<VideoProcessingController>()) {
+      await VideoProcessingController.to.applyToActiveBackend();
+    }
+    if (playbackBackend != PlaybackBackendKind.mpv) {
+      await NativePlaybackBackendController.to
+          .setRate(PlaybackSpeedController.to.currentSpeed.value);
     }
     await VolumeController.to.ensureVolume();
 

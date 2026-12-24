@@ -223,7 +223,7 @@ class AlbumController extends GetxController {
     await AlbumContentController.to.loadDirectory(defaultAlbum.location);
   }
 
-  void removeAlbumFromList(Album albumToRemove) async {
+  Future<void> removeAlbumFromList(Album albumToRemove) async {
     final albumIndex =
         albums.indexWhere((album) => album.location == albumToRemove.location);
     if (albumIndex == -1) return;
