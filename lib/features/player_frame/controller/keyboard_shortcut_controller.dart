@@ -19,6 +19,7 @@ import 'package:rein_player/features/settings/controller/keyboard_preferences_co
 import 'package:rein_player/features/settings/views/keyboard_bindings_modal.dart';
 import 'package:rein_player/features/settings/views/open_url_dialog.dart';
 import 'package:rein_player/features/settings/views/linux_media_input_dialog.dart';
+import 'package:rein_player/features/settings/views/linux_dvb_dialog.dart';
 import 'package:rein_player/features/tools/controller/tools_controller.dart';
 import 'package:rein_player/utils/constants/rp_enums.dart';
 import 'package:rein_player/utils/localization/locale_keys.dart';
@@ -142,6 +143,16 @@ class KeyboardController extends GetxController {
               context,
               analogTuner: true,
             );
+          }
+          return;
+        }
+        if (isCtrlPressed &&
+            !isAltPressed &&
+            !isShiftPressed &&
+            currentKey == keyBindings['open_dvb']) {
+          final context = Get.context;
+          if (context != null) {
+            LinuxDvbDialog.show(context);
           }
           return;
         }

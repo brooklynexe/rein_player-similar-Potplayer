@@ -60,6 +60,13 @@ void main() {
       'v4l2:///dev/video0',
     );
     expect(
+      LinuxMediaInputLocations.videoDevice(
+        backend: PlaybackBackendKind.gstreamer,
+        devicePath: '/dev/video0',
+      ),
+      'v4l2:///dev/video0',
+    );
+    expect(
       LinuxMediaInputLocations.opticalDisc(
         backend: PlaybackBackendKind.mpv,
         devicePath: '/dev/sr0',
@@ -76,9 +83,18 @@ void main() {
       'dvd:///dev/sr0',
     );
     expect(
-      () => LinuxMediaInputLocations.videoDevice(
+      LinuxMediaInputLocations.opticalDisc(
         backend: PlaybackBackendKind.gstreamer,
-        devicePath: '/dev/video0',
+        devicePath: '/dev/sr0',
+        bluRay: false,
+      ),
+      'dvd://',
+    );
+    expect(
+      () => LinuxMediaInputLocations.opticalDisc(
+        backend: PlaybackBackendKind.gstreamer,
+        devicePath: '/dev/sr0',
+        bluRay: true,
       ),
       throwsUnsupportedError,
     );

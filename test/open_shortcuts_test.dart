@@ -48,6 +48,7 @@ void main() {
     expect(bindings['default_open_action'], LogicalKeyboardKey.f12);
     expect(bindings['open_video_device'], LogicalKeyboardKey.keyJ);
     expect(bindings['open_analog_tv'], LogicalKeyboardKey.keyW);
+    expect(bindings['open_dvb'], LogicalKeyboardKey.keyK);
     expect(bindings['open_bluray'], LogicalKeyboardKey.keyD);
   });
 
@@ -81,6 +82,14 @@ void main() {
     expect(
       translations['id']![LocaleKeys.remotePort],
       'Port',
+    );
+    expect(
+      translations['en_US']![LocaleKeys.menuOpenDigitalTv],
+      'Open Digital TV (DVB)',
+    );
+    expect(
+      translations['id']![LocaleKeys.menuOpenDigitalTv],
+      'Buka TV Digital (DVB)',
     );
   });
 }

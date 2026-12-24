@@ -159,8 +159,10 @@ class VideoAndControlController extends GetxController {
         Media(media.playbackLocation ?? media.location),
       );
     } else {
-      await NativePlaybackBackendController.to
-          .open(media.playbackLocation ?? media.location);
+      await NativePlaybackBackendController.to.open(
+        media.playbackLocation ?? media.location,
+        sourceDevice: media.sourceDevice,
+      );
     }
     if (Get.isRegistered<VideoProcessingController>()) {
       await VideoProcessingController.to.applyToActiveBackend();

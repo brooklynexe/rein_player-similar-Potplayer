@@ -23,14 +23,15 @@ indicates a submenu.
 | Default Open Action > | F12 | Selectable Files, Open URL, Open Folder, and Open File Navigator actions are persisted and invoked by F12. |
 | Navigate > | — | Uses the existing Navigator dialog; see [`Navigate.md`](Navigate.md). |
 | Open Screen Capture | Ctrl+S | Linux screen capture is implemented; also remains available under Tools. |
-| Open Webcam/Other Device | Ctrl+J | Enumerates `/dev/video*`; mpv (V4L2) and VLC (V4L2) URI paths are used. GStreamer does not expose a compatible device URI in this app. |
-| Open Analog TV | Ctrl+W | Reuses the Linux V4L2 device picker. Tuner/channel configuration remains external and depends on the tuner driver. |
-| Open Digital TV (BDA device) | Ctrl+K | BDA is Windows-specific. There is no DVB channel/adapter UI or verified DVB input in the Linux app. |
-| Device Settings... | Alt+D | Linux camera/tuner controls remain with the device driver and system tools; no in-app device configuration UI. |
-| Open DVD | Ctrl+D | Opens a selected optical drive with the mpv or VLC backend. Requires the backend's DVD support and system libraries. |
-| Open DVD files (*.IFO)... | — | No dedicated IFO navigator; use Open Folder for mounted/extracted media files. |
-| Open Blu-ray | Ctrl+Alt+D | Opens a selected optical drive with mpv or VLC when its Blu-ray modules/libraries support the disc. |
-| Open Blu-ray files (*.MPLS)... | — | No dedicated MPLS navigator; use Open Folder for mounted/extracted media files. |
+| Open Webcam/Other Device | Ctrl+J | Enumerates `/dev/video*`, displays the bound Linux driver, and opens V4L2 through mpv, VLC, or GStreamer's `v4l2src` URI handler. |
+| Open Analog TV | Ctrl+W | Uses a detected V4L2 tuner; Device Settings exposes supported numeric controls and manual tuner frequency through `v4l2-ctl`. |
+| Open Digital TV (DVB) | Ctrl+K | Lists DVB adapter/frontends, scans with a selected `dvbv5-scan` frequency table, and opens a discovered service through GStreamer. |
+| Device Settings... | — | Shows the detected Linux driver and adjusts writable V4L2 integer/boolean controls with `v4l2-ctl`; kernel modules are not changed by the app. |
+| Open DVD | Ctrl+D | Opens a selected optical drive with mpv or VLC; GStreamer also uses its DVD source when the installed plugin supports it. |
+| Open DVD files (*.IFO)... | — | Selects an IFO file, finds its `VIDEO_TS` root, and opens the structure through the chosen backend. |
+| Open Blu-ray | Ctrl+Alt+D | Opens a selected optical drive with mpv or VLC when their Blu-ray support is available. GStreamer Blu-ray input is not supported. |
+| Open Blu-ray files (*.MPLS)... | — | Selects an MPLS file to locate the containing `BDMV` root; the backend opens its default title, not a guaranteed exact playlist. |
+| Open DVD/Blu-ray folder... | — | Detects a `VIDEO_TS` or `BDMV` structure and opens it through the selected backend. |
 | Load Subtitle... | Alt+O | Loads SRT/VTT/ASS/SSA subtitles with the mpv backend. |
 | Add Subtitle... | — | Existing subtitle-load action is available in the Subtitles menu. |
 | Combine Subtitle... | — | Combines multiple SRT/WebVTT files into one time-sorted SRT track with mpv. ASS/SSA combination is not implemented. |
@@ -67,17 +68,35 @@ indicates a submenu.
   persisted and bound to F12.
 - Subtitle combination currently supports SRT and WebVTT only, and is limited
   to the mpv backend.
-- V4L2 cameras and tuners use mpv or VLC. Analog channel tuning is external;
-  digital DVB channel setup and the PDF's Process subtitles option remain gaps.
-- DVD/Blu-ray device URIs use mpv or VLC. GStreamer device/disc URI support is
-  not exposed by this app. Extracted IFO/MPLS navigation is not implemented.
+- V4L2 cameras use mpv, VLC, or GStreamer. Linux chooses the kernel driver;
+  the app only reports it and adjusts controls exposed by the device through
+  `v4l2-ctl`. Analog frequency support depends on tuner/driver capability.
+- DVB scanning uses `dvbv5-scan` with a selected installed or user-provided
+  frequency table. Supported standards and available services depend on the
+  tuner, table, region, permissions, and GStreamer DVB plugin. The app does not
+  install or switch kernel modules.
+- DVD input can use mpv, VLC, or GStreamer when its DVD source plugin exists.
+  Blu-ray uses mpv or VLC; GStreamer has no Blu-ray source in this app.
+  Selecting an MPLS file locates the BDMV root, but exact playlist selection
+  depends on the backend and is not guaranteed.
 - Screen capture reuses the Linux-native capture implementation. No additional
   dependency is introduced for this Open group.
-- The `.deb` now depends on `libdvdnav4` (DVD navigation; it pulls the
-  distribution's matching `libdvdread` ABI) and `libbluray2` (Blu-ray
-  navigation). These are apt packages; no Dart dependency was added. `v4l-utils`
-  is suggested for optional analog tuner channel configuration.
+- The `.deb` depends on `libdvdnav4` (DVD navigation; it pulls the
+  distribution's matching `libdvdread` ABI), `libbluray2` (Blu-ray support),
+  `v4l-utils` (`v4l2-ctl` for V4L2 controls), and `dvb-tools` (`dvbv5-scan`
+  and DVB frequency tables). These are apt packages. The Flutter
+  `path_provider` package stores DVB scan results in the application support
+  directory; it is resolved by `flutter pub get` and has no separate apt
+  package.
 - Linux device nodes still require suitable user permissions (commonly the
   `video` group). Disc playback availability depends on the drive, selected
   backend build, and system library support; Windows BDA and drive-letter
   actions have no Linux equivalents.
+
+## Resolution support
+
+The app and playback backend do not impose a fixed 720p, 1080p, 2K, 4K, or 8K
+resolution ceiling. Actual playback depends on the file's codec/profile, the
+selected backend, decoder support, available memory, and CPU/GPU performance.
+The mpv setup currently disables hardware decoding, so 4K/8K playback is not
+guaranteed to be smooth; no 8K hardware validation has been performed.

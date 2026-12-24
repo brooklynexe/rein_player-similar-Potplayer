@@ -60,6 +60,7 @@ class KeyboardPreferencesController extends GetxController {
     'default_open_action': LogicalKeyboardKey.f12,
     'open_video_device': LogicalKeyboardKey.keyJ, // With Ctrl
     'open_analog_tv': LogicalKeyboardKey.keyW, // With Ctrl
+    'open_dvb': LogicalKeyboardKey.keyK, // With Ctrl
     'open_bluray': LogicalKeyboardKey.keyD, // With Ctrl+Alt
   };
 
@@ -108,6 +109,7 @@ class KeyboardPreferencesController extends GetxController {
         'default_open_action': LocaleKeys.kbdDefaultOpenAction.tr,
         'open_video_device': LocaleKeys.kbdOpenVideoDevice.tr,
         'open_analog_tv': LocaleKeys.kbdOpenAnalogTv.tr,
+        'open_dvb': LocaleKeys.kbdOpenDigitalTv.tr,
         'open_bluray': LocaleKeys.kbdOpenBluRay.tr,
       };
 

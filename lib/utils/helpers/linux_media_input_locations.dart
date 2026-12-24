@@ -10,9 +10,7 @@ class LinuxMediaInputLocations {
     return switch (backend) {
       PlaybackBackendKind.mpv => 'av://v4l2:$devicePath',
       PlaybackBackendKind.vlc => 'v4l2://$devicePath',
-      PlaybackBackendKind.gstreamer => throw UnsupportedError(
-          'V4L2 device URI playback is not available in the GStreamer backend.',
-        ),
+      PlaybackBackendKind.gstreamer => 'v4l2://$devicePath',
     };
   }
 
@@ -24,9 +22,11 @@ class LinuxMediaInputLocations {
     return switch (backend) {
       PlaybackBackendKind.mpv => bluRay ? 'bd://' : 'dvd://',
       PlaybackBackendKind.vlc => '${bluRay ? 'bluray' : 'dvd'}://$devicePath',
-      PlaybackBackendKind.gstreamer => throw UnsupportedError(
-          'Direct optical-disc playback is not available in the GStreamer backend.',
-        ),
+      PlaybackBackendKind.gstreamer => bluRay
+          ? throw UnsupportedError(
+              'GStreamer does not provide a Blu-ray source in this app.',
+            )
+          : 'dvd://',
     };
   }
 }

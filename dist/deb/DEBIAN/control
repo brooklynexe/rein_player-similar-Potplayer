@@ -1,6 +1,6 @@
 Section: universe/video
 Priority: optional
-Version: 1.0.0
+Version: 1.1.0
 Homepage: https://github.com/Ahurein/rein_player
 Package: reinplayer
 Maintainer: Ebenezer Ahurein
@@ -10,6 +10,5 @@ Depends: libgtk-3-0, libmpv2, libgstreamer1.0-0,
  gstreamer1.0-plugins-good, gstreamer1.0-plugins-bad,
  gstreamer1.0-plugins-ugly, gstreamer1.0-libav, libvlc5, vlc,
  xdg-user-dirs, xdg-desktop-portal, xdg-desktop-portal-gtk, curl,
- libsecret-tools, libdvdnav4, libbluray2
-Suggests: v4l-utils
+ libsecret-tools, libdvdnav4, libbluray2, v4l-utils, dvb-tools
 Description: Rein Player is a lightweight, fast, and intuitive video player for Linux

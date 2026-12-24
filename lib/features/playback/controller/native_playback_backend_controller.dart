@@ -79,10 +79,13 @@ class NativePlaybackBackendController extends GetxController {
     }
   }
 
-  Future<void> open(String location) async {
+  Future<void> open(String location, {String? sourceDevice}) async {
     try {
       await _ensureInitialized();
-      await _channel.invokeMethod<void>('open', {'location': location});
+      await _channel.invokeMethod<void>('open', {
+        'location': location,
+        if (sourceDevice != null) 'sourceDevice': sourceDevice,
+      });
       hasOpenedMedia = true;
       completed.value = false;
       lastError.value = '';
@@ -92,6 +95,16 @@ class NativePlaybackBackendController extends GetxController {
       lastError.value = error.toString();
       rethrow;
     }
+  }
+
+  Future<void> setDvbChannelsFile(String filePath) async {
+    if (!Platform.isLinux) {
+      throw UnsupportedError('DVB playback is supported on Linux only.');
+    }
+    await _channel.invokeMethod<void>(
+      'setDvbChannelsFile',
+      {'path': filePath},
+    );
   }
 
   Future<void> play() async {

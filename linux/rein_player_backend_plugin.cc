@@ -42,6 +42,7 @@ struct Plugin {
   Backend backend = Backend::kMpv;
   GstElement* pipeline = nullptr;
   GstElement* video_balance = nullptr;
+  std::string source_device;
   guint bus_watch_id = 0;
   libvlc_instance_t* vlc_instance = nullptr;
   libvlc_media_player_t* vlc_player = nullptr;
@@ -206,6 +207,23 @@ void apply_vlc_video_properties(Plugin* plugin) {
       static_cast<float>(plugin->hue + 180.0));
 }
 
+void on_gstreamer_source_setup(GstElement* playbin,
+                               GstElement* source,
+                               gpointer user_data) {
+  static_cast<void>(playbin);
+  auto* plugin = static_cast<Plugin*>(user_data);
+  if (plugin->source_device.empty()) {
+    return;
+  }
+  GParamSpec* device_property =
+      g_object_class_find_property(G_OBJECT_GET_CLASS(source), "device");
+  if (device_property != nullptr &&
+      (device_property->flags & G_PARAM_WRITABLE) != 0 &&
+      G_PARAM_SPEC_VALUE_TYPE(device_property) == G_TYPE_STRING) {
+    g_object_set(source, "device", plugin->source_device.c_str(), nullptr);
+  }
+}
+
 gboolean on_gstreamer_bus_message(GstBus* bus,
                                  GstMessage* message,
                                  gpointer user_data) {
@@ -308,6 +326,8 @@ gboolean initialize_gstreamer(Plugin* plugin, std::string* error) {
   gst_app_sink_set_callbacks(GST_APP_SINK(sink), &callbacks, plugin, nullptr);
   g_object_set(pipeline, "video-sink", sink, nullptr);
   g_object_set(pipeline, "video-filter", video_balance, nullptr);
+  g_signal_connect(pipeline, "source-setup",
+                   G_CALLBACK(on_gstreamer_source_setup), plugin);
   gst_object_unref(sink);
 
   GstBus* bus = gst_element_get_bus(pipeline);
@@ -942,6 +962,19 @@ void on_method_call(FlMethodChannel* channel,
     respond(call, get_player_state(plugin));
     return;
   }
+  if (g_strcmp0(method, "setDvbChannelsFile") == 0) {
+    const gchar* path = get_string_argument(arguments, "path");
+    if (path == nullptr || *path == '\0') {
+      respond_error(call, "invalid_argument",
+                    "A DVB channel configuration file is required.");
+    } else if (!g_setenv("GST_DVB_CHANNELS_CONF", path, TRUE)) {
+      respond_error(call, "environment_error",
+                    "Could not configure the GStreamer DVB channel file.");
+    } else {
+      respond(call, fl_value_new_bool(true));
+    }
+    return;
+  }
   if (g_strcmp0(method, "setBackend") == 0) {
     const gchar* backend = get_string_argument(arguments, "backend");
     if (g_strcmp0(backend, "mpv") == 0) {
@@ -962,6 +995,9 @@ void on_method_call(FlMethodChannel* channel,
   }
   if (g_strcmp0(method, "open") == 0) {
     const gchar* location = get_string_argument(arguments, "location");
+    const gchar* source_device =
+        get_string_argument(arguments, "sourceDevice");
+    plugin->source_device = source_device == nullptr ? "" : source_device;
     std::string error;
     bool success = false;
     if (plugin->backend == Backend::kGStreamer) {

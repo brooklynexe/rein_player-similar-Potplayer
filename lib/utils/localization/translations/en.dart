@@ -68,15 +68,46 @@ class EnTranslations {
         'Could not list media in subfolders: @error',
     LocaleKeys.menuOpenVideoDevice: 'Open Webcam/Video Device',
     LocaleKeys.menuOpenAnalogTv: 'Open Analog TV Tuner',
+    LocaleKeys.menuOpenDigitalTv: 'Open Digital TV (DVB)',
     LocaleKeys.menuOpenDvd: 'Open DVD',
     LocaleKeys.menuOpenBluRay: 'Open Blu-ray',
+    LocaleKeys.menuOpenDvdFiles: 'Open DVD files (*.IFO)...',
+    LocaleKeys.menuOpenBluRayFiles: 'Open Blu-ray playlist (*.MPLS)...',
+    LocaleKeys.menuOpenDiscFolder: 'Open DVD/Blu-ray folder...',
     LocaleKeys.linuxMediaInputOnly: 'This source is available on Linux only.',
     LocaleKeys.linuxVideoDeviceNote:
         'Choose a V4L2 device. Your user must have permission to access it.',
     LocaleKeys.linuxAnalogTunerNote:
-        'Choose a V4L2 tuner device. Tune channels with your system tuner tools first.',
+        'Choose a detected V4L2 TV tuner. Set its frequency and controls in Device Settings.',
     LocaleKeys.linuxNoVideoDevices: 'No /dev/video* devices were found.',
+    LocaleKeys.linuxNoAnalogTuners:
+        'No V4L2 device reporting a TV tuner was found.',
     LocaleKeys.linuxNoOpticalDevices: 'No DVD or Blu-ray drive was found.',
+    LocaleKeys.linuxDeviceSettings: 'Device Settings',
+    LocaleKeys.linuxDeviceDriver: 'Linux driver: @driver',
+    LocaleKeys.linuxNoAdjustableControls:
+        'This device exposes no adjustable integer controls.',
+    LocaleKeys.linuxDeviceControlsUnavailable:
+        'Could not read V4L2 controls. Check that v4l-utils is installed and the device is accessible: @error',
+    LocaleKeys.linuxControlSetFailed: 'Could not change @control: @error',
+    LocaleKeys.linuxTunerFrequency: 'Tuner frequency (MHz)',
+    LocaleKeys.linuxSetTunerFrequency: 'Tune',
+    LocaleKeys.linuxNoDvbFrontends: 'No Linux DVB frontend was detected.',
+    LocaleKeys.linuxDvbDevice: 'DVB device',
+    LocaleKeys.linuxDvbFrontend:
+        'Adapter @adapter / Frontend @frontend (@driver, @path)',
+    LocaleKeys.linuxNoDvbScanTables:
+        'No DVB frequency tables were found. Install dvb-tools or choose a scan file.',
+    LocaleKeys.linuxSelectDvbScanTable: 'Frequency scan table',
+    LocaleKeys.linuxChooseDvbScanTable: 'Choose scan file',
+    LocaleKeys.linuxDvbScan: 'Scan channels',
+    LocaleKeys.linuxDvbScanning: 'Scanning DVB frequencies…',
+    LocaleKeys.linuxDvbChannels: 'Discovered channels',
+    LocaleKeys.linuxDvbSavedScans: 'Saved channel scans',
+    LocaleKeys.linuxDvbNoChannels: 'The scan found no services.',
+    LocaleKeys.linuxDvbScanFailed: 'DVB scan failed: @error',
+    LocaleKeys.linuxDvbScanHint:
+        'Select a regional/standard frequency table supported by your tuner. DVB scanning requires device access.',
     LocaleKeys.linuxMediaInputFailed:
         'Could not open this device. Check backend support, device permissions, and installed media libraries: @error',
     LocaleKeys.subtitleBackendRequired:
@@ -379,6 +410,7 @@ class EnTranslations {
     LocaleKeys.kbdDefaultOpenAction: 'Default Open Action',
     LocaleKeys.kbdOpenVideoDevice: 'Open Webcam/Video Device',
     LocaleKeys.kbdOpenAnalogTv: 'Open Analog TV Tuner',
+    LocaleKeys.kbdOpenDigitalTv: 'Open Digital TV (DVB)',
     LocaleKeys.kbdOpenBluRay: 'Open Blu-ray',
     LocaleKeys.kbdOpenUrl: 'Open URL',
     LocaleKeys.kbdOpenFolder: 'Open Folder',

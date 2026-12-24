@@ -109,7 +109,11 @@ class ControlsController extends GetxController {
     await _pickFileAndPlay();
   }
 
-  Future<void> openUrl(String url, {bool recordInHistory = true}) async {
+  Future<void> openUrl(
+    String url, {
+    bool recordInHistory = true,
+    String? sourceDevice,
+  }) async {
     final uri = Uri.tryParse(url);
     if (uri == null || uri.scheme.isEmpty) {
       throw ArgumentError.value(url, 'url', 'Invalid URL');
@@ -120,7 +124,11 @@ class ControlsController extends GetxController {
         : uri.host.isNotEmpty
             ? uri.host
             : url;
-    final item = VideoOrAudioItem(name, uri.toString());
+    final item = VideoOrAudioItem(
+      name,
+      uri.toString(),
+      sourceDevice: sourceDevice,
+    );
     await _loadSourceAndAddToPlaylist(item);
     if (recordInHistory && !_hasSensitiveUrlCredential(uri)) {
       await SettingsController.to.addUrlToHistory(uri.toString());
@@ -225,6 +233,25 @@ class ControlsController extends GetxController {
         backend: backend,
         devicePath: devicePath,
       ),
+      recordInHistory: false,
+    );
+  }
+
+  Future<void> openDvbChannel({
+    required String channel,
+    required String channelsFile,
+  }) async {
+    if (!Platform.isLinux || channel.trim().isEmpty) {
+      throw ArgumentError.value(channel, 'channel', 'Invalid DVB channel');
+    }
+    await NativePlaybackBackendController.to.setDvbChannelsFile(channelsFile);
+    await NativePlaybackBackendController.to
+        .setBackend(PlaybackBackendKind.gstreamer);
+    await SettingsController.to
+        .updatePlaybackBackend(PlaybackBackendKind.gstreamer);
+    await openUrl(
+      'dvb://${Uri.encodeComponent(channel)}',
+      recordInHistory: false,
     );
   }
 
@@ -251,7 +278,106 @@ class ControlsController extends GetxController {
         devicePath,
       );
     }
-    await openUrl(location);
+    await openUrl(
+      location,
+      recordInHistory: false,
+      sourceDevice: devicePath,
+    );
+  }
+
+  Future<void> openLinuxDiscFile({required bool bluRay}) async {
+    if (!Platform.isLinux) {
+      throw UnsupportedError('Disc structures are supported on Linux only.');
+    }
+    final result = await FilePicker.platform.pickFiles(
+      type: FileType.custom,
+      allowedExtensions: [bluRay ? 'mpls' : 'ifo'],
+      allowMultiple: false,
+    );
+    final filePath = result?.files.single.path;
+    if (filePath == null) return;
+    final file = File(filePath);
+    if (!await file.exists()) {
+      throw FileSystemException(
+          'Selected disc structure was not found.', filePath);
+    }
+    final expectedExtension = bluRay ? '.mpls' : '.ifo';
+    if (path.extension(filePath).toLowerCase() != expectedExtension) {
+      throw ArgumentError.value(filePath, 'filePath', 'Invalid disc structure');
+    }
+    final selectedDirectory = file.parent;
+    final discRoot = bluRay
+        ? _findAncestorDirectory(selectedDirectory.path, 'BDMV')
+        : _findAncestorDirectory(selectedDirectory.path, 'VIDEO_TS');
+    if (discRoot == null) {
+      throw ArgumentError.value(filePath, 'filePath', 'Invalid disc structure');
+    }
+    await _openLinuxDiscRoot(discRoot, bluRay: bluRay);
+  }
+
+  Future<void> openLinuxDiscFolder() async {
+    if (!Platform.isLinux) {
+      throw UnsupportedError('Disc folders are supported on Linux only.');
+    }
+    final folderPath = await FilePicker.platform.getDirectoryPath();
+    if (folderPath == null || folderPath.isEmpty) return;
+    final folder = Directory(folderPath);
+    if (!await folder.exists()) {
+      throw FileSystemException('Selected folder was not found.', folderPath);
+    }
+    final folderName = path.basename(folderPath).toUpperCase();
+    if (folderName == 'VIDEO_TS' ||
+        await Directory(path.join(folderPath, 'VIDEO_TS')).exists()) {
+      final root = folderName == 'VIDEO_TS' ? folder.parent.path : folderPath;
+      await _openLinuxDiscRoot(root, bluRay: false);
+      return;
+    }
+    if (folderName == 'BDMV' ||
+        await Directory(path.join(folderPath, 'BDMV')).exists()) {
+      final root = folderName == 'BDMV' ? folder.parent.path : folderPath;
+      await _openLinuxDiscRoot(root, bluRay: true);
+      return;
+    }
+    throw ArgumentError.value(
+      folderPath,
+      'folderPath',
+      'No VIDEO_TS or BDMV structure was found.',
+    );
+  }
+
+  Future<void> _openLinuxDiscRoot(
+    String discRoot, {
+    required bool bluRay,
+  }) async {
+    final backend = SettingsController.to.settings.playbackBackend;
+    final location = LinuxMediaInputLocations.opticalDisc(
+      backend: backend,
+      devicePath: discRoot,
+      bluRay: bluRay,
+    );
+    if (backend == PlaybackBackendKind.mpv) {
+      await VideoPlayer.getInstance.setProperty(
+        bluRay ? 'bluray-device' : 'dvd-device',
+        discRoot,
+      );
+    }
+    await openUrl(
+      location,
+      recordInHistory: false,
+      sourceDevice: backend == PlaybackBackendKind.gstreamer ? discRoot : null,
+    );
+  }
+
+  String? _findAncestorDirectory(String directoryPath, String name) {
+    var directory = Directory(directoryPath);
+    while (true) {
+      if (path.basename(directory.path).toUpperCase() == name) {
+        return directory.parent.path;
+      }
+      final parent = directory.parent;
+      if (parent.path == directory.path) return null;
+      directory = parent;
+    }
   }
 
   Future<void> openFromClipboard() async {

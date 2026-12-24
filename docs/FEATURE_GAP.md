@@ -21,10 +21,10 @@ Status means code-level support, not that a screenshot/menu entry exists:
 Evidence below comes from Dart sources, `pubspec.yaml`, the Debian package
 control file and `dist/build.sh`—not README claims. The baseline source files
 required by current Linux playback, tools, and playlist integrations have
-since been restored and wired into the Flutter application. Flutter/Dart are
-available in the implementation environment. The Navigate group and the
-English (US)/Indonesian language restriction are now implemented; validation
-and packaging are still in progress.
+since been restored and wired into the Flutter application. The Navigate
+group and the English (US)/Indonesian language restriction are implemented.
+The current environment provides Flutter through its configured SDK path,
+although it is not on the shell's default `PATH`.
 
 ## Feature comparison
 
@@ -33,7 +33,7 @@ and packaging are still in progress.
 | Main menu, playback/window basics | `Main.pdf` p. 1–2; `Playback.pdf` p. 1; `Window Size.pdf` p. 1 | Sebagian | [`menu_items.dart`](../lib/features/settings/views/menu/menu_items.dart): open, playback, subtitles, audio, window size, preferences, playlist, bookmarks and A-B loop. [`window_actions_controller.dart`](../lib/features/player_frame/controller/window_actions_controller.dart): minimize/maximize/fullscreen. | Preserve existing menu/actions; add only missing items when their feature group is approved. | Rendah | P1 |
 | Keyboard shortcut configuration | `Main.pdf` p. 2; `Preferences.pdf` p. 1 | Ada | [`keyboard_preferences_controller.dart`](../lib/features/settings/controller/keyboard_preferences_controller.dart) persists remappable bindings and shortcut enablement; [`keyboard_bindings_modal.dart`](../lib/features/settings/views/keyboard_bindings_modal.dart) provides the UI. Current shortcuts are not identical to PotPlayer's. | Keep current bindings and remapping; add only individual missing actions in the feature group that owns them. | Rendah | P2 |
 | Navigate: File/Album/URL/Menu Navigator; chapters, bookmarks, seek navigation | `Main.pdf` p. 2; `Navigate.pdf` p. 1; `Playback.pdf` p. 1 | Sebagian | [`navigator_dialog.dart`](../lib/features/player_frame/views/navigator_dialog.dart) implements File, Album, URL, and Menu Navigator sections; F3 opens it from [`keyboard_shortcut_controller.dart`](../lib/features/player_frame/controller/keyboard_shortcut_controller.dart). Existing bookmarks, A-B loops, and configurable seek settings remain. Chapter browsing is not implemented. | Preserve the new navigator and existing bookmark/loop behavior; add chapter navigation only after verifying metadata support across Linux backends. | Sedang | P1 |
-| Open sources and external media | `Main.pdf` p. 2; `Open.pdf` pp. 1–16 | Sebagian | [`controls_controller.dart`](../lib/features/playback/controller/controls_controller.dart) handles file filters, recursive folders, URL history, clipboard entries, webcams/V4L2, and optical devices. [`menu_items.dart`](../lib/features/settings/views/menu/menu_items.dart) exposes default Open actions, remote FTP/WebDAV/HTTP(S), capture, and subtitles. See [`inventory/Open.md`](inventory/Open.md). | Preserve the supported Linux paths. Remaining gaps: URL Process subtitles option, integrated analog channel/device settings, DVB channel setup, dedicated IFO/MPLS navigation, and GStreamer-specific capture/disc source support. Windows BDA/drive-letter features have no direct Linux equivalent. | Sedang | P1 |
+| Open sources and external media | `Main.pdf` p. 2; `Open.pdf` pp. 1–16 | Sebagian | [`controls_controller.dart`](../lib/features/playback/controller/controls_controller.dart), [`linux_dvb.dart`](../lib/utils/helpers/linux_dvb.dart), and [`linux_video_devices.dart`](../lib/utils/helpers/linux_video_devices.dart) implement V4L2 driver/control discovery, DVB scan/channel handling, disc structures, and backend source selection. | Preserve device/kernel ownership; support detected Linux devices and backend-specific paths. Remaining gaps: URL Process subtitles, guaranteed MPLS playlist selection, GStreamer Blu-ray input, and physical-device verification. Windows BDA/drive-letter features have no direct Linux equivalent. | Sedang–tinggi | P1 |
 | Album and favorites | `Main.pdf` p. 2; `Album or Favorite.pdf` p. 1 | Sebagian | [`album_controller.dart`](../lib/features/playlist/controller/album_controller.dart) adds current item/folder to favorites and persists albums. Menu contains add/edit actions. | Compare the PDF's favorite operations with the existing album/favorites UI and implement only missing operations. | Sedang | P2 |
 | Playback, repeat, speed and playlist navigation | `Main.pdf` p. 2; `Playback.pdf` p. 1; `Playlist.pdf` p. 1 | Sebagian | [`controls_controller.dart`](../lib/features/playback/controller/controls_controller.dart), [`playback_speed_controller.dart`](../lib/features/playback/controller/playback_speed_controller.dart), [`album_content_controller.dart`](../lib/features/playlist/controller/album_content_controller.dart), keyboard bindings. | Add missing repeat/loop modes or playback policies as separate menu-group work; do not replace implemented seek/speed/shuffle/bookmark/A-B actions. | Sedang | P1 |
 | Playlist sorting and controls | `Main.pdf` p. 30–81; `Playlist.pdf` p. 1 | Sebagian | Playlist and album controllers and playlist UI exist; menu exposes playlist type, load behavior, shuffle and control panel. | Implement missing sort modes and playlist operations using existing playlist state/UI. | Sedang | P2 |
@@ -41,6 +41,7 @@ and packaging are still in progress.
 | Audio tracks and external audio | `Main.pdf` p. 2, 22–29; `Audio.pdf` p. 1 | Sebagian | [`audio_track_controller.dart`](../lib/features/playback/controller/audio_track_controller.dart) selects tracks and loads external audio on mpv; `media_kit` is already a dependency. | Add the missing supported audio controls through existing backend APIs; gate backend-specific capabilities clearly. | Sedang | P2 |
 | Audio equalizer, presets, output/channel and effects | `Main.pdf` p. 22–29; `Audio.pdf` p. 1 | Belum | No equalizer/effects controller or working UI exists in tracked `lib/`; current audio code only covers track selection/loading. | First confirm mpv/libmpv filter and channel capabilities on target Debian packages; implement supported controls without promising Windows device/driver options. | Tinggi | P2 |
 | Video processing and display controls | `Main.pdf` p. 10–14, 22–29; `Video.pdf` p. 1 | Sebagian | [`video_processing_controller.dart`](../lib/features/playback/controller/video_processing_controller.dart) applies brightness/contrast/saturation/hue through the selected native backend; [`video_and_controls_controller.dart`](../lib/features/playback/controller/video_and_controls_controller.dart) wires settings into backend switching. | Verify each property on GStreamer/VLC and retain explicit backend limits; add controls only for confirmed supported processing. | Tinggi | P1 |
+| Resolution and high-resolution playback | `Main.pdf` pp. 10–14, 22–29 | Sebagian | No explicit application resolution cap is present. [`video_player.dart`](../lib/core/video_player.dart) currently sets mpv `hwdec=no`; native GStreamer/VLC frames are copied through [`rein_player_backend_plugin.cc`](../linux/rein_player_backend_plugin.cc). | Accept supported media resolutions without promising that every codec or machine can decode them in real time. Hardware decoding and 8K need per-backend testing. | Tinggi | P1 |
 | Aspect ratio, frame size and window sizing | `Main.pdf` p. 2; `Aspect Ratio.pdf` p. 1; `Frame Size.pdf` p. 1; `Window Size.pdf` p. 1 | Sebagian | Window minimize/maximize/fullscreen exists. No aspect-ratio/frame-size menu implementation found in tracked Dart sources. | Add mpv-backed aspect/scale modes and window sizing separately; preserve current fullscreen/window actions. | Sedang | P2 |
 | Filters and decoder selection | `Main.pdf` p. 2; `Filters.pdf` p. 1; `Video.pdf` p. 1 | Sebagian | `VideoPlayer` has a `setProperty` wrapper, but startup forces `hwdec=no`; no filter/decoder selection UI exists. | Expose only properties supported by the selected backend; provide safe defaults and make unsupported filters explicit. Exact DirectShow/Windows filter components are **tidak bisa di Linux**. | Tinggi | P2 |
 | Skins, UI behavior and miscellaneous playback options | `Main.pdf` p. 2; `Skins.pdf` p. 1; `Misc.pdf` p. 1 | Sebagian | Flutter theme and custom menu exist, but no PotPlayer skin import/selector or broad misc-options dialog was found. | Map portable visual/player preferences to Flutter settings; do not reproduce Windows skin binaries or OS-specific hooks. | Sedang–tinggi | P3 |
@@ -54,16 +55,19 @@ and packaging are still in progress.
 The `.deb` build is implemented by `dist/build.sh deb`: it expects a completed
 Flutter Linux release bundle under `build/linux/x64/release/bundle`, stages it,
 and invokes `dpkg-deb --build`. CI's Linux job runs `flutter build linux
---release` before that script. The Flutter/Dart SDK, `dpkg-deb`, and `strip`
-are available in the implementation environment.
+--release` before that script.
 
 `dist/deb/DEBIAN/control` currently declares these apt runtime packages:
 `libgtk-3-0`, `libmpv2`, `libgstreamer1.0-0`,
 `libgstreamer-plugins-base1.0-0`, `gstreamer1.0-plugins-base`,
 `gstreamer1.0-plugins-good`, `gstreamer1.0-plugins-bad`,
 `gstreamer1.0-plugins-ugly`, `gstreamer1.0-libav`, `libvlc5`, `vlc`,
-`xdg-user-dirs`, `xdg-desktop-portal`, `xdg-desktop-portal-gtk`, `curl`, and
-`libsecret-tools`.
+`xdg-user-dirs`, `xdg-desktop-portal`, `xdg-desktop-portal-gtk`, `curl`,
+`libsecret-tools`, `libdvdnav4`, `libbluray2`, `v4l-utils`, and `dvb-tools`.
+`v4l-utils` provides `v4l2-ctl` for V4L2 device controls; `dvb-tools` provides
+`dvbv5-scan` and DVB scan tables. The Flutter package `path_provider`
+(`^2.1.5`) stores scan results in the app support directory; it is resolved
+through `flutter pub get` and has no separate apt package.
 
 The restored remote playlist/WebDAV implementation uses the `curl` executable
 and `secret-tool`; these are supplied by the apt packages `curl` and
@@ -90,29 +94,31 @@ Debian/Ubuntu apt repositories.
    was fixed as part of the touched UI.
 3. `flutter build linux --release` and `dist/build.sh deb` succeeded after the
    Open follow-up. Package metadata includes `libdvdnav4` and `libbluray2`;
-   `libdvdread` is installed transitively by `libdvdnav4`. `v4l-utils` is an
-   optional apt suggestion for analog tuner channel setup.
+   `libdvdread` is installed transitively by `libdvdnav4`.
 4. `dist/build.sh deb` removes `build/deb_package`, strips libraries in the
    release bundle, and edits the source control file's version in place.
    Preserve and restore `dist/deb/DEBIAN/control` when validating a package,
    and do not overwrite unrelated user changes.
+5. In this Open continuation, all 11 targeted DVB/V4L2/Open tests passed,
+   targeted Dart analysis reported no issues, `flutter build linux --release`
+   succeeded, and `./dist/build.sh deb` produced a Debian package whose
+   metadata includes `v4l-utils` and `dvb-tools`. Physical DVB, tuner, DVD,
+   and Blu-ray hardware was not available for runtime validation.
 
 ## Current staged plan
 
 Implementation proceeds directly on `main` as requested, one menu group at a
-time. The Navigate and Open groups and English (US)/Indonesian allowlist are
-implemented and tested. Preserve existing backends and
-behavior. For each group, run focused tests, static checks, Linux release
-build, inspect `.deb` contents/dependencies, update this gap table, and provide
-manual test steps.
+time. The earlier Navigate/Open work and English (US)/Indonesian allowlist are
+implemented. This continuation adds Linux input/device support and needs the
+validation listed above. Preserve existing backends and behavior.
 
 1. **Playback:** add missing repeat/playback policies and controls; keep current
    speed, transport, playlist navigation and shuffle semantics.
 2. **Open — implemented for supported Linux backends:** multiple media and
    playlist selection, URL history/options, file filters, default action,
-   recursive folders, subtitle combination, V4L2 sources, and direct DVD/
-   Blu-ray URIs. Remaining DVB setup, subtitle processing option, analog tuner
-   controls, and dedicated IFO/MPLS navigation are listed in
+   recursive folders, subtitle combination, V4L2 controls, DVB scanning, and
+   disc folder/file picking. Remaining subtitle processing, exact MPLS title
+   selection, and GStreamer Blu-ray input are listed in
    [`inventory/Open.md`](inventory/Open.md).
 3. **Album/Favorites and Playlist:** implement missing favorite management,
    sort and playlist actions without rewriting albums or playlist storage.
@@ -135,8 +141,8 @@ manual test steps.
 14. **Playback/System Info:** add Linux-relevant diagnostics, excluding
     Windows-only driver/API fields.
 
-No new branch has been created. This Open follow-up is still uncommitted; the
-requested destination remains the main branch.
+No new branch has been created. This Open follow-up is being developed on
+`main`; its changes are not yet committed.
 
 ## Manual verification — Navigate, Open, and languages
 
@@ -176,15 +182,24 @@ requested destination remains the main branch.
     embedded credentials are not retained in history.
 11. With mpv selected, combine at least two SRT/WebVTT files and reload them.
     Confirm ASS/SSA files are not offered by the combine picker.
-12. With a Linux webcam, test Open Webcam/Video Device with mpv and VLC and
-    check device permissions. If an analog tuner is present, configure its
-    channel with system tooling before opening it. Try DVD/Blu-ray only on a
-    drive with supported backend modules/libraries; no hardware is available
-    in CI to validate these inputs.
-9. To build/install the package locally, use `flutter build linux --release`
-   and `./dist/build.sh deb`; package installation automatically pulls in
-   declared dependencies. Additional apt dependencies are `curl`,
-   `libsecret-tools`, `libdvdnav4`, and `libbluray2`; apt installs the matching
-   `libdvdread` ABI transitively. `v4l-utils` is suggested (optional) for
-   analog tuner controls. The Dart dependency `xml` is resolved through
-   `flutter pub get`; it has no apt package.
+12. With a Linux webcam, test Open Webcam/Video Device with each available
+    backend and check device permissions. If a V4L2 analog tuner is present,
+    confirm the app detects its driver, opens its controls, and applies a
+    supported frequency/control.
+13. With a supported DVB adapter, choose an installed or custom scan table,
+    scan for services, select a saved channel, and confirm GStreamer playback.
+    DVB tables, signal, and services are region- and hardware-dependent.
+14. Try DVD/Blu-ray drives and VIDEO_TS/BDMV folders or IFO/MPLS files only
+    with backend support present. Confirm DVD playback separately on GStreamer,
+    mpv, and VLC; Blu-ray and exact MPLS playlist selection remain backend
+    dependent. No such hardware is available in CI.
+
+### Package validation
+
+Build locally with `flutter build linux --release` and `./dist/build.sh deb`;
+package installation automatically pulls in declared apt dependencies,
+including `v4l-utils` and `dvb-tools` for V4L2 controls and DVB scanning.
+Existing apt dependencies include `curl`, `libsecret-tools`, `libdvdnav4`, and
+`libbluray2`; apt installs the matching `libdvdread` ABI transitively. Flutter
+packages `xml` and `path_provider` are resolved by `flutter pub get` and have
+no separate apt packages.

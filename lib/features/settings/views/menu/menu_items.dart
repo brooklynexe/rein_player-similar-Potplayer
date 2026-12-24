@@ -27,6 +27,7 @@ import 'package:rein_player/features/settings/views/control_panel_modal.dart';
 import 'package:rein_player/features/settings/views/playback_system_info_dialog.dart';
 import 'package:rein_player/features/settings/views/open_url_dialog.dart';
 import 'package:rein_player/features/settings/views/linux_media_input_dialog.dart';
+import 'package:rein_player/features/settings/views/linux_dvb_dialog.dart';
 import 'package:rein_player/features/playlist/controller/album_controller.dart';
 import 'package:rein_player/features/playlist/views/edit_favorites_modal.dart';
 import 'package:rein_player/features/settings/views/screen_capture_settings_modal.dart';
@@ -173,6 +174,27 @@ List<RpMenuItem> get defaultMenuData {
           },
         ),
         RpMenuItem(
+          icon: Icons.live_tv,
+          text: LocaleKeys.menuOpenDigitalTv.tr,
+          shortcut: 'Ctrl+K',
+          onTap: () {
+            final context = Get.context;
+            if (context != null) {
+              LinuxDvbDialog.show(context);
+            }
+          },
+        ),
+        RpMenuItem(
+          icon: Icons.settings_input_component,
+          text: LocaleKeys.linuxDeviceSettings.tr,
+          onTap: () {
+            final context = Get.context;
+            if (context != null) {
+              LinuxMediaInputDialog.showDeviceSettings(context);
+            }
+          },
+        ),
+        RpMenuItem(
           icon: Icons.disc_full,
           text: LocaleKeys.menuOpenDvd.tr,
           onTap: () {
@@ -190,6 +212,48 @@ List<RpMenuItem> get defaultMenuData {
             final context = Get.context;
             if (context != null) {
               LinuxMediaInputDialog.showOpticalDisc(context, bluRay: true);
+            }
+          },
+        ),
+        RpMenuItem(
+          icon: Icons.folder_open,
+          text: LocaleKeys.menuOpenDiscFolder.tr,
+          onTap: () async {
+            try {
+              await ControlsController.to.openLinuxDiscFolder();
+            } catch (error) {
+              RpSnackbar.error(
+                message: LocaleKeys.linuxMediaInputFailed
+                    .trParams({'error': error.toString()}),
+              );
+            }
+          },
+        ),
+        RpMenuItem(
+          icon: Icons.video_file,
+          text: LocaleKeys.menuOpenDvdFiles.tr,
+          onTap: () async {
+            try {
+              await ControlsController.to.openLinuxDiscFile(bluRay: false);
+            } catch (error) {
+              RpSnackbar.error(
+                message: LocaleKeys.linuxMediaInputFailed
+                    .trParams({'error': error.toString()}),
+              );
+            }
+          },
+        ),
+        RpMenuItem(
+          icon: Icons.playlist_play,
+          text: LocaleKeys.menuOpenBluRayFiles.tr,
+          onTap: () async {
+            try {
+              await ControlsController.to.openLinuxDiscFile(bluRay: true);
+            } catch (error) {
+              RpSnackbar.error(
+                message: LocaleKeys.linuxMediaInputFailed
+                    .trParams({'error': error.toString()}),
+              );
             }
           },
         ),
