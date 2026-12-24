@@ -19,6 +19,28 @@ class LocaleKeys {
   // Menu
   static const menuNavigate = 'menu.navigate';
   static const menuOpenFile = 'menu.openFile';
+  static const menuOpenRemote = 'menu.openRemote';
+  static const menuLoadSubtitle = 'menu.loadSubtitle';
+  static const menuReloadSubtitle = 'menu.reloadSubtitle';
+  static const menuOpenScreenCapture = 'menu.openScreenCapture';
+  static const menuConnect = 'menu.connect';
+  static const remoteConnectionName = 'remote.connectionName';
+  static const remoteHostRootPath = 'remote.hostRootPath';
+  static const remoteUsername = 'remote.username';
+  static const remotePassword = 'remote.password';
+  static const remotePort = 'remote.port';
+  static const remoteSsl = 'remote.ssl';
+  static const remotePassive = 'remote.passive';
+  static const remoteInvalidPort = 'remote.invalidPort';
+  static const remoteInvalidAddress = 'remote.invalidAddress';
+  static const remoteCredentialStoreFailed = 'remote.credentialStoreFailed';
+  static const openUrlInvalid = 'openUrl.invalid';
+  static const openUrlInvalidHost = 'openUrl.invalidHost';
+  static const subtitleBackendRequired = 'subtitle.backendRequired';
+  static const subtitleLoadFailed = 'subtitle.loadFailed';
+  static const snackNoSupportedFilesToOpen = 'snack.noSupportedFilesToOpen';
+  static const openPlaylistTooLarge = 'open.playlistTooLarge';
+  static const openPlaylistReadFailed = 'open.playlistReadFailed';
   static const menuAlbumFavorites = 'menu.albumFavorites';
   static const menuAddCurrentItemToFavorites = 'menu.addCurrentItemToFavorites';
   static const menuAddCurrentFolderToFavorites =
@@ -255,6 +277,8 @@ class LocaleKeys {
   static const keyboardHoldCtrlShift = 'keyboard.holdCtrlShift';
   static const keyboardHoldShift = 'keyboard.holdShift';
   static const keyboardHoldCtrl = 'keyboard.holdCtrl';
+  static const keyboardHoldAlt = 'keyboard.holdAlt';
+  static const keyboardHoldCtrlAlt = 'keyboard.holdCtrlAlt';
   static const keyboardPressKeyFor = 'keyboard.pressKeyFor';
   static const kbdPlayPause = 'kbd.playPause';
   static const kbdEnterFullscreen = 'kbd.enterFullscreen';
@@ -287,6 +311,17 @@ class LocaleKeys {
   static const kbdPreviousAbLoopSegment = 'kbd.previousAbLoopSegment';
   static const kbdNextAbLoopSegment = 'kbd.nextAbLoopSegment';
   static const kbdExportAbLoops = 'kbd.exportAbLoops';
+  static const kbdOpenFile = 'kbd.openFile';
+  static const kbdOpenUrl = 'kbd.openUrl';
+  static const kbdOpenFolder = 'kbd.openFolder';
+  static const kbdOpenRemote = 'kbd.openRemote';
+  static const kbdOpenClipboard = 'kbd.openClipboard';
+  static const kbdReopenCurrentItem = 'kbd.reopenCurrentItem';
+  static const kbdLoadSubtitle = 'kbd.loadSubtitle';
+  static const kbdReloadSubtitle = 'kbd.reloadSubtitle';
+  static const kbdOpenScreenCapture = 'kbd.openScreenCapture';
+  static const snackSubtitleReloadUnavailable =
+      'snack.subtitleReloadUnavailable';
 
   // A-B Loop
   static const abLoopSegments = 'abLoop.segments';

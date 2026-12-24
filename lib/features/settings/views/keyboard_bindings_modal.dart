@@ -81,7 +81,8 @@ class _KeyboardBindingsModalState extends State<KeyboardBindingsModal> {
                   children: [
                     // Compact enable/disable toggle
                     Obx(() {
-                      final isEnabled = KeyboardPreferencesController.to.shortcutsEnabled.value;
+                      final isEnabled = KeyboardPreferencesController
+                          .to.shortcutsEnabled.value;
                       return Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
@@ -89,20 +90,23 @@ class _KeyboardBindingsModalState extends State<KeyboardBindingsModal> {
                             isEnabled
                                 ? LocaleKeys.keyboardEnabled.tr
                                 : LocaleKeys.keyboardDisabled.tr,
-                            style: const TextStyle(color: RpColors.white, fontSize: 14),
+                            style: const TextStyle(
+                                color: RpColors.white, fontSize: 14),
                           ),
                           const SizedBox(width: 6),
                           Transform.scale(
                             scale: 0.8,
-                            child:                             Switch(
+                            child: Switch(
                               value: isEnabled,
                               onChanged: (value) async {
-                                await KeyboardPreferencesController.to.toggleShortcuts(value);
+                                await KeyboardPreferencesController.to
+                                    .toggleShortcuts(value);
                               },
                               activeColor: RpColors.accent,
                               inactiveThumbColor: RpColors.white_300,
                               inactiveTrackColor: RpColors.black_600,
-                              materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                              materialTapTargetSize:
+                                  MaterialTapTargetSize.shrinkWrap,
                             ),
                           ),
                         ],
@@ -137,16 +141,19 @@ class _KeyboardBindingsModalState extends State<KeyboardBindingsModal> {
                   decoration: BoxDecoration(
                     color: RpColors.orange.withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(4),
-                    border: Border.all(color: RpColors.orange.withValues(alpha: 0.5)),
+                    border: Border.all(
+                        color: RpColors.orange.withValues(alpha: 0.5)),
                   ),
                   child: Row(
                     children: [
-                      const Icon(Icons.warning_amber_rounded, color: RpColors.orange, size: 18),
+                      const Icon(Icons.warning_amber_rounded,
+                          color: RpColors.orange, size: 18),
                       const SizedBox(width: 10),
                       Expanded(
                         child: Text(
                           LocaleKeys.keyboardDisabledWarning.tr,
-                          style: const TextStyle(color: RpColors.orange, fontSize: 12),
+                          style: const TextStyle(
+                              color: RpColors.orange, fontSize: 12),
                         ),
                       ),
                     ],
@@ -306,11 +313,21 @@ class _KeyboardBindingsModalState extends State<KeyboardBindingsModal> {
       'toggle_keyboard_bindings',
       'add_bookmark',
       'add_ab_loop_segment',
+      'open_file',
+      'open_url',
+      'open_clipboard',
+      'reopen_current_item',
+      'open_screen_capture',
     ];
     const actionsToHoldCtrlShift = [
       'toggle_bookmark_list',
       'toggle_ab_loop_playback',
       'export_ab_loops',
+    ];
+    const actionsToHoldCtrlAlt = ['reload_subtitle'];
+    const actionsToHoldAlt = [
+      'open_remote',
+      'load_subtitle',
     ];
 
     if (actionsToHoldCtrlShift.contains(action)) {
@@ -321,6 +338,16 @@ class _KeyboardBindingsModalState extends State<KeyboardBindingsModal> {
     } else if (actionsToHoldShift.contains(action)) {
       return Text(
         LocaleKeys.keyboardHoldShift.tr,
+        style: const TextStyle(color: RpColors.black_500, fontSize: 11),
+      );
+    } else if (actionsToHoldCtrlAlt.contains(action)) {
+      return Text(
+        LocaleKeys.keyboardHoldCtrlAlt.tr,
+        style: const TextStyle(color: RpColors.black_500, fontSize: 11),
+      );
+    } else if (actionsToHoldAlt.contains(action)) {
+      return Text(
+        LocaleKeys.keyboardHoldAlt.tr,
         style: const TextStyle(color: RpColors.black_500, fontSize: 11),
       );
     } else if (actionsToHoldCtrl.contains(action)) {

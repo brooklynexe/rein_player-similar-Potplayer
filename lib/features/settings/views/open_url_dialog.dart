@@ -16,9 +16,9 @@ class OpenUrlDialog {
       builder: (dialogContext) => StatefulBuilder(
         builder: (context, setState) => AlertDialog(
           backgroundColor: RpColors.gray_900,
-          title: const Text(
-            'Open URL',
-            style: TextStyle(color: RpColors.white),
+          title: Text(
+            LocaleKeys.menuOpenUrl.tr,
+            style: const TextStyle(color: RpColors.white),
           ),
           content: SizedBox(
             width: 420,
@@ -29,18 +29,18 @@ class OpenUrlDialog {
                 autofocus: true,
                 keyboardType: TextInputType.url,
                 style: const TextStyle(color: RpColors.white),
-                decoration: const InputDecoration(
-                  labelText: 'Media URL',
+                decoration: InputDecoration(
+                  labelText: LocaleKeys.navigatorMediaUrl.tr,
                   hintText: 'https://example.com/video.mp4',
-                  labelStyle: TextStyle(color: RpColors.white_300),
+                  labelStyle: const TextStyle(color: RpColors.white_300),
                 ),
                 validator: (value) {
                   final uri = Uri.tryParse(value?.trim() ?? '');
                   if (uri == null || uri.scheme.isEmpty) {
-                    return 'Enter a URL with a scheme, such as https://.';
+                    return LocaleKeys.openUrlInvalid.tr;
                   }
                   if (uri.hasAuthority && uri.host.isEmpty) {
-                    return 'The URL host is invalid.';
+                    return LocaleKeys.openUrlInvalidHost.tr;
                   }
                   return null;
                 },
@@ -74,7 +74,7 @@ class OpenUrlDialog {
                         (value) => isOpening = value,
                         setState,
                       ),
-              child: const Text('Open'),
+              child: Text(LocaleKeys.navigatorOpen.tr),
             ),
           ],
         ),
@@ -98,7 +98,10 @@ class OpenUrlDialog {
       await ControlsController.to.openUrl(urlController.text.trim());
       if (context.mounted) Navigator.pop(context);
     } catch (error) {
-      RpSnackbar.error(message: 'Could not open URL: $error');
+      RpSnackbar.error(
+        message: LocaleKeys.navigatorCouldNotOpenUrl
+            .trParams({'error': error.toString()}),
+      );
       setIsOpening(false);
       if (context.mounted) setState(() {});
     }

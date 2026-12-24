@@ -48,6 +48,15 @@ class KeyboardPreferencesController extends GetxController {
     'previous_ab_loop_segment': LogicalKeyboardKey.bracketLeft,
     'next_ab_loop_segment': LogicalKeyboardKey.bracketRight,
     'export_ab_loops': LogicalKeyboardKey.keyE, // With Ctrl+Shift
+    'open_file': LogicalKeyboardKey.keyO, // With Ctrl
+    'open_url': LogicalKeyboardKey.keyU, // With Ctrl
+    'open_folder': LogicalKeyboardKey.f2,
+    'open_remote': LogicalKeyboardKey.f12, // With Alt
+    'open_clipboard': LogicalKeyboardKey.keyV, // With Ctrl
+    'reopen_current_item': LogicalKeyboardKey.keyY, // With Ctrl
+    'load_subtitle': LogicalKeyboardKey.keyO, // With Alt
+    'reload_subtitle': LogicalKeyboardKey.keyY, // With Ctrl+Alt
+    'open_screen_capture': LogicalKeyboardKey.keyS, // With Ctrl
   };
 
   // Action descriptions for UI
@@ -83,6 +92,15 @@ class KeyboardPreferencesController extends GetxController {
         'previous_ab_loop_segment': LocaleKeys.kbdPreviousAbLoopSegment.tr,
         'next_ab_loop_segment': LocaleKeys.kbdNextAbLoopSegment.tr,
         'export_ab_loops': LocaleKeys.kbdExportAbLoops.tr,
+        'open_file': LocaleKeys.kbdOpenFile.tr,
+        'open_url': LocaleKeys.kbdOpenUrl.tr,
+        'open_folder': LocaleKeys.kbdOpenFolder.tr,
+        'open_remote': LocaleKeys.kbdOpenRemote.tr,
+        'open_clipboard': LocaleKeys.kbdOpenClipboard.tr,
+        'reopen_current_item': LocaleKeys.kbdReopenCurrentItem.tr,
+        'load_subtitle': LocaleKeys.kbdLoadSubtitle.tr,
+        'reload_subtitle': LocaleKeys.kbdReloadSubtitle.tr,
+        'open_screen_capture': LocaleKeys.kbdOpenScreenCapture.tr,
       };
 
   @override
@@ -97,7 +115,8 @@ class KeyboardPreferencesController extends GetxController {
           storage.readData<Map>(RpKeysConstants.keyboardBindingsKey);
 
       // Load shortcuts enabled state
-      final savedEnabled = storage.readData<bool>(RpKeysConstants.keyboardShortcutsEnabledKey);
+      final savedEnabled =
+          storage.readData<bool>(RpKeysConstants.keyboardShortcutsEnabledKey);
       shortcutsEnabled.value = savedEnabled ?? true;
 
       if (savedBindings != null) {
@@ -227,7 +246,8 @@ class KeyboardPreferencesController extends GetxController {
 
   Future<void> toggleShortcuts(bool enabled) async {
     shortcutsEnabled.value = enabled;
-    await storage.saveData(RpKeysConstants.keyboardShortcutsEnabledKey, enabled);
+    await storage.saveData(
+        RpKeysConstants.keyboardShortcutsEnabledKey, enabled);
     update();
   }
 }

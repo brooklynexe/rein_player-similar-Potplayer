@@ -22,6 +22,32 @@ class EnTranslations {
     // Menu
     LocaleKeys.menuNavigate: 'Navigate',
     LocaleKeys.menuOpenFile: 'Open File',
+    LocaleKeys.menuOpenRemote: 'Open FTP/WebDAV/HTTP',
+    LocaleKeys.menuLoadSubtitle: 'Load Subtitle',
+    LocaleKeys.menuReloadSubtitle: 'Reload Subtitle',
+    LocaleKeys.menuOpenScreenCapture: 'Open Screen Capture',
+    LocaleKeys.menuConnect: 'Connect',
+    LocaleKeys.remoteConnectionName: 'Connection name',
+    LocaleKeys.remoteHostRootPath: 'Host / Root path',
+    LocaleKeys.remoteUsername: 'Username',
+    LocaleKeys.remotePassword: 'Password',
+    LocaleKeys.remotePort: 'Port',
+    LocaleKeys.remoteSsl: 'SSL',
+    LocaleKeys.remotePassive: 'Passive',
+    LocaleKeys.remoteInvalidPort: 'Enter a valid port from 1 to 65535.',
+    LocaleKeys.remoteInvalidAddress:
+        'Enter a valid remote host and path: @error',
+    LocaleKeys.remoteCredentialStoreFailed:
+        'Could not save remote credentials: @error',
+    LocaleKeys.openUrlInvalid: 'Enter a URL with a scheme, such as https://.',
+    LocaleKeys.openUrlInvalidHost: 'The URL host is invalid.',
+    LocaleKeys.subtitleBackendRequired:
+        'Subtitle loading requires the mpv playback backend.',
+    LocaleKeys.subtitleLoadFailed: 'Could not load subtitle: @error',
+    LocaleKeys.snackNoSupportedFilesToOpen:
+        'No supported media or playlist files were selected.',
+    LocaleKeys.openPlaylistTooLarge: 'Playlist file is too large to open.',
+    LocaleKeys.openPlaylistReadFailed: 'Could not read playlist @file: @error',
     LocaleKeys.menuAlbumFavorites: 'Album/Favorites',
     LocaleKeys.menuAddCurrentItemToFavorites: 'Add Current Item to Favorites',
     LocaleKeys.menuAddCurrentFolderToFavorites:
@@ -273,6 +299,8 @@ class EnTranslations {
     LocaleKeys.keyboardHoldCtrlShift: 'Hold Ctrl + Shift + key',
     LocaleKeys.keyboardHoldShift: 'Hold Shift + key',
     LocaleKeys.keyboardHoldCtrl: 'Hold Ctrl + key',
+    LocaleKeys.keyboardHoldAlt: 'Hold Alt + key',
+    LocaleKeys.keyboardHoldCtrlAlt: 'Hold Ctrl + Alt + key',
     LocaleKeys.keyboardPressKeyFor: 'Press a key for',
     LocaleKeys.kbdPlayPause: 'Play/Pause',
     LocaleKeys.kbdEnterFullscreen: 'Enter Fullscreen',
@@ -305,6 +333,17 @@ class EnTranslations {
     LocaleKeys.kbdPreviousAbLoopSegment: 'Jump to Previous A-B Loop Segment',
     LocaleKeys.kbdNextAbLoopSegment: 'Jump to Next A-B Loop Segment',
     LocaleKeys.kbdExportAbLoops: 'Export A-B Loops to PBF File',
+    LocaleKeys.kbdOpenFile: 'Open File',
+    LocaleKeys.kbdOpenUrl: 'Open URL',
+    LocaleKeys.kbdOpenFolder: 'Open Folder',
+    LocaleKeys.kbdOpenRemote: 'Open FTP/WebDAV/HTTP',
+    LocaleKeys.kbdOpenClipboard: 'Open File/URL(s) from Clipboard',
+    LocaleKeys.kbdReopenCurrentItem: 'Reopen Current/Last Item',
+    LocaleKeys.kbdLoadSubtitle: 'Load Subtitle',
+    LocaleKeys.kbdReloadSubtitle: 'Reload Subtitle',
+    LocaleKeys.kbdOpenScreenCapture: 'Open Screen Capture',
+    LocaleKeys.snackSubtitleReloadUnavailable:
+        'No subtitle file is available to reload.',
 
     // A-B Loop
     LocaleKeys.abLoopSegments: 'A-B Loop Segments',

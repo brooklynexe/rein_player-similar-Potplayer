@@ -16,6 +16,7 @@ import 'package:rein_player/features/playback/controller/video_and_controls_cont
 import 'package:rein_player/features/player_frame/controller/window_actions_controller.dart';
 import 'package:rein_player/features/player_frame/views/navigator_dialog.dart';
 import 'package:rein_player/features/playlist/controller/album_content_controller.dart';
+import 'package:rein_player/features/playlist/controller/playlist_controller.dart';
 import 'package:rein_player/features/settings/controller/settings_controller.dart';
 import 'package:rein_player/features/settings/views/menu/menu_item.dart';
 import 'package:rein_player/features/settings/views/keyboard_bindings_modal.dart';
@@ -56,11 +57,13 @@ List<RpMenuItem> get defaultMenuData {
         RpMenuItem(
           icon: Icons.file_open,
           text: LocaleKeys.menuOpenFile.tr,
+          shortcut: 'Ctrl+O',
           onTap: ControlsController.to.open,
         ),
         RpMenuItem(
           icon: Icons.link,
           text: LocaleKeys.menuOpenUrl.tr,
+          shortcut: 'Ctrl+U',
           onTap: () {
             final context = Get.context;
             if (context != null) {
@@ -71,12 +74,38 @@ List<RpMenuItem> get defaultMenuData {
         RpMenuItem(
           icon: Icons.folder_open,
           text: LocaleKeys.menuOpenFolder.tr,
+          shortcut: 'F2',
           onTap: ControlsController.to.openFolder,
+        ),
+        RpMenuItem(
+          icon: Icons.cloud,
+          text: LocaleKeys.menuOpenRemote.tr,
+          shortcut: 'Alt+F12',
+          onTap: PlaylistController.to.showAddRemoteNavigatorModal,
         ),
         RpMenuItem(
           icon: Icons.content_paste,
           text: LocaleKeys.menuOpenClipboard.tr,
+          shortcut: 'Ctrl+V',
           onTap: ControlsController.to.openFromClipboard,
+        ),
+        RpMenuItem(
+          icon: Icons.photo_camera,
+          text: LocaleKeys.menuOpenScreenCapture.tr,
+          shortcut: 'Ctrl+S',
+          onTap: ToolsController.to.captureFullScreen,
+        ),
+        RpMenuItem(
+          icon: Icons.subtitles,
+          text: LocaleKeys.menuLoadSubtitle.tr,
+          shortcut: 'Alt+O',
+          onTap: SubtitleController.to.loadSubtitle,
+        ),
+        RpMenuItem(
+          icon: Icons.refresh,
+          text: LocaleKeys.menuReloadSubtitle.tr,
+          shortcut: 'Ctrl+Alt+Y',
+          onTap: SubtitleController.to.reloadSubtitle,
         ),
         RpMenuItem(
           icon: Icons.audio_file,
@@ -86,6 +115,7 @@ List<RpMenuItem> get defaultMenuData {
         RpMenuItem(
           icon: Icons.replay,
           text: LocaleKeys.menuReopenCurrentItem.tr,
+          shortcut: 'Ctrl+Y',
           onTap: ControlsController.to.reopenCurrentItem,
         ),
       ],

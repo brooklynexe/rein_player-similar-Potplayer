@@ -33,7 +33,7 @@ and packaging are still in progress.
 | Main menu, playback/window basics | `Main.pdf` p. 1–2; `Playback.pdf` p. 1; `Window Size.pdf` p. 1 | Sebagian | [`menu_items.dart`](../lib/features/settings/views/menu/menu_items.dart): open, playback, subtitles, audio, window size, preferences, playlist, bookmarks and A-B loop. [`window_actions_controller.dart`](../lib/features/player_frame/controller/window_actions_controller.dart): minimize/maximize/fullscreen. | Preserve existing menu/actions; add only missing items when their feature group is approved. | Rendah | P1 |
 | Keyboard shortcut configuration | `Main.pdf` p. 2; `Preferences.pdf` p. 1 | Ada | [`keyboard_preferences_controller.dart`](../lib/features/settings/controller/keyboard_preferences_controller.dart) persists remappable bindings and shortcut enablement; [`keyboard_bindings_modal.dart`](../lib/features/settings/views/keyboard_bindings_modal.dart) provides the UI. Current shortcuts are not identical to PotPlayer's. | Keep current bindings and remapping; add only individual missing actions in the feature group that owns them. | Rendah | P2 |
 | Navigate: File/Album/URL/Menu Navigator; chapters, bookmarks, seek navigation | `Main.pdf` p. 2; `Navigate.pdf` p. 1; `Playback.pdf` p. 1 | Sebagian | [`navigator_dialog.dart`](../lib/features/player_frame/views/navigator_dialog.dart) implements File, Album, URL, and Menu Navigator sections; F3 opens it from [`keyboard_shortcut_controller.dart`](../lib/features/player_frame/controller/keyboard_shortcut_controller.dart). Existing bookmarks, A-B loops, and configurable seek settings remain. Chapter browsing is not implemented. | Preserve the new navigator and existing bookmark/loop behavior; add chapter navigation only after verifying metadata support across Linux backends. | Sedang | P1 |
-| Open sources and external media | `Main.pdf` p. 2; `Open.pdf` p. 1 | Sebagian | [`controls_controller.dart`](../lib/features/playback/controller/controls_controller.dart) covers local file, folder, URL, clipboard, and reopen. [`audio_track_controller.dart`](../lib/features/playback/controller/audio_track_controller.dart) covers external audio on mpv; remote and external playlist controllers now exist. | Keep these flows and test the restored playlist integrations; add only missing source types from the Open PDF. | Sedang | P1 |
+| Open sources and external media | `Main.pdf` p. 2; `Open.pdf` pp. 1–16 | Sebagian | [`controls_controller.dart`](../lib/features/playback/controller/controls_controller.dart) opens multiple audio/video and M3U/M3U8/PLS selections, folders, URLs, clipboard entries, and the current item. [`menu_items.dart`](../lib/features/settings/views/menu/menu_items.dart) exposes remote FTP/WebDAV/HTTP(S), screen capture, and subtitle actions. Keyboard defaults include the Open.pdf shortcuts; remote credentials use the Linux keyring. See [`inventory/Open.md`](inventory/Open.md). | Preserve these flows. Remaining gaps: URL history/preferences, configurable Default Open Action, file-type filter choices, multi-subtitle combination, webcam/TV devices, and direct DVD/Blu-ray opening. | Sedang | P1 |
 | Album and favorites | `Main.pdf` p. 2; `Album or Favorite.pdf` p. 1 | Sebagian | [`album_controller.dart`](../lib/features/playlist/controller/album_controller.dart) adds current item/folder to favorites and persists albums. Menu contains add/edit actions. | Compare the PDF's favorite operations with the existing album/favorites UI and implement only missing operations. | Sedang | P2 |
 | Playback, repeat, speed and playlist navigation | `Main.pdf` p. 2; `Playback.pdf` p. 1; `Playlist.pdf` p. 1 | Sebagian | [`controls_controller.dart`](../lib/features/playback/controller/controls_controller.dart), [`playback_speed_controller.dart`](../lib/features/playback/controller/playback_speed_controller.dart), [`album_content_controller.dart`](../lib/features/playlist/controller/album_content_controller.dart), keyboard bindings. | Add missing repeat/loop modes or playback policies as separate menu-group work; do not replace implemented seek/speed/shuffle/bookmark/A-B actions. | Sedang | P1 |
 | Playlist sorting and controls | `Main.pdf` p. 30–81; `Playlist.pdf` p. 1 | Sebagian | Playlist and album controllers and playlist UI exist; menu exposes playlist type, load behavior, shuffle and control panel. | Implement missing sort modes and playlist operations using existing playlist state/UI. | Sedang | P2 |
@@ -74,15 +74,19 @@ Debian/Ubuntu apt repositories.
 
 ## Validation and packaging notes
 
-1. Targeted static analysis and focused language, Navigator, playback-backend,
-   and playlist tests pass. The full suite still fails on the repository's
+1. The Open-stage focused tests pass, including the Open-key defaults, remote
+   protocol/port defaults, playlist parser, native backend, language, and
+   Navigator tests. Targeted analysis found no errors or warnings; it reports
+   existing non-fatal lint infos in the playlist and keyboard-binding widgets.
+   The full suite still fails on the repository's
    stale template `test/widget_test.dart`, which expects a counter app and
    constructs the player before the app's normal player initialization.
    Full-repository analysis also reports existing warnings/info in unrelated
    files.
-2. `flutter build linux --release` and `dist/build.sh deb` succeeded. The
-   generated `reinplayer_1.1.0_linux_amd64.deb` was inspected and contains the
-   declared runtime dependencies, including `curl` and `libsecret-tools`.
+2. `flutter build linux --release` and `dist/build.sh deb` succeeded for the
+   Open stage. The generated `reinplayer_1.1.0_linux_amd64.deb` was inspected;
+   its executable and runtime dependencies, including `curl` and
+   `libsecret-tools`, are present.
 3. `dist/build.sh deb` removes `build/deb_package`, strips libraries in the
    release bundle, and edits the source control file's version in place.
    Preserve and restore `dist/deb/DEBIAN/control` when validating a package,
@@ -91,15 +95,18 @@ Debian/Ubuntu apt repositories.
 ## Current staged plan
 
 Implementation proceeds directly on `main` as requested, one menu group at a
-time. The Navigate group and language allowlist are implemented; their focused
-tests pass. Preserve existing backends and behavior. For every subsequent
-group, run focused tests, static checks, Linux release build, inspect `.deb`
-contents/dependencies, update this gap table, and provide manual test steps.
+time. The Navigate and Open groups and English (US)/Indonesian allowlist are
+implemented and tested. Preserve existing backends and
+behavior. For each group, run focused tests, static checks, Linux release
+build, inspect `.deb` contents/dependencies, update this gap table, and provide
+manual test steps.
 
 1. **Playback:** add missing repeat/playback policies and controls; keep current
    speed, transport, playlist navigation and shuffle semantics.
-2. **Open:** complete source-opening actions only where missing, retaining
-   local file, folder, URL, clipboard and current external-audio support.
+2. **Open — completed:** multiple audio/video/playlist file selection, Open
+   shortcuts, remote FTP/WebDAV/HTTP(S) setup, subtitle reload, and the Linux
+   screen-capture entry. See [`inventory/Open.md`](inventory/Open.md) for
+   outstanding URL-history/default-action/device/disc gaps.
 3. **Album/Favorites and Playlist:** implement missing favorite management,
    sort and playlist actions without rewriting albums or playlist storage.
 4. **Subtitles:** incrementally cover missing track/timing/encoding/translation
@@ -125,11 +132,11 @@ No new branch has been created. The user requested committing and pushing to
 the main branch after the implementation stages are complete; no commit or
 push has been made yet.
 
-## Manual verification — Navigate and languages
+## Manual verification — Navigate, Open, and languages
 
 1. On a Debian/Ubuntu desktop, launch Rein Player and switch between English
    (US) and Bahasa Indonesia in Preferences. Confirm that these are the only
-   offered language choices and that Navigator labels follow the selection.
+   offered language choices and that Navigator/Open labels follow the selection.
 2. Press **F3** or choose **Navigate** from the main menu. Confirm that File,
    Album, URL, and Menu Navigator sections are available.
 3. In File Navigator, browse into a folder, return to its parent, search for a
@@ -139,7 +146,22 @@ push has been made yet.
    In URL Navigator, enter a valid media URL or select a saved remote/playlist
    entry. In Menu Navigator, expand a submenu and verify actions still invoke
    the corresponding player menu behavior.
-5. To build/install the package locally, use `flutter build linux --release`
+5. From Open, use **Open File(s)** to select an audio file and a supported M3U,
+   M3U8, or PLS playlist. Confirm the first media item starts and the remaining
+   selected/playlist entries are queued. Verify **Ctrl+O**, **Ctrl+U**, **F2**,
+   **Ctrl+V**, and **Ctrl+Y**; when a text field is focused, Ctrl+V must paste
+   instead of opening the global clipboard action.
+6. Use **Open FTP/WebDAV/HTTP** or **Alt+F12** to configure a test server.
+   Verify protocol/SSL port defaults, credentials handling, the remote folder
+   listing, and that the connection appears in Album Navigator. Do not enter
+   production credentials for a test.
+7. With the mpv backend selected, load a subtitle with **Alt+O**, change its
+   file contents, and invoke **Reload Subtitle**/**Ctrl+Alt+Y**. Confirm that a
+   non-mpv backend reports that external subtitle loading is unsupported.
+8. Use **Open Screen Capture**/**Ctrl+S** and verify a screenshot is written
+   to the configured output folder. Ctrl+S should not shuffle the playlist;
+   the unmodified shuffle shortcut should continue to work.
+9. To build/install the package locally, use `flutter build linux --release`
    and `./dist/build.sh deb`; package installation automatically pulls in
    declared dependencies. The additional apt runtime packages are `curl` and
    `libsecret-tools`. The Dart dependency `xml` is resolved through

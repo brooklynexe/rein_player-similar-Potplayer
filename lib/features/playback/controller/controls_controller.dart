@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
@@ -7,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:path/path.dart' as path;
+import 'package:rein_player/common/widgets/rp_snackbar.dart';
 import 'package:rein_player/core/playback_backend.dart';
 import 'package:rein_player/features/playback/controller/native_playback_backend_controller.dart';
 import 'package:rein_player/features/playback/controller/video_and_controls_controller.dart';
@@ -15,14 +17,18 @@ import 'package:rein_player/features/player_frame/controller/window_actions_cont
 import 'package:rein_player/features/playlist/controller/album_content_controller.dart';
 import 'package:rein_player/features/playlist/controller/album_controller.dart';
 import 'package:rein_player/features/playlist/controller/playlist_controller.dart';
+import 'package:rein_player/features/playlist/controller/external_playlist_parser.dart';
 import 'package:rein_player/features/playlist/models/playlist_item.dart';
 import 'package:rein_player/features/settings/controller/seek_settings_controller.dart';
 import 'package:rein_player/features/settings/controller/settings_controller.dart';
 import 'package:rein_player/utils/constants/rp_enums.dart';
 import 'package:rein_player/utils/constants/rp_sizes.dart';
 import 'package:rein_player/utils/constants/rp_text.dart';
+import 'package:rein_player/utils/constants/rp_extensions.dart';
+import 'package:rein_player/utils/helpers/media_helper.dart';
 import 'package:rein_player/utils/helpers/duration_helper.dart';
 import 'package:rein_player/utils/local_storage/rp_local_storage.dart';
+import 'package:rein_player/utils/localization/locale_keys.dart';
 import 'package:window_manager/window_manager.dart';
 
 import '../models/video_audio_item.dart';
@@ -96,7 +102,7 @@ class ControlsController extends GetxController {
     }
   }
 
-  void open() async {
+  Future<void> open() async {
     await _pickFileAndPlay();
   }
 
@@ -355,15 +361,70 @@ class ControlsController extends GetxController {
   }
 
   Future<void> _pickFileAndPlay() async {
-    FilePickerResult? result = await FilePicker.platform
-        .pickFiles(type: FileType.video, allowMultiple: false);
+    final result = await FilePicker.platform.pickFiles(
+      type: FileType.custom,
+      allowedExtensions: [
+        ...RpFileExtensions.mediaFileExtensions.map((ext) => ext.substring(1)),
+        'm3u',
+        'm3u8',
+        'pls',
+      ],
+      allowMultiple: true,
+    );
+    if (result == null) return;
 
-    if (result != null) {
-      final file = result.files.single;
-      if (file.path == null || file.extension == null) return;
-      final filePath = file.path!;
+    final selectedItems = <PlaylistItem>[];
+    for (final selectedFile in result.files) {
+      final filePath = selectedFile.path;
+      if (filePath == null) continue;
 
-      await _openLocalFile(filePath, name: file.name, size: file.size);
+      final extension = path.extension(filePath).toLowerCase();
+      if (const {'.m3u', '.m3u8', '.pls'}.contains(extension)) {
+        try {
+          final bytes = await File(filePath).readAsBytes();
+          if (bytes.length > 8 * 1024 * 1024) {
+            RpSnackbar.error(message: LocaleKeys.openPlaylistTooLarge.tr);
+            continue;
+          }
+          selectedItems.addAll(
+            ExternalPlaylistParser.parse(
+              utf8.decode(bytes, allowMalformed: true),
+              File(filePath).absolute.uri,
+            ),
+          );
+        } on FileSystemException catch (error) {
+          RpSnackbar.error(
+            message: LocaleKeys.openPlaylistReadFailed.trParams({
+              'file': selectedFile.name,
+              'error': error.toString(),
+            }),
+          );
+          continue;
+        }
+        continue;
+      }
+
+      selectedItems.add(
+        PlaylistItem(
+          name: selectedFile.name,
+          location: filePath,
+          isDirectory: false,
+          type: RpMediaHelper.getPlaylistItemType(filePath),
+        ),
+      );
+    }
+
+    if (selectedItems.isEmpty) {
+      RpSnackbar.info(message: LocaleKeys.snackNoSupportedFilesToOpen.tr);
+      return;
+    }
+
+    final firstItem = selectedItems.removeAt(0);
+    await _loadSourceAndAddToPlaylist(
+      VideoOrAudioItem(firstItem.name, firstItem.location),
+    );
+    for (final item in selectedItems) {
+      AlbumContentController.to.addToCurrentPlaylistContent(item);
     }
   }
 

@@ -1,4 +1,5 @@
 import 'package:flutter/services.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:rein_player/common/widgets/rp_snackbar.dart';
 import 'package:rein_player/features/developer/controller/developer_log_controller.dart';
@@ -15,6 +16,8 @@ import 'package:rein_player/features/playlist/controller/album_content_controlle
 import 'package:rein_player/features/playlist/controller/playlist_controller.dart';
 import 'package:rein_player/features/settings/controller/keyboard_preferences_controller.dart';
 import 'package:rein_player/features/settings/views/keyboard_bindings_modal.dart';
+import 'package:rein_player/features/settings/views/open_url_dialog.dart';
+import 'package:rein_player/features/tools/controller/tools_controller.dart';
 import 'package:rein_player/utils/constants/rp_enums.dart';
 import 'package:rein_player/utils/localization/locale_keys.dart';
 
@@ -30,6 +33,7 @@ class KeyboardController extends GetxController {
 
       final isShiftPressed = HardwareKeyboard.instance.isShiftPressed;
       final isCtrlPressed = HardwareKeyboard.instance.isControlPressed;
+      final isAltPressed = HardwareKeyboard.instance.isAltPressed;
       final currentKey = event.logicalKey;
 
       if (currentKey == LogicalKeyboardKey.f3) {
@@ -44,6 +48,68 @@ class KeyboardController extends GetxController {
 
       // Check each action and its assigned key
       final keyBindings = keyPrefs.keyBindings;
+
+      final isTextInputFocused =
+          FocusManager.instance.primaryFocus?.context?.widget is EditableText;
+      if (!isTextInputFocused) {
+        if (isCtrlPressed &&
+            !isShiftPressed &&
+            !isAltPressed &&
+            currentKey == keyBindings['open_file']) {
+          ControlsController.to.open();
+          return;
+        }
+        if (isCtrlPressed &&
+            !isShiftPressed &&
+            !isAltPressed &&
+            currentKey == keyBindings['open_url']) {
+          final context = Get.context;
+          if (context != null) OpenUrlDialog.show(context);
+          return;
+        }
+        if (!isCtrlPressed &&
+            !isAltPressed &&
+            currentKey == keyBindings['open_folder']) {
+          ControlsController.to.openFolder();
+          return;
+        }
+        if (isAltPressed &&
+            !isCtrlPressed &&
+            currentKey == keyBindings['open_remote']) {
+          PlaylistController.to.showAddRemoteNavigatorModal();
+          return;
+        }
+        if (isCtrlPressed &&
+            !isShiftPressed &&
+            currentKey == keyBindings['open_clipboard']) {
+          ControlsController.to.openFromClipboard();
+          return;
+        }
+        if (isCtrlPressed &&
+            !isAltPressed &&
+            currentKey == keyBindings['reopen_current_item']) {
+          ControlsController.to.reopenCurrentItem();
+          return;
+        }
+        if (isAltPressed &&
+            !isCtrlPressed &&
+            currentKey == keyBindings['load_subtitle']) {
+          SubtitleController.to.loadSubtitle();
+          return;
+        }
+        if (isCtrlPressed &&
+            isAltPressed &&
+            currentKey == keyBindings['reload_subtitle']) {
+          SubtitleController.to.reloadSubtitle();
+          return;
+        }
+        if (isCtrlPressed &&
+            !isAltPressed &&
+            currentKey == keyBindings['open_screen_capture']) {
+          ToolsController.to.captureFullScreen();
+          return;
+        }
+      }
 
       // Get action context early for context-aware checks
       final actionContext = NavigationContextController.to.currentContext.value;
@@ -281,7 +347,7 @@ class KeyboardController extends GetxController {
       }
 
       // Shuffle playlist
-      if (currentKey == keyBindings['shuffle_playlist']) {
+      if (!isCtrlPressed && currentKey == keyBindings['shuffle_playlist']) {
         AlbumContentController.to.shufflePlaylistContent();
         RpSnackbar.success(
           title: LocaleKeys.snackPlaylistShuffled.tr,

@@ -37,6 +37,7 @@ class PlaylistController extends GetxController {
       ExternalSourceMode.fileSelection.obs;
   final RxString externalSource = ''.obs;
   final remoteHostController = TextEditingController();
+  final remotePortController = TextEditingController(text: '21');
   final remoteUsernameController = TextEditingController();
   final remotePasswordController = TextEditingController();
   final externalSourceController = TextEditingController();
@@ -102,6 +103,51 @@ class PlaylistController extends GetxController {
     return Get.dialog(const RpAddPlaylistModal(), barrierDismissible: false);
   }
 
+  Future<void> showAddRemoteNavigatorModal() async {
+    clearForm();
+    selectedAlbumType.value = AlbumType.remoteFileNavigator;
+    final connected = await Get.dialog<bool>(
+      const RpAddPlaylistModal(openRemoteNavigator: true),
+      barrierDismissible: false,
+    );
+    if (connected == true && !isPlaylistWindowOpened.value) {
+      togglePlaylistWindow();
+    }
+  }
+
+  void updateRemoteProtocol(String protocol) {
+    final currentPort = int.tryParse(remotePortController.text.trim());
+    if (currentPort != null) remotePort.value = currentPort;
+    final oldDefault = _defaultRemotePort(
+      remoteProtocol.value,
+      remoteUseSsl.value,
+    );
+    remoteProtocol.value = protocol;
+    if (remotePort.value == oldDefault) {
+      remotePort.value = _defaultRemotePort(protocol, remoteUseSsl.value);
+      remotePortController.text = remotePort.value.toString();
+    }
+  }
+
+  void updateRemoteUseSsl(bool useSsl) {
+    final currentPort = int.tryParse(remotePortController.text.trim());
+    if (currentPort != null) remotePort.value = currentPort;
+    final oldDefault = _defaultRemotePort(
+      remoteProtocol.value,
+      remoteUseSsl.value,
+    );
+    remoteUseSsl.value = useSsl;
+    if (remotePort.value == oldDefault) {
+      remotePort.value = _defaultRemotePort(remoteProtocol.value, useSsl);
+      remotePortController.text = remotePort.value.toString();
+    }
+  }
+
+  int _defaultRemotePort(String protocol, bool useSsl) {
+    if (protocol == 'ftp') return useSsl ? 990 : 21;
+    return useSsl ? 443 : 80;
+  }
+
   Future<void> pickFolder() async {
     String? folderPath = await FilePicker.platform.getDirectoryPath();
     selectedFolderPath.value = folderPath ?? "";
@@ -111,8 +157,18 @@ class PlaylistController extends GetxController {
     required String name,
     required AlbumType type,
     String folderPath = '',
+    bool openRemoteNavigator = false,
   }) async {
     remoteHost.value = remoteHostController.text.trim();
+    final parsedRemotePort = int.tryParse(remotePortController.text.trim());
+    if (type == AlbumType.remoteFileNavigator &&
+        (parsedRemotePort == null ||
+            parsedRemotePort < 1 ||
+            parsedRemotePort > 65535)) {
+      RpSnackbar.error(message: LocaleKeys.remoteInvalidPort.tr);
+      return;
+    }
+    if (parsedRemotePort != null) remotePort.value = parsedRemotePort;
     remoteUsername.value = remoteUsernameController.text;
     remotePassword.value = remotePasswordController.text;
     externalSource.value = externalSourceController.text.trim();
@@ -146,14 +202,6 @@ class PlaylistController extends GetxController {
     final albumId = type == AlbumType.remoteFileNavigator
         ? 'remote-${DateTime.now().microsecondsSinceEpoch}'
         : '';
-    if (type == AlbumType.remoteFileNavigator &&
-        remotePassword.value.isNotEmpty) {
-      await RemoteBackend().storePassword(
-        albumId,
-        remotePassword.value,
-      );
-    }
-
     final album = Album(
       id: albumId.isEmpty ? null : albumId,
       name: name.trim(),
@@ -166,19 +214,43 @@ class PlaylistController extends GetxController {
       remoteHost: remoteHost.value,
       remotePort: remotePort.value,
       remoteUsername: remoteUsername.value,
-      remoteKeyringAccount: albumId,
+      remoteKeyringAccount: remotePassword.value.isEmpty ? '' : albumId,
       remoteUseSsl: remoteUseSsl.value,
       remotePassive: remotePassive.value,
       externalSource: externalSource.value,
       externalSourceMode: externalSourceMode.value,
       rememberPlaybackPositions: rememberPlaybackPositions.value,
     );
+    if (type == AlbumType.remoteFileNavigator) {
+      try {
+        RemoteBackend.buildRootUri(album);
+      } on FormatException catch (error) {
+        RpSnackbar.error(
+          message: LocaleKeys.remoteInvalidAddress.trParams({
+            'error': error.message,
+          }),
+        );
+        return;
+      }
+      if (remotePassword.value.isNotEmpty) {
+        try {
+          await RemoteBackend().storePassword(albumId, remotePassword.value);
+        } catch (error) {
+          RpSnackbar.error(
+            message: LocaleKeys.remoteCredentialStoreFailed.trParams({
+              'error': error.toString(),
+            }),
+          );
+          return;
+        }
+      }
+    }
     AlbumController.to.albums.add(album);
     await AlbumController.to.dumpAllAlbumsToStorage();
     await AlbumController.to
         .updateSelectedAlbumIndex(AlbumController.to.albums.length - 1);
     clearForm();
-    Get.back();
+    Get.back(result: openRemoteNavigator ? true : null);
   }
 
   void createNewPlaylist() async {
@@ -225,6 +297,7 @@ class PlaylistController extends GetxController {
     remoteProtocol.value = 'ftp';
     remoteHost.value = '';
     remotePort.value = 21;
+    remotePortController.text = '21';
     remoteUsername.value = '';
     remotePassword.value = '';
     remoteUseSsl.value = false;
@@ -243,6 +316,7 @@ class PlaylistController extends GetxController {
     playlistNameController.dispose();
     playlistNameFocusNode.dispose();
     remoteHostController.dispose();
+    remotePortController.dispose();
     remoteUsernameController.dispose();
     remotePasswordController.dispose();
     externalSourceController.dispose();

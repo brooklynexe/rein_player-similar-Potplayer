@@ -1,9 +1,9 @@
-import 'dart:developer';
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:get/get.dart';
 import 'package:media_kit/media_kit.dart';
+import 'package:rein_player/core/playback_backend.dart';
 import 'package:rein_player/common/widgets/rp_snackbar.dart';
 import 'package:rein_player/features/playback/controller/video_and_controls_controller.dart';
 import 'package:rein_player/features/settings/controller/settings_controller.dart';
@@ -22,6 +22,7 @@ class SubtitleController extends GetxController {
 
   RxBool isSubtitleEnabled = false.obs;
   String currentSubtitleContent = "";
+  String? _lastLoadedSubtitlePath;
 
   @override
   void onInit() async {
@@ -34,36 +35,64 @@ class SubtitleController extends GetxController {
   }
 
   /// load subtitle from file system
-  void loadSubtitle() async {
+  Future<void> loadSubtitle() async {
+    if (SettingsController.to.settings.playbackBackend !=
+        PlaybackBackendKind.mpv) {
+      RpSnackbar.warning(
+        message: LocaleKeys.subtitleBackendRequired.tr,
+      );
+      return;
+    }
     FilePickerResult? result = await FilePicker.platform.pickFiles(
       type: FileType.custom,
       allowedExtensions: ['srt', 'vtt', 'ass', 'ssa'],
       allowMultiple: false,
     );
 
-    if (result != null) {
-      String filePath = result.files.single.path!;
-      final file = File(filePath);
-      final content = await file.readAsString();
-      log(content);
+    final filePath = result?.files.single.path;
+    if (filePath == null) return;
+    await _loadSubtitleFile(filePath);
+  }
 
-      final extension = filePath.split(".").last.toLowerCase();
-      if (extension == "srt" ||
-          extension == "vtt" ||
-          extension == "ass" ||
-          extension == "ssa") {
-        currentSubtitleContent = content;
-        isSubtitleEnabled.value = true;
-        await player.setSubtitleTrack(SubtitleTrack.data(content));
-        RpSnackbar.success(
-          title: LocaleKeys.snackSubtitleLoaded.tr,
-          message: LocaleKeys.snackSubtitleLoadedMsg.tr,
-        );
-      } else {
-        RpSnackbar.error(
-          message: LocaleKeys.snackSubtitleFormatError.tr,
-        );
-      }
+  Future<void> reloadSubtitle() async {
+    if (_lastLoadedSubtitlePath == null) {
+      RpSnackbar.info(
+        message: LocaleKeys.snackSubtitleReloadUnavailable.tr,
+      );
+      return;
+    }
+    await _loadSubtitleFile(_lastLoadedSubtitlePath!);
+  }
+
+  Future<void> _loadSubtitleFile(String filePath) async {
+    if (SettingsController.to.settings.playbackBackend !=
+        PlaybackBackendKind.mpv) {
+      RpSnackbar.warning(
+        message: LocaleKeys.subtitleBackendRequired.tr,
+      );
+      return;
+    }
+    final extension = filePath.split('.').last.toLowerCase();
+    if (!const {'srt', 'vtt', 'ass', 'ssa'}.contains(extension)) {
+      RpSnackbar.error(message: LocaleKeys.snackSubtitleFormatError.tr);
+      return;
+    }
+    try {
+      final content = await File(filePath).readAsString();
+      await player.setSubtitleTrack(SubtitleTrack.data(content));
+      currentSubtitleContent = content;
+      _lastLoadedSubtitlePath = filePath;
+      isSubtitleEnabled.value = true;
+      RpSnackbar.success(
+        title: LocaleKeys.snackSubtitleLoaded.tr,
+        message: LocaleKeys.snackSubtitleLoadedMsg.tr,
+      );
+    } catch (error) {
+      RpSnackbar.error(
+        message: LocaleKeys.subtitleLoadFailed.trParams({
+          'error': error.toString(),
+        }),
+      );
     }
   }
 
