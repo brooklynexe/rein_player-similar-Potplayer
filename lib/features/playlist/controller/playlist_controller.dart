@@ -28,6 +28,10 @@ class PlaylistController extends GetxController {
   final Rx<AlbumType> selectedAlbumType = AlbumType.internalPlaylist.obs;
   final RxString remoteProtocol = 'ftp'.obs;
   final RxString remoteHost = ''.obs;
+  final RxString remoteEndpoint = ''.obs;
+  final RxString remoteBucket = ''.obs;
+  final RxString remotePath = ''.obs;
+  final RxString remoteRegion = 'us-east-1'.obs;
   final RxInt remotePort = 21.obs;
   final RxString remoteUsername = ''.obs;
   final RxString remotePassword = ''.obs;
@@ -37,6 +41,10 @@ class PlaylistController extends GetxController {
       ExternalSourceMode.fileSelection.obs;
   final RxString externalSource = ''.obs;
   final remoteHostController = TextEditingController();
+  final remoteEndpointController = TextEditingController();
+  final remoteBucketController = TextEditingController();
+  final remotePathController = TextEditingController();
+  final remoteRegionController = TextEditingController(text: 'us-east-1');
   final remotePortController = TextEditingController(text: '21');
   final remoteUsernameController = TextEditingController();
   final remotePasswordController = TextEditingController();
@@ -160,6 +168,12 @@ class PlaylistController extends GetxController {
     bool openRemoteNavigator = false,
   }) async {
     remoteHost.value = remoteHostController.text.trim();
+    remoteEndpoint.value = remoteEndpointController.text.trim();
+    remoteBucket.value = remoteBucketController.text.trim();
+    remotePath.value = remotePathController.text.trim();
+    remoteRegion.value = remoteRegionController.text.trim().isEmpty
+        ? 'us-east-1'
+        : remoteRegionController.text.trim();
     final parsedRemotePort = int.tryParse(remotePortController.text.trim());
     if (type == AlbumType.remoteFileNavigator &&
         (parsedRemotePort == null ||
@@ -187,6 +201,24 @@ class PlaylistController extends GetxController {
     }
 
     if (type == AlbumType.remoteFileNavigator && remoteHost.value.isEmpty) {
+      if (remoteProtocol.value != 's3' && remoteProtocol.value != 'rclone') {
+        RpSnackbar.error(message: LocaleKeys.snackFillAllFields.tr);
+        return;
+      }
+    }
+
+    if (type == AlbumType.remoteFileNavigator &&
+        remoteProtocol.value == 's3' &&
+        (remoteBucket.value.isEmpty ||
+            remoteUsername.value.isEmpty ||
+            remotePassword.value.isEmpty)) {
+      RpSnackbar.error(message: LocaleKeys.snackFillAllFields.tr);
+      return;
+    }
+
+    if (type == AlbumType.remoteFileNavigator &&
+        remoteProtocol.value == 'rclone' &&
+        remoteHost.value.isEmpty) {
       RpSnackbar.error(message: LocaleKeys.snackFillAllFields.tr);
       return;
     }
@@ -212,6 +244,10 @@ class PlaylistController extends GetxController {
       type: type,
       remoteProtocol: remoteProtocol.value,
       remoteHost: remoteHost.value,
+      remoteEndpoint: remoteEndpoint.value,
+      remoteBucket: remoteBucket.value,
+      remotePath: remotePath.value,
+      remoteRegion: remoteRegion.value,
       remotePort: remotePort.value,
       remoteUsername: remoteUsername.value,
       remoteKeyringAccount: remotePassword.value.isEmpty ? '' : albumId,
@@ -296,6 +332,10 @@ class PlaylistController extends GetxController {
     selectedAlbumType.value = AlbumType.internalPlaylist;
     remoteProtocol.value = 'ftp';
     remoteHost.value = '';
+    remoteEndpoint.value = '';
+    remoteBucket.value = '';
+    remotePath.value = '';
+    remoteRegion.value = 'us-east-1';
     remotePort.value = 21;
     remotePortController.text = '21';
     remoteUsername.value = '';
@@ -305,6 +345,10 @@ class PlaylistController extends GetxController {
     externalSourceMode.value = ExternalSourceMode.fileSelection;
     externalSource.value = '';
     remoteHostController.clear();
+    remoteEndpointController.clear();
+    remoteBucketController.clear();
+    remotePathController.clear();
+    remoteRegionController.text = 'us-east-1';
     remoteUsernameController.clear();
     remotePasswordController.clear();
     externalSourceController.clear();
@@ -316,6 +360,10 @@ class PlaylistController extends GetxController {
     playlistNameController.dispose();
     playlistNameFocusNode.dispose();
     remoteHostController.dispose();
+    remoteEndpointController.dispose();
+    remoteBucketController.dispose();
+    remotePathController.dispose();
+    remoteRegionController.dispose();
     remotePortController.dispose();
     remoteUsernameController.dispose();
     remotePasswordController.dispose();

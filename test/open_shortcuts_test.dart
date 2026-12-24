@@ -73,11 +73,11 @@ void main() {
 
     expect(
       translations['en_US']![LocaleKeys.menuOpenRemote],
-      'Open FTP/WebDAV/HTTP',
+      'Open Remote Storage',
     );
     expect(
       translations['id']![LocaleKeys.menuOpenRemote],
-      'Buka FTP/WebDAV/HTTP',
+      'Buka Penyimpanan Jarak Jauh',
     );
     expect(
       translations['id']![LocaleKeys.remotePort],
@@ -90,6 +90,14 @@ void main() {
     expect(
       translations['id']![LocaleKeys.menuOpenDigitalTv],
       'Buka TV Digital (DVB)',
+    );
+    expect(
+      translations['en_US']![LocaleKeys.menuOpenIptv],
+      'Open IPTV',
+    );
+    expect(
+      translations['id']![LocaleKeys.menuOpenIptv],
+      'Buka IPTV',
     );
   });
 }

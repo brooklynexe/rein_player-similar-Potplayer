@@ -12,6 +12,10 @@ class Album {
     this.rememberPlaybackPositions = false,
     this.remoteProtocol = 'ftp',
     this.remoteHost = '',
+    this.remoteEndpoint = '',
+    this.remoteBucket = '',
+    this.remotePath = '',
+    this.remoteRegion = 'us-east-1',
     this.remotePort = 21,
     this.remoteUsername = '',
     this.remoteKeyringAccount = '',
@@ -26,6 +30,10 @@ class Album {
   bool rememberPlaybackPositions;
   String remoteProtocol;
   String remoteHost;
+  String remoteEndpoint;
+  String remoteBucket;
+  String remotePath;
+  String remoteRegion;
   int remotePort;
   String remoteUsername;
   String remoteKeyringAccount;
@@ -44,6 +52,10 @@ class Album {
       'rememberPlaybackPositions': rememberPlaybackPositions,
       'remoteProtocol': remoteProtocol,
       'remoteHost': remoteHost,
+      'remoteEndpoint': remoteEndpoint,
+      'remoteBucket': remoteBucket,
+      'remotePath': remotePath,
+      'remoteRegion': remoteRegion,
       'remotePort': remotePort,
       'remoteUsername': remoteUsername,
       'remoteKeyringAccount': remoteKeyringAccount,
@@ -66,6 +78,10 @@ class Album {
       rememberPlaybackPositions: json["rememberPlaybackPositions"] == true,
       remoteProtocol: json["remoteProtocol"] ?? 'ftp',
       remoteHost: json["remoteHost"] ?? '',
+      remoteEndpoint: json["remoteEndpoint"] ?? '',
+      remoteBucket: json["remoteBucket"] ?? '',
+      remotePath: json["remotePath"] ?? '',
+      remoteRegion: json["remoteRegion"] ?? 'us-east-1',
       remotePort: (json["remotePort"] as num?)?.toInt() ?? 21,
       remoteUsername: json["remoteUsername"] ?? '',
       remoteKeyringAccount: json["remoteKeyringAccount"] ?? '',

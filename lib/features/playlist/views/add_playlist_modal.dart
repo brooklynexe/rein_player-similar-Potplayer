@@ -251,38 +251,108 @@ class _RemoteFields extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Obx(() => Column(
-          children: [
-            DropdownButton<String>(
-              value: PlaylistController.to.remoteProtocol.value,
-              dropdownColor: RpColors.gray_800,
-              items: const [
-                DropdownMenuItem(value: 'ftp', child: Text('FTP')),
-                DropdownMenuItem(value: 'webdav', child: Text('WebDAV')),
-                DropdownMenuItem(value: 'http', child: Text('HTTP')),
-              ],
-              onChanged: (value) {
-                if (value != null) {
-                  PlaylistController.to.updateRemoteProtocol(value);
-                }
-              },
+    return Obx(() {
+      final controller = PlaylistController.to;
+      final protocol = controller.remoteProtocol.value;
+      return Column(
+        children: [
+          DropdownButton<String>(
+            value: protocol,
+            dropdownColor: RpColors.gray_800,
+            items: const [
+              DropdownMenuItem(value: 'ftp', child: Text('FTP / FTPS')),
+              DropdownMenuItem(value: 'webdav', child: Text('WebDAV')),
+              DropdownMenuItem(value: 'http', child: Text('HTTP')),
+              DropdownMenuItem(value: 's3', child: Text('S3-compatible')),
+              DropdownMenuItem(value: 'rclone', child: Text('rclone remote')),
+            ],
+            onChanged: (value) {
+              if (value != null) controller.updateRemoteProtocol(value);
+            },
+          ),
+          if (protocol == 's3') ...[
+            TextField(
+              controller: controller.remoteBucketController,
+              style: const TextStyle(color: RpColors.white),
+              decoration: InputDecoration(
+                labelText: LocaleKeys.remoteS3Bucket.tr,
+              ),
             ),
             TextField(
-              controller: PlaylistController.to.remoteHostController,
+              controller: controller.remoteEndpointController,
+              style: const TextStyle(color: RpColors.white),
+              decoration: InputDecoration(
+                labelText: LocaleKeys.remoteS3Endpoint.tr,
+                hintText: 'https://s3.example.com',
+              ),
+            ),
+            TextField(
+              controller: controller.remoteRegionController,
+              style: const TextStyle(color: RpColors.white),
+              decoration: InputDecoration(
+                labelText: LocaleKeys.remoteS3Region.tr,
+                hintText: 'us-east-1',
+              ),
+            ),
+            TextField(
+              controller: controller.remotePathController,
+              style: const TextStyle(color: RpColors.white),
+              decoration: InputDecoration(
+                labelText: LocaleKeys.remotePathPrefix.tr,
+              ),
+            ),
+            TextField(
+              controller: controller.remoteUsernameController,
+              style: const TextStyle(color: RpColors.white),
+              decoration: InputDecoration(
+                labelText: LocaleKeys.remoteS3AccessKey.tr,
+              ),
+            ),
+            TextField(
+              controller: controller.remotePasswordController,
+              obscureText: true,
+              style: const TextStyle(color: RpColors.white),
+              decoration: InputDecoration(
+                labelText: LocaleKeys.remoteS3SecretKey.tr,
+              ),
+            ),
+            Text(
+              LocaleKeys.remoteS3CredentialHint.tr,
+              style: const TextStyle(color: RpColors.white_300),
+            ),
+          ] else if (protocol == 'rclone') ...[
+            TextField(
+              controller: controller.remoteHostController,
+              style: const TextStyle(color: RpColors.white),
+              decoration: InputDecoration(
+                labelText: LocaleKeys.remoteRcloneName.tr,
+                hintText: 'myremote',
+              ),
+            ),
+            TextField(
+              controller: controller.remotePathController,
+              style: const TextStyle(color: RpColors.white),
+              decoration: InputDecoration(
+                labelText: LocaleKeys.remotePathPrefix.tr,
+              ),
+            ),
+          ] else ...[
+            TextField(
+              controller: controller.remoteHostController,
               style: const TextStyle(color: RpColors.white),
               decoration: InputDecoration(
                 labelText: LocaleKeys.remoteHostRootPath.tr,
               ),
             ),
             TextField(
-              controller: PlaylistController.to.remoteUsernameController,
+              controller: controller.remoteUsernameController,
               style: const TextStyle(color: RpColors.white),
               decoration: InputDecoration(
                 labelText: LocaleKeys.remoteUsername.tr,
               ),
             ),
             TextField(
-              controller: PlaylistController.to.remotePortController,
+              controller: controller.remotePortController,
               keyboardType: TextInputType.number,
               style: const TextStyle(color: RpColors.white),
               decoration: InputDecoration(
@@ -290,7 +360,7 @@ class _RemoteFields extends StatelessWidget {
               ),
             ),
             TextField(
-              controller: PlaylistController.to.remotePasswordController,
+              controller: controller.remotePasswordController,
               obscureText: true,
               style: const TextStyle(color: RpColors.white),
               decoration: InputDecoration(
@@ -298,26 +368,28 @@ class _RemoteFields extends StatelessWidget {
               ),
             ),
             SwitchListTile(
-              value: PlaylistController.to.remoteUseSsl.value,
-              activeColor: RpColors.accent,
+              value: controller.remoteUseSsl.value,
+              activeThumbColor: RpColors.accent,
               title: Text(
                 LocaleKeys.remoteSsl.tr,
                 style: const TextStyle(color: RpColors.white),
               ),
-              onChanged: PlaylistController.to.updateRemoteUseSsl,
+              onChanged: controller.updateRemoteUseSsl,
             ),
-            SwitchListTile(
-              value: PlaylistController.to.remotePassive.value,
-              activeColor: RpColors.accent,
-              title: Text(
-                LocaleKeys.remotePassive.tr,
-                style: const TextStyle(color: RpColors.white),
+            if (protocol == 'ftp')
+              SwitchListTile(
+                value: controller.remotePassive.value,
+                activeThumbColor: RpColors.accent,
+                title: Text(
+                  LocaleKeys.remotePassive.tr,
+                  style: const TextStyle(color: RpColors.white),
+                ),
+                onChanged: (value) => controller.remotePassive.value = value,
               ),
-              onChanged: (value) =>
-                  PlaylistController.to.remotePassive.value = value,
-            ),
           ],
-        ));
+        ],
+      );
+    });
   }
 }
 

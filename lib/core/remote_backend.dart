@@ -73,6 +73,47 @@ class RemoteBackend {
   static Uri buildRootUri(Album album) {
     final protocol = album.remoteProtocol.toLowerCase();
     final rawHost = album.remoteHost.trim();
+    if (protocol == 's3') {
+      final bucket = album.remoteBucket.trim();
+      if (!RegExp(r'^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$').hasMatch(bucket) ||
+          bucket.contains('..')) {
+        throw const FormatException('Enter a valid S3 bucket name.');
+      }
+      if (!RegExp(r'^[a-z0-9-]+$')
+          .hasMatch(album.remoteRegion.trim().toLowerCase())) {
+        throw const FormatException('Enter a valid S3 region.');
+      }
+      if (album.remoteEndpoint.isNotEmpty) {
+        final endpoint = Uri.tryParse(album.remoteEndpoint);
+        if (endpoint == null ||
+            !const {'http', 'https'}.contains(endpoint.scheme) ||
+            endpoint.host.isEmpty ||
+            endpoint.userInfo.isNotEmpty ||
+            endpoint.hasQuery ||
+            endpoint.hasFragment) {
+          throw const FormatException(
+            'Enter a valid S3-compatible endpoint URL.',
+          );
+        }
+      }
+      return Uri(
+        scheme: 's3',
+        host: bucket,
+        path: _normalizeRemotePath(album.remotePath),
+      );
+    }
+    if (protocol == 'rclone') {
+      if (!RegExp(r'^[A-Za-z0-9_.-]+$').hasMatch(rawHost)) {
+        throw const FormatException(
+          'Enter a configured rclone remote name.',
+        );
+      }
+      return Uri(
+        scheme: 'rclone',
+        host: rawHost,
+        path: _normalizeRemotePath(album.remotePath),
+      );
+    }
     if (rawHost.isEmpty) {
       throw const FormatException('Remote host is required.');
     }
@@ -118,6 +159,9 @@ class RemoteBackend {
     Uri directory,
     Album album,
   ) async {
+    if (album.remoteProtocol == 's3' || album.remoteProtocol == 'rclone') {
+      return _listRcloneDirectory(directory, album);
+    }
     final password = album.remoteKeyringAccount.isEmpty
         ? null
         : await readPassword(album.remoteKeyringAccount);
@@ -138,6 +182,9 @@ class RemoteBackend {
   }
 
   Future<File> downloadToFile(Uri uri, Album album, File destination) async {
+    if (album.remoteProtocol == 's3' || album.remoteProtocol == 'rclone') {
+      return _downloadRcloneFile(uri, album, destination);
+    }
     final password = album.remoteKeyringAccount.isEmpty
         ? null
         : await readPassword(album.remoteKeyringAccount);
@@ -167,6 +214,153 @@ class RemoteBackend {
     }
     await _runCurl(arguments, album, password: password);
     return destination;
+  }
+
+  Future<List<PlaylistItem>> _listRcloneDirectory(
+    Uri directory,
+    Album album,
+  ) async {
+    final remotePath = _rclonePath(directory, album);
+    final environment = await _rcloneEnvironment(album);
+    final result = await _runRclone(
+      [
+        'lsjson',
+        remotePath,
+        '--max-depth',
+        '1',
+        '--no-mimetype',
+        '--contimeout',
+        '15s',
+        '--timeout',
+        '1m',
+      ],
+      environment,
+    );
+    if (utf8.encode(result).length > _maxListingBytes) {
+      throw const FormatException('Remote directory listing is too large.');
+    }
+    final decoded = jsonDecode(result);
+    if (decoded is! List) {
+      throw const FormatException('rclone returned an invalid listing.');
+    }
+    final items = <PlaylistItem>[];
+    for (final entry in decoded) {
+      if (entry is! Map<String, dynamic>) continue;
+      final name = entry['Name'];
+      final isDirectory = entry['IsDir'] == true;
+      if (name is! String || name.isEmpty) continue;
+      if (!isDirectory && !RpMediaHelper.isMediaFile(_extension(name))) {
+        continue;
+      }
+      final itemUri = directory.resolve(
+        '${Uri.encodeComponent(name)}${isDirectory ? '/' : ''}',
+      );
+      items.add(_item(name, itemUri, isDirectory));
+    }
+    items.sort(RpMediaHelper.sortMediaFiles);
+    return items;
+  }
+
+  Future<File> _downloadRcloneFile(
+    Uri uri,
+    Album album,
+    File destination,
+  ) async {
+    await destination.parent.create(recursive: true);
+    final environment = await _rcloneEnvironment(album);
+    await _runRclone(
+      [
+        'copyto',
+        _rclonePath(uri, album),
+        destination.path,
+        '--no-traverse',
+        '--contimeout',
+        '15s',
+        '--timeout',
+        '1m',
+      ],
+      environment,
+    );
+    return destination;
+  }
+
+  Future<Map<String, String>> _rcloneEnvironment(Album album) async {
+    if (album.remoteProtocol != 's3') return Platform.environment;
+    if (album.remoteUsername.isEmpty || album.remoteKeyringAccount.isEmpty) {
+      throw const FormatException('S3 access key credentials are required.');
+    }
+    final secret = await readPassword(album.remoteKeyringAccount);
+    if (secret == null || secret.isEmpty) {
+      throw StateError('The S3 secret key is missing from the keyring.');
+    }
+    final provider = album.remoteEndpoint.isEmpty ? 'AWS' : 'Other';
+    final environment = Map<String, String>.of(Platform.environment)
+      ..addAll({
+        'RCLONE_CONFIG_REINPLAYER_TYPE': 's3',
+        'RCLONE_CONFIG_REINPLAYER_PROVIDER': provider,
+        'RCLONE_CONFIG_REINPLAYER_ACCESS_KEY_ID': album.remoteUsername,
+        'RCLONE_CONFIG_REINPLAYER_SECRET_ACCESS_KEY': secret,
+        'RCLONE_CONFIG_REINPLAYER_REGION':
+            album.remoteRegion.trim().toLowerCase(),
+        'RCLONE_CONFIG_REINPLAYER_ENV_AUTH': 'false',
+        'RCLONE_CONFIG_REINPLAYER_FORCE_PATH_STYLE':
+            album.remoteEndpoint.isNotEmpty ? 'true' : 'false',
+      });
+    if (album.remoteEndpoint.isNotEmpty) {
+      environment['RCLONE_CONFIG_REINPLAYER_ENDPOINT'] = album.remoteEndpoint;
+    }
+    return environment;
+  }
+
+  Future<String> _runRclone(
+    List<String> arguments,
+    Map<String, String> environment,
+  ) async {
+    late final ProcessResult result;
+    try {
+      result = await Process.run(
+        'rclone',
+        arguments,
+        environment: environment,
+        runInShell: false,
+      );
+    } on ProcessException catch (error) {
+      throw StateError('rclone is unavailable. Install the rclone package. '
+          '$error');
+    }
+    if (result.exitCode != 0) {
+      final error = (result.stderr as String).trim();
+      throw HttpException(
+        'rclone failed: ${error.isEmpty ? 'exit code ${result.exitCode}' : error}',
+      );
+    }
+    return result.stdout as String;
+  }
+
+  String _rclonePath(Uri uri, Album album) {
+    if (uri.scheme != (album.remoteProtocol == 's3' ? 's3' : 'rclone') ||
+        uri.host !=
+            (album.remoteProtocol == 's3'
+                ? album.remoteBucket
+                : album.remoteHost)) {
+      throw const FormatException('Remote location is outside its root.');
+    }
+    final path = uri.pathSegments.join('/');
+    if (album.remoteProtocol == 's3') {
+      return 'reinplayer:${album.remoteBucket}/$path';
+    }
+    return '${album.remoteHost}:$path';
+  }
+
+  static String _normalizeRemotePath(String value) {
+    final segments = value
+        .split('/')
+        .where((segment) => segment.isNotEmpty && segment != '.')
+        .toList();
+    if (segments.any((segment) => segment == '..')) {
+      throw const FormatException('Remote path cannot contain "..".');
+    }
+    return segments.isEmpty ? '/' : '/${segments.join('/')}/';
   }
 
   Future<String> _curl(

@@ -28,6 +28,7 @@ import 'package:rein_player/features/settings/views/playback_system_info_dialog.
 import 'package:rein_player/features/settings/views/open_url_dialog.dart';
 import 'package:rein_player/features/settings/views/linux_media_input_dialog.dart';
 import 'package:rein_player/features/settings/views/linux_dvb_dialog.dart';
+import 'package:rein_player/features/settings/views/iptv_dialog.dart';
 import 'package:rein_player/features/playlist/controller/album_controller.dart';
 import 'package:rein_player/features/playlist/views/edit_favorites_modal.dart';
 import 'package:rein_player/features/settings/views/screen_capture_settings_modal.dart';
@@ -144,6 +145,14 @@ List<RpMenuItem> get defaultMenuData {
           text: LocaleKeys.menuOpenRemote.tr,
           shortcut: 'Alt+F12',
           onTap: PlaylistController.to.showAddRemoteNavigatorModal,
+        ),
+        RpMenuItem(
+          icon: Icons.live_tv,
+          text: LocaleKeys.menuOpenIptv.tr,
+          onTap: () {
+            final context = Get.context;
+            if (context != null) IptvDialog.show(context);
+          },
         ),
         RpMenuItem(
           icon: Icons.videocam,
