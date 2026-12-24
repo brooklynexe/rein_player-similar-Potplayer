@@ -102,6 +102,8 @@ class IdTranslations {
       LocaleKeys.menuOpenDvdFiles: 'Buka file DVD (*.IFO)...',
       LocaleKeys.menuOpenBluRayFiles: 'Buka daftar putar Blu-ray (*.MPLS)...',
       LocaleKeys.menuOpenDiscFolder: 'Buka folder DVD/Blu-ray...',
+      LocaleKeys.menuOpenDvdIso: 'Buka ISO DVD...',
+      LocaleKeys.menuOpenBluRayIso: 'Buka ISO Blu-ray...',
       LocaleKeys.linuxMediaInputOnly: 'Sumber ini hanya tersedia di Linux.',
       LocaleKeys.linuxVideoDeviceNote:
           'Pilih perangkat V4L2. Pengguna harus memiliki izin untuk mengaksesnya.',

@@ -33,7 +33,7 @@ although it is not on the shell's default `PATH`.
 | Main menu, playback/window basics | `Main.pdf` p. 1–2; `Playback.pdf` p. 1; `Window Size.pdf` p. 1 | Sebagian | [`menu_items.dart`](../lib/features/settings/views/menu/menu_items.dart): open, playback, subtitles, audio, window size, preferences, playlist, bookmarks and A-B loop. [`window_actions_controller.dart`](../lib/features/player_frame/controller/window_actions_controller.dart): minimize/maximize/fullscreen. | Preserve existing menu/actions; add only missing items when their feature group is approved. | Rendah | P1 |
 | Keyboard shortcut configuration | `Main.pdf` p. 2; `Preferences.pdf` p. 1 | Ada | [`keyboard_preferences_controller.dart`](../lib/features/settings/controller/keyboard_preferences_controller.dart) persists remappable bindings and shortcut enablement; [`keyboard_bindings_modal.dart`](../lib/features/settings/views/keyboard_bindings_modal.dart) provides the UI. Current shortcuts are not identical to PotPlayer's. | Keep current bindings and remapping; add only individual missing actions in the feature group that owns them. | Rendah | P2 |
 | Navigate: File/Album/URL/Menu Navigator; chapters, bookmarks, seek navigation | `Main.pdf` p. 2; `Navigate.pdf` p. 1; `Playback.pdf` p. 1 | Sebagian | [`navigator_dialog.dart`](../lib/features/player_frame/views/navigator_dialog.dart) implements File, Album, URL, and Menu Navigator sections; F3 opens it from [`keyboard_shortcut_controller.dart`](../lib/features/player_frame/controller/keyboard_shortcut_controller.dart). Existing bookmarks, A-B loops, and configurable seek settings remain. Chapter browsing is not implemented. | Preserve the new navigator and existing bookmark/loop behavior; add chapter navigation only after verifying metadata support across Linux backends. | Sedang | P1 |
-| Open sources and external media | `Main.pdf` p. 2; `Open.pdf` pp. 1–16 | Sebagian | [`controls_controller.dart`](../lib/features/playback/controller/controls_controller.dart), [`remote_backend.dart`](../lib/core/remote_backend.dart), [`iptv_service.dart`](../lib/utils/helpers/iptv_service.dart), [`linux_dvb.dart`](../lib/utils/helpers/linux_dvb.dart), and [`linux_video_devices.dart`](../lib/utils/helpers/linux_video_devices.dart) implement V4L2, DVB, disc structures, FTP/FTPS/WebDAV/HTTP, S3-compatible and rclone remote browsing, plus IPTV M3U/Xtream/XMLTV. | Preserve device/kernel ownership and backend-specific constraints. Remaining gaps: URL Process subtitles, guaranteed MPLS title selection, GStreamer Blu-ray input, Xtream VOD/catch-up/provider EPG, and physical-device/service verification. Windows BDA/drive-letter features have no direct Linux equivalent. | Sedang–tinggi | P1 |
+| Open sources and external media | `Main.pdf` p. 2; `Open.pdf` pp. 1–16 | Sebagian | [`controls_controller.dart`](../lib/features/playback/controller/controls_controller.dart), [`linux_disc_image.dart`](../lib/utils/helpers/linux_disc_image.dart), [`remote_backend.dart`](../lib/core/remote_backend.dart), [`iptv_service.dart`](../lib/utils/helpers/iptv_service.dart), [`linux_dvb.dart`](../lib/utils/helpers/linux_dvb.dart), and [`linux_video_devices.dart`](../lib/utils/helpers/linux_video_devices.dart) implement V4L2, DVB, disc structures and read-only DVD/Blu-ray ISO mounting, FTP/FTPS/WebDAV/HTTP, S3-compatible and rclone remote browsing, plus IPTV M3U/Xtream/XMLTV. | Preserve device/kernel ownership and backend-specific constraints. Remaining gaps: URL Process subtitles, guaranteed MPLS title selection, GStreamer Blu-ray input, Xtream VOD/catch-up/provider EPG, and physical-device/service verification. Windows BDA/drive-letter features have no direct Linux equivalent. | Sedang–tinggi | P1 |
 | Album and favorites | `Main.pdf` p. 2; `Album or Favorite.pdf` p. 1 | Sebagian | [`album_controller.dart`](../lib/features/playlist/controller/album_controller.dart) adds current item/folder to favorites and persists albums. Menu contains add/edit actions. | Compare the PDF's favorite operations with the existing album/favorites UI and implement only missing operations. | Sedang | P2 |
 | Playback, repeat, speed and playlist navigation | `Main.pdf` p. 2; `Playback.pdf` p. 1; `Playlist.pdf` p. 1 | Sebagian | [`controls_controller.dart`](../lib/features/playback/controller/controls_controller.dart), [`playback_speed_controller.dart`](../lib/features/playback/controller/playback_speed_controller.dart), [`album_content_controller.dart`](../lib/features/playlist/controller/album_content_controller.dart), keyboard bindings. | Add missing repeat/loop modes or playback policies as separate menu-group work; do not replace implemented seek/speed/shuffle/bookmark/A-B actions. | Sedang | P1 |
 | Playlist sorting and controls | `Main.pdf` p. 30–81; `Playlist.pdf` p. 1 | Sebagian | Playlist and album controllers and playlist UI exist; menu exposes playlist type, load behavior, shuffle and control panel. | Implement missing sort modes and playlist operations using existing playlist state/UI. | Sedang | P2 |
@@ -63,14 +63,16 @@ and invokes `dpkg-deb --build`. CI's Linux job runs `flutter build linux
 `gstreamer1.0-plugins-good`, `gstreamer1.0-plugins-bad`,
 `gstreamer1.0-plugins-ugly`, `gstreamer1.0-libav`, `libvlc5`, `vlc`,
 `xdg-user-dirs`, `xdg-desktop-portal`, `xdg-desktop-portal-gtk`, `curl`,
-`libsecret-tools`, `libdvdnav4`, `libbluray2`, `v4l-utils`, `dvb-tools`, and
-`rclone`.
+`libsecret-tools`, `libdvdnav4`, `libbluray2`, `v4l-utils`, `dvb-tools`,
+`rclone`, and `udisks2`.
 `v4l-utils` provides `v4l2-ctl` for V4L2 device controls; `dvb-tools` provides
 `dvbv5-scan` and DVB scan tables. The Flutter package `path_provider`
 (`^2.1.5`) stores scan results in the app support directory; it is resolved
 through `flutter pub get` and has no separate apt package. The `rclone` apt
 package supports configured remotes and the direct S3-compatible connection
 form; S3 secret keys are passed to rclone in the child process environment.
+The `udisks2` package provides `udisksctl` for mounting selected ISO images
+read-only as loop devices.
 
 The restored remote playlist/WebDAV implementation uses the `curl` executable
 and `secret-tool`; these are supplied by the apt packages `curl` and
@@ -112,6 +114,11 @@ Debian/Ubuntu apt repositories.
    the remote form), the Linux release and `.deb` builds succeeded, and the
    package metadata includes `rclone`. Live S3, rclone, Xtream, and IPTV
    provider services were not available for integration testing.
+7. DVD/Blu-ray ISO support: focused structure-validation tests and targeted
+   Dart analysis passed; Linux release and `.deb` builds include the new
+   `udisks2` dependency. Physical `.iso` playback and desktop polkit mounting
+   still require manual validation on a Debian/Ubuntu desktop with DVD/Blu-ray
+   test images and supported playback backends.
 
 ## Current staged plan
 
@@ -216,7 +223,8 @@ No new branch has been created. This Open follow-up is being developed on
 Build locally with `flutter build linux --release` and `./dist/build.sh deb`;
 package installation automatically pulls in declared apt dependencies,
 including `v4l-utils` and `dvb-tools` for V4L2 controls and DVB scanning, plus
-`rclone` for S3-compatible and rclone-backed remote storage.
+`rclone` for S3-compatible and rclone-backed remote storage, and `udisks2`
+for mounting ISO images through UDisks.
 Existing apt dependencies include `curl`, `libsecret-tools`, `libdvdnav4`, and
 `libbluray2`; apt installs the matching `libdvdread` ABI transitively. Flutter
 packages `xml` and `path_provider` are resolved by `flutter pub get` and have

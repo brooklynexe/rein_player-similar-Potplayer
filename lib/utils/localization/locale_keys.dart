@@ -92,6 +92,8 @@ class LocaleKeys {
   static const menuOpenDvdFiles = 'menu.openDvdFiles';
   static const menuOpenBluRayFiles = 'menu.openBluRayFiles';
   static const menuOpenDiscFolder = 'menu.openDiscFolder';
+  static const menuOpenDvdIso = 'menu.openDvdIso';
+  static const menuOpenBluRayIso = 'menu.openBluRayIso';
   static const linuxMediaInputOnly = 'linuxMediaInput.only';
   static const linuxVideoDeviceNote = 'linuxMediaInput.videoDeviceNote';
   static const linuxAnalogTunerNote = 'linuxMediaInput.analogTunerNote';

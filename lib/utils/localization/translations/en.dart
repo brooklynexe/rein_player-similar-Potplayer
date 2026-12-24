@@ -102,6 +102,8 @@ class EnTranslations {
     LocaleKeys.menuOpenDvdFiles: 'Open DVD files (*.IFO)...',
     LocaleKeys.menuOpenBluRayFiles: 'Open Blu-ray playlist (*.MPLS)...',
     LocaleKeys.menuOpenDiscFolder: 'Open DVD/Blu-ray folder...',
+    LocaleKeys.menuOpenDvdIso: 'Open DVD ISO...',
+    LocaleKeys.menuOpenBluRayIso: 'Open Blu-ray ISO...',
     LocaleKeys.linuxMediaInputOnly: 'This source is available on Linux only.',
     LocaleKeys.linuxVideoDeviceNote:
         'Choose a V4L2 device. Your user must have permission to access it.',

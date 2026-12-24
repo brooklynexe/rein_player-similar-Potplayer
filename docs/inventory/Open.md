@@ -33,6 +33,7 @@ indicates a submenu.
 | Open Blu-ray | Ctrl+Alt+D | Opens a selected optical drive with mpv or VLC when their Blu-ray support is available. GStreamer Blu-ray input is not supported. |
 | Open Blu-ray files (*.MPLS)... | — | Selects an MPLS file to locate the containing `BDMV` root; the backend opens its default title, not a guaranteed exact playlist. |
 | Open DVD/Blu-ray folder... | — | Detects a `VIDEO_TS` or `BDMV` structure and opens it through the selected backend. |
+| Open DVD ISO... / Open Blu-ray ISO... | — | Mounts a selected `.iso` read-only through UDisks, validates its `VIDEO_TS` or `BDMV` structure, and opens it with the selected backend. The image is unmounted when playback stops or switches to another source. |
 | Load Subtitle... | Alt+O | Loads SRT/VTT/ASS/SSA subtitles with the mpv backend. |
 | Add Subtitle... | — | Existing subtitle-load action is available in the Subtitles menu. |
 | Combine Subtitle... | — | Combines multiple SRT/WebVTT files into one time-sorted SRT track with mpv. ASS/SSA combination is not implemented. |
@@ -51,6 +52,7 @@ indicates a submenu.
 | 8 | Folder picker with Include subfolders, Select Folder, and Cancel | A follow-up option offers Include subfolders, checked by default. |
 | 10–12 | Remote storage dialog: connection type, host/root path, username/password, port, SSL, FTP access mode, UTF-8/passive/save options, remote file list, Open/Add to Playlist/Delete/Close | The PDF shows FTP/port 21; Linux adds FTPS, WebDAV/HTTPS, S3-compatible, and rclone remotes. |
 | Added for Linux | Open IPTV dialog: M3U/M3U8 URL or file, Xtream Codes server/user/password, optional XMLTV EPG URL/file, channel groups and current/next program | No IPTV-specific default is defined in the PotPlayer screenshot PDF; channel list starts empty until a source is loaded. |
+| Added for Linux | Open DVD ISO / Open Blu-ray ISO: `.iso` picker, read-only UDisks mount, disc structure validation | User selects whether the image is DVD or Blu-ray; the selected backend must support that disc type. |
 | 15–16 | Default Open Action submenu: Files (F12), Open URL, Open Folder, Open File Navigator | Files is highlighted in the captured state. |
 | 17 onward | Navigate entries, capture/device/disc actions, and related settings or error screens | Windows drive letters, BDA devices, and Windows-specific device APIs are not Linux defaults. The screenshots do not define corresponding Linux defaults. |
 | 84 | Open Drive -D: menu row | Windows-specific drive letter; no Linux equivalent. |
@@ -90,13 +92,25 @@ indicates a submenu.
   Blu-ray uses mpv or VLC; GStreamer has no Blu-ray source in this app.
   Selecting an MPLS file locates the BDMV root, but exact playlist selection
   depends on the backend and is not guaranteed.
+- DVD/Blu-ray ISO images are mounted read-only through `udisksctl` (from the
+  `udisks2` apt package); UDisks/polkit authorization and the selected backend
+  must permit access. ISO images must contain `VIDEO_TS` for DVD or `BDMV` for
+  Blu-ray. The app removes its loop-device mapping on Stop or when playback
+  changes and attempts cleanup on shutdown; Blu-ray remains unsupported with
+  the GStreamer backend.
+- Manual ISO check: open a DVD `.iso` containing `VIDEO_TS` and a Blu-ray
+  `.iso` containing `BDMV` from their respective Open menu actions; verify
+  playback, then Stop and confirm the image is unmounted. A DVD ISO mislabeled
+  as Blu-ray (or vice versa) should be rejected. Polkit may request permission
+  to attach/mount a loop device.
 - Screen capture reuses the Linux-native capture implementation. No additional
   dependency is introduced for this Open group.
 - The `.deb` depends on `libdvdnav4` (DVD navigation; it pulls the
   distribution's matching `libdvdread` ABI), `libbluray2` (Blu-ray support),
-  `v4l-utils` (`v4l2-ctl` for V4L2 controls), and `dvb-tools` (`dvbv5-scan`
-  and DVB frequency tables), and `rclone` (S3-compatible and configured
-  rclone remote listing/downloads). These are apt packages. The Flutter
+  `v4l-utils` (`v4l2-ctl` for V4L2 controls), `dvb-tools` (`dvbv5-scan`
+  and DVB frequency tables), `rclone` (S3-compatible and configured
+  rclone remote listing/downloads), and `udisks2` (`udisksctl` for ISO loop
+  setup and mounting). These are apt packages. The Flutter
   `path_provider` package stores DVB scan results in the application support
   directory; it is resolved by `flutter pub get` and has no separate apt
   package.

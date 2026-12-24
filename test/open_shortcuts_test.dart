@@ -99,5 +99,13 @@ void main() {
       translations['id']![LocaleKeys.menuOpenIptv],
       'Buka IPTV',
     );
+    expect(
+      translations['en_US']![LocaleKeys.menuOpenDvdIso],
+      'Open DVD ISO...',
+    );
+    expect(
+      translations['id']![LocaleKeys.menuOpenBluRayIso],
+      'Buka ISO Blu-ray...',
+    );
   });
 }

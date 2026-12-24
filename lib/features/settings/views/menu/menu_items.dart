@@ -239,6 +239,34 @@ List<RpMenuItem> get defaultMenuData {
           },
         ),
         RpMenuItem(
+          icon: Icons.album,
+          text: LocaleKeys.menuOpenDvdIso.tr,
+          onTap: () async {
+            try {
+              await ControlsController.to.openLinuxDiscImage(bluRay: false);
+            } catch (error) {
+              RpSnackbar.error(
+                message: LocaleKeys.linuxMediaInputFailed
+                    .trParams({'error': error.toString()}),
+              );
+            }
+          },
+        ),
+        RpMenuItem(
+          icon: Icons.album,
+          text: LocaleKeys.menuOpenBluRayIso.tr,
+          onTap: () async {
+            try {
+              await ControlsController.to.openLinuxDiscImage(bluRay: true);
+            } catch (error) {
+              RpSnackbar.error(
+                message: LocaleKeys.linuxMediaInputFailed
+                    .trParams({'error': error.toString()}),
+              );
+            }
+          },
+        ),
+        RpMenuItem(
           icon: Icons.video_file,
           text: LocaleKeys.menuOpenDvdFiles.tr,
           onTap: () async {

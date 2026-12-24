@@ -28,6 +28,7 @@ import 'package:rein_player/utils/constants/rp_sizes.dart';
 import 'package:rein_player/utils/constants/rp_text.dart';
 import 'package:rein_player/utils/constants/rp_extensions.dart';
 import 'package:rein_player/utils/helpers/media_helper.dart';
+import 'package:rein_player/utils/helpers/linux_disc_image.dart';
 import 'package:rein_player/utils/helpers/linux_media_input_locations.dart';
 import 'package:rein_player/utils/helpers/duration_helper.dart';
 import 'package:rein_player/utils/local_storage/rp_local_storage.dart';
@@ -44,6 +45,8 @@ class ControlsController extends GetxController {
       VideoAndControlController.to.videoPlayerController.player;
 
   Timer? _seekDebounceTimer;
+  LinuxDiscImageMount? _mountedDiscImage;
+  String? _mountedDiscPlaybackLocation;
 
   RxDouble currentVideoProgress = 0.0.obs;
   RxBool isProgressIndicatorOnDrag = false.obs;
@@ -53,6 +56,23 @@ class ControlsController extends GetxController {
 
   bool get _usesNativeBackend =>
       SettingsController.to.settings.playbackBackend != PlaybackBackendKind.mpv;
+
+  @override
+  void onClose() {
+    _seekDebounceTimer?.cancel();
+    final mount = _mountedDiscImage;
+    if (mount != null) {
+      unawaited(
+        LinuxDiscImage.unmount(mount).catchError((Object error) {
+          debugPrint(
+              'Could not unmount the disc image during shutdown: $error');
+        }),
+      );
+      _mountedDiscImage = null;
+      _mountedDiscPlaybackLocation = null;
+    }
+    super.onClose();
+  }
 
   Future<void> _seek(Duration position) async {
     if (_usesNativeBackend) {
@@ -90,6 +110,7 @@ class ControlsController extends GetxController {
     } else {
       await player.stop();
     }
+    await _unmountDiscImage();
     resetPlayer();
   }
 
@@ -113,6 +134,7 @@ class ControlsController extends GetxController {
     String url, {
     bool recordInHistory = true,
     String? sourceDevice,
+    bool preserveMountedDiscImage = false,
   }) async {
     final uri = Uri.tryParse(url);
     if (uri == null || uri.scheme.isEmpty) {
@@ -130,6 +152,7 @@ class ControlsController extends GetxController {
       sourceDevice: sourceDevice,
     );
     await _loadSourceAndAddToPlaylist(item);
+    if (!preserveMountedDiscImage) await _unmountDiscImage();
     if (recordInHistory && !_hasSensitiveUrlCredential(uri)) {
       await SettingsController.to.addUrlToHistory(uri.toString());
     }
@@ -315,6 +338,46 @@ class ControlsController extends GetxController {
     await _openLinuxDiscRoot(discRoot, bluRay: bluRay);
   }
 
+  Future<void> openLinuxDiscImage({required bool bluRay}) async {
+    if (!Platform.isLinux) {
+      throw UnsupportedError('Disc images are supported on Linux only.');
+    }
+    final result = await FilePicker.platform.pickFiles(
+      type: FileType.custom,
+      allowedExtensions: const ['iso'],
+      allowMultiple: false,
+    );
+    final imagePath = result?.files.single.path;
+    if (imagePath == null) return;
+
+    final mount = await LinuxDiscImage.mount(imagePath);
+    try {
+      await LinuxDiscImage.validateDiscType(mount.mountPath, bluRay: bluRay);
+      final backend = SettingsController.to.settings.playbackBackend;
+      final playbackLocation = LinuxMediaInputLocations.opticalDisc(
+        backend: backend,
+        devicePath: mount.mountPath,
+        bluRay: bluRay,
+      );
+      await _openLinuxDiscRoot(
+        mount.mountPath,
+        bluRay: bluRay,
+        preserveMountedDiscImage: true,
+      );
+      final previousMount = _mountedDiscImage;
+      _mountedDiscImage = mount;
+      _mountedDiscPlaybackLocation = playbackLocation;
+      if (previousMount != null) {
+        await LinuxDiscImage.unmount(previousMount);
+      }
+    } catch (_) {
+      if (!identical(_mountedDiscImage, mount)) {
+        await LinuxDiscImage.unmount(mount);
+      }
+      rethrow;
+    }
+  }
+
   Future<void> openLinuxDiscFolder() async {
     if (!Platform.isLinux) {
       throw UnsupportedError('Disc folders are supported on Linux only.');
@@ -348,7 +411,9 @@ class ControlsController extends GetxController {
   Future<void> _openLinuxDiscRoot(
     String discRoot, {
     required bool bluRay,
+    bool preserveMountedDiscImage = false,
   }) async {
+    if (!preserveMountedDiscImage) await _unmountDiscImage();
     final backend = SettingsController.to.settings.playbackBackend;
     final location = LinuxMediaInputLocations.opticalDisc(
       backend: backend,
@@ -365,7 +430,22 @@ class ControlsController extends GetxController {
       location,
       recordInHistory: false,
       sourceDevice: backend == PlaybackBackendKind.gstreamer ? discRoot : null,
+      preserveMountedDiscImage: preserveMountedDiscImage,
     );
+  }
+
+  Future<void> releaseDiscImageForPlayback(String location) async {
+    if (_mountedDiscImage != null && location != _mountedDiscPlaybackLocation) {
+      await _unmountDiscImage();
+    }
+  }
+
+  Future<void> _unmountDiscImage() async {
+    final mount = _mountedDiscImage;
+    if (mount == null) return;
+    await LinuxDiscImage.unmount(mount);
+    _mountedDiscImage = null;
+    _mountedDiscPlaybackLocation = null;
   }
 
   String? _findAncestorDirectory(String directoryPath, String name) {
