@@ -26,6 +26,7 @@ import 'package:rein_player/features/settings/views/seek_settings_modal.dart';
 import 'package:rein_player/features/settings/views/control_panel_modal.dart';
 import 'package:rein_player/features/settings/views/playback_system_info_dialog.dart';
 import 'package:rein_player/features/settings/views/open_url_dialog.dart';
+import 'package:rein_player/features/settings/views/linux_media_input_dialog.dart';
 import 'package:rein_player/features/playlist/controller/album_controller.dart';
 import 'package:rein_player/features/playlist/views/edit_favorites_modal.dart';
 import 'package:rein_player/features/settings/views/screen_capture_settings_modal.dart';
@@ -40,6 +41,8 @@ List<RpMenuItem> get defaultMenuData {
   final availableAudioTracks = AudioTrackController.to.availableAudioTracks;
   final currentAudioTrack = AudioTrackController.to.currentAudioTrack.value;
   final currentLanguage = SettingsController.to.settings.language;
+  final defaultOpenAction = SettingsController.to.settings.defaultOpenAction;
+  final openFileFilter = SettingsController.to.settings.openFileFilter;
 
   return [
     RpMenuItem(
@@ -55,10 +58,68 @@ List<RpMenuItem> get defaultMenuData {
       icon: Icons.file_open,
       subMenuItems: [
         RpMenuItem(
+          icon: Icons.tune,
+          text: LocaleKeys.menuOpenFileFilter.tr,
+          subMenuItems: [
+            _openFileFilterItem(
+              OpenFileFilter.supported,
+              LocaleKeys.openFilterSupported.tr,
+              openFileFilter,
+            ),
+            _openFileFilterItem(
+              OpenFileFilter.video,
+              LocaleKeys.openFilterVideo.tr,
+              openFileFilter,
+            ),
+            _openFileFilterItem(
+              OpenFileFilter.audio,
+              LocaleKeys.openFilterAudio.tr,
+              openFileFilter,
+            ),
+            _openFileFilterItem(
+              OpenFileFilter.playlists,
+              LocaleKeys.openFilterPlaylists.tr,
+              openFileFilter,
+            ),
+            _openFileFilterItem(
+              OpenFileFilter.all,
+              LocaleKeys.openFilterAll.tr,
+              openFileFilter,
+            ),
+          ],
+        ),
+        RpMenuItem(
           icon: Icons.file_open,
           text: LocaleKeys.menuOpenFile.tr,
           shortcut: 'Ctrl+O',
           onTap: ControlsController.to.open,
+        ),
+        RpMenuItem(
+          icon: Icons.keyboard,
+          text: LocaleKeys.menuDefaultOpenAction.tr,
+          shortcut: 'F12',
+          subMenuItems: [
+            _defaultOpenActionItem(
+              DefaultOpenAction.files,
+              LocaleKeys.menuDefaultOpenFiles.tr,
+              defaultOpenAction,
+            ),
+            _defaultOpenActionItem(
+              DefaultOpenAction.url,
+              LocaleKeys.menuDefaultOpenUrl.tr,
+              defaultOpenAction,
+            ),
+            _defaultOpenActionItem(
+              DefaultOpenAction.folder,
+              LocaleKeys.menuDefaultOpenFolder.tr,
+              defaultOpenAction,
+            ),
+            _defaultOpenActionItem(
+              DefaultOpenAction.navigator,
+              LocaleKeys.menuDefaultOpenNavigator.tr,
+              defaultOpenAction,
+            ),
+          ],
         ),
         RpMenuItem(
           icon: Icons.link,
@@ -84,6 +145,55 @@ List<RpMenuItem> get defaultMenuData {
           onTap: PlaylistController.to.showAddRemoteNavigatorModal,
         ),
         RpMenuItem(
+          icon: Icons.videocam,
+          text: LocaleKeys.menuOpenVideoDevice.tr,
+          shortcut: 'Ctrl+J',
+          onTap: () {
+            final context = Get.context;
+            if (context != null) {
+              LinuxMediaInputDialog.showVideoDevices(
+                context,
+                analogTuner: false,
+              );
+            }
+          },
+        ),
+        RpMenuItem(
+          icon: Icons.live_tv,
+          text: LocaleKeys.menuOpenAnalogTv.tr,
+          shortcut: 'Ctrl+W',
+          onTap: () {
+            final context = Get.context;
+            if (context != null) {
+              LinuxMediaInputDialog.showVideoDevices(
+                context,
+                analogTuner: true,
+              );
+            }
+          },
+        ),
+        RpMenuItem(
+          icon: Icons.disc_full,
+          text: LocaleKeys.menuOpenDvd.tr,
+          onTap: () {
+            final context = Get.context;
+            if (context != null) {
+              LinuxMediaInputDialog.showOpticalDisc(context, bluRay: false);
+            }
+          },
+        ),
+        RpMenuItem(
+          icon: Icons.album,
+          text: LocaleKeys.menuOpenBluRay.tr,
+          shortcut: 'Ctrl+Alt+D',
+          onTap: () {
+            final context = Get.context;
+            if (context != null) {
+              LinuxMediaInputDialog.showOpticalDisc(context, bluRay: true);
+            }
+          },
+        ),
+        RpMenuItem(
           icon: Icons.content_paste,
           text: LocaleKeys.menuOpenClipboard.tr,
           shortcut: 'Ctrl+V',
@@ -100,6 +210,11 @@ List<RpMenuItem> get defaultMenuData {
           text: LocaleKeys.menuLoadSubtitle.tr,
           shortcut: 'Alt+O',
           onTap: SubtitleController.to.loadSubtitle,
+        ),
+        RpMenuItem(
+          icon: Icons.merge_type,
+          text: LocaleKeys.menuCombineSubtitle.tr,
+          onTap: SubtitleController.to.combineSubtitles,
         ),
         RpMenuItem(
           icon: Icons.refresh,
@@ -232,6 +347,11 @@ List<RpMenuItem> get defaultMenuData {
           icon: Icons.add,
           text: LocaleKeys.menuAddSubtitle.tr,
           onTap: SubtitleController.to.loadSubtitle,
+        ),
+        RpMenuItem(
+          icon: Icons.merge_type,
+          text: LocaleKeys.menuCombineSubtitle.tr,
+          onTap: SubtitleController.to.combineSubtitles,
         ),
         RpMenuItem(
           icon: Icons.remove,
@@ -720,6 +840,30 @@ List<RpMenuItem> get defaultMenuData {
       },
     ),
   ];
+}
+
+RpMenuItem _openFileFilterItem(
+  OpenFileFilter filter,
+  String label,
+  OpenFileFilter selectedFilter,
+) {
+  final selected = filter == selectedFilter;
+  return RpMenuItem(
+    text: selected ? '$label (${LocaleKeys.openOptionSelected.tr})' : label,
+    onTap: () => SettingsController.to.updateOpenFileFilter(filter),
+  );
+}
+
+RpMenuItem _defaultOpenActionItem(
+  DefaultOpenAction action,
+  String label,
+  DefaultOpenAction selectedAction,
+) {
+  final selected = action == selectedAction;
+  return RpMenuItem(
+    text: selected ? '$label (${LocaleKeys.openOptionSelected.tr})' : label,
+    onTap: () => SettingsController.to.updateDefaultOpenAction(action),
+  );
 }
 
 String _playbackBackendName(PlaybackBackendKind backend) {

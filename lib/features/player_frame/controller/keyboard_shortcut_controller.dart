@@ -6,6 +6,7 @@ import 'package:rein_player/features/developer/controller/developer_log_controll
 import 'package:rein_player/features/playback/controller/ab_loop_controller.dart';
 import 'package:rein_player/features/playback/controller/bookmark_controller.dart';
 import 'package:rein_player/features/playback/controller/controls_controller.dart';
+import 'package:rein_player/features/playback/controller/open_action_controller.dart';
 import 'package:rein_player/features/playback/controller/playback_speed_controller.dart';
 import 'package:rein_player/features/playback/controller/subtitle_controller.dart';
 import 'package:rein_player/features/playback/controller/volume_controller.dart';
@@ -17,6 +18,7 @@ import 'package:rein_player/features/playlist/controller/playlist_controller.dar
 import 'package:rein_player/features/settings/controller/keyboard_preferences_controller.dart';
 import 'package:rein_player/features/settings/views/keyboard_bindings_modal.dart';
 import 'package:rein_player/features/settings/views/open_url_dialog.dart';
+import 'package:rein_player/features/settings/views/linux_media_input_dialog.dart';
 import 'package:rein_player/features/tools/controller/tools_controller.dart';
 import 'package:rein_player/utils/constants/rp_enums.dart';
 import 'package:rein_player/utils/localization/locale_keys.dart';
@@ -51,6 +53,14 @@ class KeyboardController extends GetxController {
 
       final isTextInputFocused =
           FocusManager.instance.primaryFocus?.context?.widget is EditableText;
+      if (!isTextInputFocused &&
+          !isCtrlPressed &&
+          !isAltPressed &&
+          !isShiftPressed &&
+          currentKey == keyBindings['default_open_action']) {
+        await OpenActionController.executeDefaultOpenAction();
+        return;
+      }
       if (!isTextInputFocused) {
         if (isCtrlPressed &&
             !isShiftPressed &&
@@ -107,6 +117,42 @@ class KeyboardController extends GetxController {
             !isAltPressed &&
             currentKey == keyBindings['open_screen_capture']) {
           ToolsController.to.captureFullScreen();
+          return;
+        }
+        if (isCtrlPressed &&
+            !isAltPressed &&
+            !isShiftPressed &&
+            currentKey == keyBindings['open_video_device']) {
+          final context = Get.context;
+          if (context != null) {
+            LinuxMediaInputDialog.showVideoDevices(
+              context,
+              analogTuner: false,
+            );
+          }
+          return;
+        }
+        if (isCtrlPressed &&
+            !isAltPressed &&
+            !isShiftPressed &&
+            currentKey == keyBindings['open_analog_tv']) {
+          final context = Get.context;
+          if (context != null) {
+            LinuxMediaInputDialog.showVideoDevices(
+              context,
+              analogTuner: true,
+            );
+          }
+          return;
+        }
+        if (isCtrlPressed &&
+            isAltPressed &&
+            !isShiftPressed &&
+            currentKey == keyBindings['open_bluray']) {
+          final context = Get.context;
+          if (context != null) {
+            LinuxMediaInputDialog.showOpticalDisc(context, bluRay: true);
+          }
           return;
         }
       }

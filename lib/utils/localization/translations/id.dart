@@ -40,9 +40,52 @@ class IdTranslations {
           LocaleKeys.openUrlInvalid:
               'Masukkan URL dengan skema, misalnya https://.',
           LocaleKeys.openUrlInvalidHost: 'Host URL tidak valid.',
+          LocaleKeys.openUrlRememberHistory: 'Simpan URL ke riwayat terbaru',
+          LocaleKeys.openUrlAutoPasteClipboard:
+              'Tempel URL dari clipboard secara otomatis',
+          LocaleKeys.openUrlRecent: 'URL Terbaru',
+          LocaleKeys.openUrlClearHistory: 'Hapus riwayat',
+          LocaleKeys.openUrlFileList: 'Daftar URL File',
+          LocaleKeys.openUrlRecentList: 'Daftar URL Terbaru',
+          LocaleKeys.openUrlOpenFileLocation: 'Buka lokasi file',
+          LocaleKeys.openUrlCouldNotOpenLocation:
+              'Tidak dapat membuka lokasi file: @error',
+          LocaleKeys.menuDefaultOpenAction: 'Aksi Buka Default',
+          LocaleKeys.menuDefaultOpenFiles: 'File',
+          LocaleKeys.menuDefaultOpenUrl: 'Buka URL',
+          LocaleKeys.menuDefaultOpenFolder: 'Buka Folder',
+          LocaleKeys.menuDefaultOpenNavigator: 'Buka Penjelajah File',
+          LocaleKeys.menuOpenFileFilter: 'Filter Jenis File',
+          LocaleKeys.openFilterSupported: 'Semua file yang didukung',
+          LocaleKeys.openFilterVideo: 'File video',
+          LocaleKeys.openFilterAudio: 'File audio',
+          LocaleKeys.openFilterPlaylists: 'File daftar putar',
+          LocaleKeys.openFilterAll: 'Semua file',
+          LocaleKeys.openOptionSelected: 'dipilih',
+          LocaleKeys.openFolderIncludeSubfolders: 'Sertakan subfolder',
+          LocaleKeys.openFolderSelect: 'Pilih Folder',
+          LocaleKeys.openFolderListFailed:
+              'Tidak dapat menampilkan media di subfolder: @error',
+          LocaleKeys.menuOpenVideoDevice: 'Buka Webcam/Perangkat Video',
+          LocaleKeys.menuOpenAnalogTv: 'Buka TV Analog',
+          LocaleKeys.menuOpenDvd: 'Buka DVD',
+          LocaleKeys.menuOpenBluRay: 'Buka Blu-ray',
+          LocaleKeys.linuxMediaInputOnly: 'Sumber ini hanya tersedia di Linux.',
+          LocaleKeys.linuxVideoDeviceNote:
+              'Pilih perangkat V4L2. Pengguna harus memiliki izin untuk mengaksesnya.',
+          LocaleKeys.linuxAnalogTunerNote:
+              'Pilih perangkat tuner V4L2. Atur saluran terlebih dahulu dengan alat tuner sistem.',
+          LocaleKeys.linuxNoVideoDevices: 'Perangkat /dev/video* tidak ditemukan.',
+          LocaleKeys.linuxNoOpticalDevices:
+              'Drive DVD atau Blu-ray tidak ditemukan.',
+          LocaleKeys.linuxMediaInputFailed:
+              'Tidak dapat membuka perangkat. Periksa dukungan backend, izin perangkat, dan pustaka media yang terpasang: @error',
           LocaleKeys.subtitleBackendRequired:
               'Pemuatan subtitle memerlukan backend pemutaran mpv.',
           LocaleKeys.subtitleLoadFailed: 'Tidak dapat memuat subtitle: @error',
+          LocaleKeys.subtitleCombineSelectTwo:
+              'Pilih setidaknya dua file subtitle SRT atau WebVTT.',
+          LocaleKeys.snackSubtitleCombined: 'File subtitle digabungkan dan dimuat.',
           LocaleKeys.snackNoSupportedFilesToOpen:
               'Tidak ada file media atau daftar putar yang didukung dipilih.',
           LocaleKeys.openPlaylistTooLarge:
@@ -57,6 +100,10 @@ class IdTranslations {
           LocaleKeys.keyboardHoldAlt: 'Tekan Alt + tombol',
           LocaleKeys.keyboardHoldCtrlAlt: 'Tekan Ctrl + Alt + tombol',
           LocaleKeys.kbdOpenFile: 'Buka File',
+          LocaleKeys.kbdDefaultOpenAction: 'Aksi Buka Default',
+          LocaleKeys.kbdOpenVideoDevice: 'Buka Webcam/Perangkat Video',
+          LocaleKeys.kbdOpenAnalogTv: 'Buka TV Analog',
+          LocaleKeys.kbdOpenBluRay: 'Buka Blu-ray',
           LocaleKeys.kbdOpenUrl: 'Buka URL',
           LocaleKeys.kbdOpenFolder: 'Buka Folder',
           LocaleKeys.kbdOpenRemote: 'Buka FTP/WebDAV/HTTP',
@@ -78,6 +125,7 @@ class IdTranslations {
           LocaleKeys.menuPlayback: 'Pemutaran',
           LocaleKeys.menuSubtitles: 'Subtitle',
           LocaleKeys.menuAddSubtitle: 'Tambah Subtitle',
+          LocaleKeys.menuCombineSubtitle: 'Gabungkan Subtitle',
           LocaleKeys.menuDisableSubtitle: 'Nonaktifkan Subtitle',
           LocaleKeys.menuSubtitleSettings: 'Pengaturan Subtitle',
           LocaleKeys.navigatorFile: 'Penjelajah File',

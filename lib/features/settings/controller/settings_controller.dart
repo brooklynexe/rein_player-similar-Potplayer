@@ -62,6 +62,46 @@ class SettingsController extends GetxController {
     update();
   }
 
+  Future<void> updateOpenFileFilter(OpenFileFilter filter) async {
+    settings.openFileFilter = filter;
+    await _saveSettings();
+  }
+
+  Future<void> updateDefaultOpenAction(DefaultOpenAction action) async {
+    settings.defaultOpenAction = action;
+    await _saveSettings();
+  }
+
+  Future<void> updateUrlHistoryOptions({
+    required bool rememberHistory,
+    required bool autoPasteFromClipboard,
+  }) async {
+    settings.rememberUrlHistory = rememberHistory;
+    settings.autoPasteUrlFromClipboard = autoPasteFromClipboard;
+    await _saveSettings();
+  }
+
+  Future<void> addUrlToHistory(String url) async {
+    if (!settings.rememberUrlHistory) return;
+    settings.urlHistory
+      ..remove(url)
+      ..insert(0, url);
+    if (settings.urlHistory.length > 20) {
+      settings.urlHistory.removeRange(20, settings.urlHistory.length);
+    }
+    await _saveSettings();
+  }
+
+  Future<void> clearUrlHistory() async {
+    settings.urlHistory.clear();
+    await _saveSettings();
+  }
+
+  Future<void> _saveSettings() async {
+    await storage.saveData(RpKeysConstants.settingsKey, settings.toJson());
+    update();
+  }
+
   Future<void> updateVideoProcessing({
     required double brightness,
     required double contrast,

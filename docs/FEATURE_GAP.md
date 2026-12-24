@@ -33,11 +33,11 @@ and packaging are still in progress.
 | Main menu, playback/window basics | `Main.pdf` p. 1–2; `Playback.pdf` p. 1; `Window Size.pdf` p. 1 | Sebagian | [`menu_items.dart`](../lib/features/settings/views/menu/menu_items.dart): open, playback, subtitles, audio, window size, preferences, playlist, bookmarks and A-B loop. [`window_actions_controller.dart`](../lib/features/player_frame/controller/window_actions_controller.dart): minimize/maximize/fullscreen. | Preserve existing menu/actions; add only missing items when their feature group is approved. | Rendah | P1 |
 | Keyboard shortcut configuration | `Main.pdf` p. 2; `Preferences.pdf` p. 1 | Ada | [`keyboard_preferences_controller.dart`](../lib/features/settings/controller/keyboard_preferences_controller.dart) persists remappable bindings and shortcut enablement; [`keyboard_bindings_modal.dart`](../lib/features/settings/views/keyboard_bindings_modal.dart) provides the UI. Current shortcuts are not identical to PotPlayer's. | Keep current bindings and remapping; add only individual missing actions in the feature group that owns them. | Rendah | P2 |
 | Navigate: File/Album/URL/Menu Navigator; chapters, bookmarks, seek navigation | `Main.pdf` p. 2; `Navigate.pdf` p. 1; `Playback.pdf` p. 1 | Sebagian | [`navigator_dialog.dart`](../lib/features/player_frame/views/navigator_dialog.dart) implements File, Album, URL, and Menu Navigator sections; F3 opens it from [`keyboard_shortcut_controller.dart`](../lib/features/player_frame/controller/keyboard_shortcut_controller.dart). Existing bookmarks, A-B loops, and configurable seek settings remain. Chapter browsing is not implemented. | Preserve the new navigator and existing bookmark/loop behavior; add chapter navigation only after verifying metadata support across Linux backends. | Sedang | P1 |
-| Open sources and external media | `Main.pdf` p. 2; `Open.pdf` pp. 1–16 | Sebagian | [`controls_controller.dart`](../lib/features/playback/controller/controls_controller.dart) opens multiple audio/video and M3U/M3U8/PLS selections, folders, URLs, clipboard entries, and the current item. [`menu_items.dart`](../lib/features/settings/views/menu/menu_items.dart) exposes remote FTP/WebDAV/HTTP(S), screen capture, and subtitle actions. Keyboard defaults include the Open.pdf shortcuts; remote credentials use the Linux keyring. See [`inventory/Open.md`](inventory/Open.md). | Preserve these flows. Remaining gaps: URL history/preferences, configurable Default Open Action, file-type filter choices, multi-subtitle combination, webcam/TV devices, and direct DVD/Blu-ray opening. | Sedang | P1 |
+| Open sources and external media | `Main.pdf` p. 2; `Open.pdf` pp. 1–16 | Sebagian | [`controls_controller.dart`](../lib/features/playback/controller/controls_controller.dart) handles file filters, recursive folders, URL history, clipboard entries, webcams/V4L2, and optical devices. [`menu_items.dart`](../lib/features/settings/views/menu/menu_items.dart) exposes default Open actions, remote FTP/WebDAV/HTTP(S), capture, and subtitles. See [`inventory/Open.md`](inventory/Open.md). | Preserve the supported Linux paths. Remaining gaps: URL Process subtitles option, integrated analog channel/device settings, DVB channel setup, dedicated IFO/MPLS navigation, and GStreamer-specific capture/disc source support. Windows BDA/drive-letter features have no direct Linux equivalent. | Sedang | P1 |
 | Album and favorites | `Main.pdf` p. 2; `Album or Favorite.pdf` p. 1 | Sebagian | [`album_controller.dart`](../lib/features/playlist/controller/album_controller.dart) adds current item/folder to favorites and persists albums. Menu contains add/edit actions. | Compare the PDF's favorite operations with the existing album/favorites UI and implement only missing operations. | Sedang | P2 |
 | Playback, repeat, speed and playlist navigation | `Main.pdf` p. 2; `Playback.pdf` p. 1; `Playlist.pdf` p. 1 | Sebagian | [`controls_controller.dart`](../lib/features/playback/controller/controls_controller.dart), [`playback_speed_controller.dart`](../lib/features/playback/controller/playback_speed_controller.dart), [`album_content_controller.dart`](../lib/features/playlist/controller/album_content_controller.dart), keyboard bindings. | Add missing repeat/loop modes or playback policies as separate menu-group work; do not replace implemented seek/speed/shuffle/bookmark/A-B actions. | Sedang | P1 |
 | Playlist sorting and controls | `Main.pdf` p. 30–81; `Playlist.pdf` p. 1 | Sebagian | Playlist and album controllers and playlist UI exist; menu exposes playlist type, load behavior, shuffle and control panel. | Implement missing sort modes and playlist operations using existing playlist state/UI. | Sedang | P2 |
-| Subtitles: loading, display and styling | `Main.pdf` p. 3–14; `Subtitles.pdf` p. 1 | Sebagian | [`subtitle_controller.dart`](../lib/features/playback/controller/subtitle_controller.dart) loads SRT/VTT/ASS/SSA and toggles subtitles; [`subtitle_settings_modal.dart`](../lib/features/settings/views/subtitle_settings_modal.dart) and `subtitle_styling_controller.dart` provide style/position controls. | Preserve these workflows; add only the PDF options not already supported (track selection, timing/encoding, translation, etc.) as independently testable controls. | Sedang–tinggi | P1 |
+| Subtitles: loading, display and styling | `Main.pdf` p. 3–14; `Subtitles.pdf` p. 1; `Open.pdf` p. 1 | Sebagian | [`subtitle_controller.dart`](../lib/features/playback/controller/subtitle_controller.dart) loads/reloads SRT/VTT/ASS/SSA and combines multiple SRT/WebVTT files on mpv; [`subtitle_settings_modal.dart`](../lib/features/settings/views/subtitle_settings_modal.dart) and `subtitle_styling_controller.dart` provide style/position controls. | Preserve current behavior; remaining subtitle track selection, timing/encoding, translation and ASS/SSA combination need separate backend validation. | Sedang–tinggi | P1 |
 | Audio tracks and external audio | `Main.pdf` p. 2, 22–29; `Audio.pdf` p. 1 | Sebagian | [`audio_track_controller.dart`](../lib/features/playback/controller/audio_track_controller.dart) selects tracks and loads external audio on mpv; `media_kit` is already a dependency. | Add the missing supported audio controls through existing backend APIs; gate backend-specific capabilities clearly. | Sedang | P2 |
 | Audio equalizer, presets, output/channel and effects | `Main.pdf` p. 22–29; `Audio.pdf` p. 1 | Belum | No equalizer/effects controller or working UI exists in tracked `lib/`; current audio code only covers track selection/loading. | First confirm mpv/libmpv filter and channel capabilities on target Debian packages; implement supported controls without promising Windows device/driver options. | Tinggi | P2 |
 | Video processing and display controls | `Main.pdf` p. 10–14, 22–29; `Video.pdf` p. 1 | Sebagian | [`video_processing_controller.dart`](../lib/features/playback/controller/video_processing_controller.dart) applies brightness/contrast/saturation/hue through the selected native backend; [`video_and_controls_controller.dart`](../lib/features/playback/controller/video_and_controls_controller.dart) wires settings into backend switching. | Verify each property on GStreamer/VLC and retain explicit backend limits; add controls only for confirmed supported processing. | Tinggi | P1 |
@@ -83,11 +83,16 @@ Debian/Ubuntu apt repositories.
    constructs the player before the app's normal player initialization.
    Full-repository analysis also reports existing warnings/info in unrelated
    files.
-2. `flutter build linux --release` and `dist/build.sh deb` succeeded for the
-   Open stage. The generated `reinplayer_1.1.0_linux_amd64.deb` was inspected;
-   its executable and runtime dependencies, including `curl` and
-   `libsecret-tools`, are present.
-3. `dist/build.sh deb` removes `build/deb_package`, strips libraries in the
+2. The Open follow-up focused tests pass for settings serialization, subtitle
+   cue merging, Linux media URI selection, shortcuts, playlist parsing, native
+   backends, remote connections, and language coverage. Targeted analysis
+   reports no errors or warnings; the existing keyboard modal deprecation info
+   was fixed as part of the touched UI.
+3. `flutter build linux --release` and `dist/build.sh deb` succeeded after the
+   Open follow-up. Package metadata includes `libdvdnav4` and `libbluray2`;
+   `libdvdread` is installed transitively by `libdvdnav4`. `v4l-utils` is an
+   optional apt suggestion for analog tuner channel setup.
+4. `dist/build.sh deb` removes `build/deb_package`, strips libraries in the
    release bundle, and edits the source control file's version in place.
    Preserve and restore `dist/deb/DEBIAN/control` when validating a package,
    and do not overwrite unrelated user changes.
@@ -103,10 +108,12 @@ manual test steps.
 
 1. **Playback:** add missing repeat/playback policies and controls; keep current
    speed, transport, playlist navigation and shuffle semantics.
-2. **Open — completed:** multiple audio/video/playlist file selection, Open
-   shortcuts, remote FTP/WebDAV/HTTP(S) setup, subtitle reload, and the Linux
-   screen-capture entry. See [`inventory/Open.md`](inventory/Open.md) for
-   outstanding URL-history/default-action/device/disc gaps.
+2. **Open — implemented for supported Linux backends:** multiple media and
+   playlist selection, URL history/options, file filters, default action,
+   recursive folders, subtitle combination, V4L2 sources, and direct DVD/
+   Blu-ray URIs. Remaining DVB setup, subtitle processing option, analog tuner
+   controls, and dedicated IFO/MPLS navigation are listed in
+   [`inventory/Open.md`](inventory/Open.md).
 3. **Album/Favorites and Playlist:** implement missing favorite management,
    sort and playlist actions without rewriting albums or playlist storage.
 4. **Subtitles:** incrementally cover missing track/timing/encoding/translation
@@ -128,9 +135,8 @@ manual test steps.
 14. **Playback/System Info:** add Linux-relevant diagnostics, excluding
     Windows-only driver/API fields.
 
-No new branch has been created. The user requested committing and pushing to
-the main branch after the implementation stages are complete; no commit or
-push has been made yet.
+No new branch has been created. This Open follow-up is still uncommitted; the
+requested destination remains the main branch.
 
 ## Manual verification — Navigate, Open, and languages
 
@@ -161,8 +167,24 @@ push has been made yet.
 8. Use **Open Screen Capture**/**Ctrl+S** and verify a screenshot is written
    to the configured output folder. Ctrl+S should not shuffle the playlist;
    the unmodified shuffle shortcut should continue to work.
+9. In Open, change File Type Filter through All supported, Video, Audio,
+   Playlist, and All files. Press F12 after selecting each Default Open Action
+   and confirm the corresponding UI opens. Verify folder selection offers
+   Include subfolders and queues supported nested media when checked.
+10. Open the URL dialog, verify recent/file URL lists, history persistence,
+    clipboard prefill, clear history, and local file location. Confirm URLs with
+    embedded credentials are not retained in history.
+11. With mpv selected, combine at least two SRT/WebVTT files and reload them.
+    Confirm ASS/SSA files are not offered by the combine picker.
+12. With a Linux webcam, test Open Webcam/Video Device with mpv and VLC and
+    check device permissions. If an analog tuner is present, configure its
+    channel with system tooling before opening it. Try DVD/Blu-ray only on a
+    drive with supported backend modules/libraries; no hardware is available
+    in CI to validate these inputs.
 9. To build/install the package locally, use `flutter build linux --release`
    and `./dist/build.sh deb`; package installation automatically pulls in
-   declared dependencies. The additional apt runtime packages are `curl` and
-   `libsecret-tools`. The Dart dependency `xml` is resolved through
+   declared dependencies. Additional apt dependencies are `curl`,
+   `libsecret-tools`, `libdvdnav4`, and `libbluray2`; apt installs the matching
+   `libdvdread` ABI transitively. `v4l-utils` is suggested (optional) for
+   analog tuner controls. The Dart dependency `xml` is resolved through
    `flutter pub get`; it has no apt package.

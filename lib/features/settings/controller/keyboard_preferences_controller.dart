@@ -57,6 +57,10 @@ class KeyboardPreferencesController extends GetxController {
     'load_subtitle': LogicalKeyboardKey.keyO, // With Alt
     'reload_subtitle': LogicalKeyboardKey.keyY, // With Ctrl+Alt
     'open_screen_capture': LogicalKeyboardKey.keyS, // With Ctrl
+    'default_open_action': LogicalKeyboardKey.f12,
+    'open_video_device': LogicalKeyboardKey.keyJ, // With Ctrl
+    'open_analog_tv': LogicalKeyboardKey.keyW, // With Ctrl
+    'open_bluray': LogicalKeyboardKey.keyD, // With Ctrl+Alt
   };
 
   // Action descriptions for UI
@@ -101,6 +105,10 @@ class KeyboardPreferencesController extends GetxController {
         'load_subtitle': LocaleKeys.kbdLoadSubtitle.tr,
         'reload_subtitle': LocaleKeys.kbdReloadSubtitle.tr,
         'open_screen_capture': LocaleKeys.kbdOpenScreenCapture.tr,
+        'default_open_action': LocaleKeys.kbdDefaultOpenAction.tr,
+        'open_video_device': LocaleKeys.kbdOpenVideoDevice.tr,
+        'open_analog_tv': LocaleKeys.kbdOpenAnalogTv.tr,
+        'open_bluray': LocaleKeys.kbdOpenBluRay.tr,
       };
 
   @override

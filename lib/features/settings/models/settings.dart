@@ -24,6 +24,11 @@ class Settings {
   int captureArea2Height;
   String captureOutputDirectory;
   AppLanguage language;
+  OpenFileFilter openFileFilter;
+  DefaultOpenAction defaultOpenAction;
+  List<String> urlHistory;
+  bool rememberUrlHistory;
+  bool autoPasteUrlFromClipboard;
 
   Settings({
     this.isSubtitleEnabled = true,
@@ -46,6 +51,11 @@ class Settings {
     this.captureArea2Height = 0,
     this.captureOutputDirectory = '',
     this.language = AppLanguage.english,
+    this.openFileFilter = OpenFileFilter.supported,
+    this.defaultOpenAction = DefaultOpenAction.files,
+    this.urlHistory = const [],
+    this.rememberUrlHistory = true,
+    this.autoPasteUrlFromClipboard = false,
   });
 
   factory Settings.fromJson(Map<String, dynamic> json) {
@@ -104,6 +114,24 @@ class Settings {
           json[RpKeysConstants.captureOutputDirectoryKey] as String? ?? '',
       language:
           AppLanguage.fromCode(json[RpKeysConstants.languageKey] as String?),
+      openFileFilter: _enumSetting(
+        OpenFileFilter.values,
+        json[RpKeysConstants.openFileFilterKey],
+        OpenFileFilter.supported,
+      ),
+      defaultOpenAction: _enumSetting(
+        DefaultOpenAction.values,
+        json[RpKeysConstants.defaultOpenActionKey],
+        DefaultOpenAction.files,
+      ),
+      urlHistory: (json[RpKeysConstants.urlHistoryKey] as List<dynamic>?)
+              ?.whereType<String>()
+              .toList() ??
+          const [],
+      rememberUrlHistory:
+          json[RpKeysConstants.rememberUrlHistoryKey] as bool? ?? true,
+      autoPasteUrlFromClipboard:
+          json[RpKeysConstants.autoPasteUrlFromClipboardKey] as bool? ?? false,
     );
   }
 
@@ -129,10 +157,22 @@ class Settings {
       RpKeysConstants.captureArea2HeightKey: captureArea2Height,
       RpKeysConstants.captureOutputDirectoryKey: captureOutputDirectory,
       RpKeysConstants.languageKey: language.code,
+      RpKeysConstants.openFileFilterKey: openFileFilter.name,
+      RpKeysConstants.defaultOpenActionKey: defaultOpenAction.name,
+      RpKeysConstants.urlHistoryKey: urlHistory,
+      RpKeysConstants.rememberUrlHistoryKey: rememberUrlHistory,
+      RpKeysConstants.autoPasteUrlFromClipboardKey: autoPasteUrlFromClipboard,
     };
   }
 
   Map<String, dynamic> defaultSettings() {
     return toJson();
   }
+}
+
+T _enumSetting<T extends Enum>(List<T> values, dynamic value, T fallback) {
+  for (final item in values) {
+    if (item.name == value) return item;
+  }
+  return fallback;
 }

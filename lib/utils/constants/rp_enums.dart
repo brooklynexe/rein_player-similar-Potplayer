@@ -27,3 +27,18 @@ enum PlaylistEndBehavior {
   showHomeScreen,
   shutdown,
 }
+
+enum OpenFileFilter {
+  supported,
+  video,
+  audio,
+  playlists,
+  all,
+}
+
+enum DefaultOpenAction {
+  files,
+  url,
+  folder,
+  navigator,
+}

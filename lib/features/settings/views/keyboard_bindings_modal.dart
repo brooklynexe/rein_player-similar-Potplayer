@@ -102,7 +102,7 @@ class _KeyboardBindingsModalState extends State<KeyboardBindingsModal> {
                                 await KeyboardPreferencesController.to
                                     .toggleShortcuts(value);
                               },
-                              activeColor: RpColors.accent,
+                              activeThumbColor: RpColors.accent,
                               inactiveThumbColor: RpColors.white_300,
                               inactiveTrackColor: RpColors.black_600,
                               materialTapTargetSize:
@@ -318,13 +318,15 @@ class _KeyboardBindingsModalState extends State<KeyboardBindingsModal> {
       'open_clipboard',
       'reopen_current_item',
       'open_screen_capture',
+      'open_video_device',
+      'open_analog_tv',
     ];
     const actionsToHoldCtrlShift = [
       'toggle_bookmark_list',
       'toggle_ab_loop_playback',
       'export_ab_loops',
     ];
-    const actionsToHoldCtrlAlt = ['reload_subtitle'];
+    const actionsToHoldCtrlAlt = ['reload_subtitle', 'open_bluray'];
     const actionsToHoldAlt = [
       'open_remote',
       'load_subtitle',

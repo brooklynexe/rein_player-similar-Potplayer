@@ -10,6 +10,7 @@ import 'package:media_kit/media_kit.dart';
 import 'package:path/path.dart' as path;
 import 'package:rein_player/common/widgets/rp_snackbar.dart';
 import 'package:rein_player/core/playback_backend.dart';
+import 'package:rein_player/core/video_player.dart';
 import 'package:rein_player/features/playback/controller/native_playback_backend_controller.dart';
 import 'package:rein_player/features/playback/controller/video_and_controls_controller.dart';
 import 'package:rein_player/features/playback/controller/volume_controller.dart';
@@ -21,11 +22,13 @@ import 'package:rein_player/features/playlist/controller/external_playlist_parse
 import 'package:rein_player/features/playlist/models/playlist_item.dart';
 import 'package:rein_player/features/settings/controller/seek_settings_controller.dart';
 import 'package:rein_player/features/settings/controller/settings_controller.dart';
+import 'package:rein_player/features/settings/views/open_folder_options_dialog.dart';
 import 'package:rein_player/utils/constants/rp_enums.dart';
 import 'package:rein_player/utils/constants/rp_sizes.dart';
 import 'package:rein_player/utils/constants/rp_text.dart';
 import 'package:rein_player/utils/constants/rp_extensions.dart';
 import 'package:rein_player/utils/helpers/media_helper.dart';
+import 'package:rein_player/utils/helpers/linux_media_input_locations.dart';
 import 'package:rein_player/utils/helpers/duration_helper.dart';
 import 'package:rein_player/utils/local_storage/rp_local_storage.dart';
 import 'package:rein_player/utils/localization/locale_keys.dart';
@@ -106,7 +109,7 @@ class ControlsController extends GetxController {
     await _pickFileAndPlay();
   }
 
-  Future<void> openUrl(String url) async {
+  Future<void> openUrl(String url, {bool recordInHistory = true}) async {
     final uri = Uri.tryParse(url);
     if (uri == null || uri.scheme.isEmpty) {
       throw ArgumentError.value(url, 'url', 'Invalid URL');
@@ -119,19 +122,59 @@ class ControlsController extends GetxController {
             : url;
     final item = VideoOrAudioItem(name, uri.toString());
     await _loadSourceAndAddToPlaylist(item);
+    if (recordInHistory && !_hasSensitiveUrlCredential(uri)) {
+      await SettingsController.to.addUrlToHistory(uri.toString());
+    }
+  }
+
+  bool _hasSensitiveUrlCredential(Uri uri) {
+    const sensitiveParameterNames =
+        r'(?:access_?token|refresh_?token|token|api_?key|key|auth(?:orization)?|password|pass|secret|signature|sig|credential|session(?:id)?|x-amz-.*)';
+    final sensitiveQueryParameter = RegExp(
+      '^$sensitiveParameterNames\$',
+      caseSensitive: false,
+    );
+    final sensitiveFragmentParameter = RegExp(
+      '(?:^|[?&#])$sensitiveParameterNames=',
+      caseSensitive: false,
+    );
+    return uri.userInfo.isNotEmpty ||
+        uri.queryParameters.keys.any(sensitiveQueryParameter.hasMatch) ||
+        sensitiveFragmentParameter.hasMatch(uri.fragment);
   }
 
   Future<void> openFolder() async {
     final directoryPath = await FilePicker.platform.getDirectoryPath();
     if (directoryPath == null || directoryPath.isEmpty) return;
+    final includeSubfolders = await Get.dialog<bool>(
+      const OpenFolderOptionsDialog(),
+    );
+    if (includeSubfolders == null) return;
 
     await AlbumController.to.setDefaultAlbum(
       directoryPath,
       makeDirectoryPath: false,
     );
     await AlbumContentController.to.loadDirectory(directoryPath);
-    final firstMedia = AlbumContentController.to.currentContent
-        .firstWhereOrNull((item) => !item.isDirectory);
+    if (includeSubfolders) {
+      late final List<PlaylistItem> nestedFiles;
+      try {
+        nestedFiles = await _listMediaFilesRecursively(directoryPath);
+      } on FileSystemException catch (error) {
+        RpSnackbar.error(
+          message: LocaleKeys.openFolderListFailed
+              .trParams({'error': error.toString()}),
+        );
+        return;
+      }
+      for (final item in nestedFiles) {
+        AlbumContentController.to.addToCurrentPlaylistContent(item);
+      }
+    }
+    final firstMedia =
+        AlbumContentController.to.currentContent.firstWhereOrNull(
+      (item) => !item.isDirectory && RpMediaHelper.isMediaFile(item.location),
+    );
     if (firstMedia == null) return;
 
     AlbumController.to.updateAlbumCurrentItemToPlay(firstMedia.location);
@@ -140,6 +183,75 @@ class ControlsController extends GetxController {
       VideoOrAudioItem(firstMedia.name, firstMedia.location),
     );
     WindowActionsController.to.maximizeWindow();
+  }
+
+  Future<List<PlaylistItem>> _listMediaFilesRecursively(
+    String directoryPath,
+  ) async {
+    final items = <PlaylistItem>[];
+    await for (final entity in Directory(directoryPath).list(
+      recursive: true,
+      followLinks: false,
+    )) {
+      if (FileSystemEntity.typeSync(entity.path, followLinks: false) !=
+              FileSystemEntityType.file ||
+          !RpMediaHelper.isMediaFile(entity.path)) {
+        continue;
+      }
+      items.add(
+        PlaylistItem(
+          name: path.basename(entity.path),
+          location: entity.path,
+          isDirectory: false,
+          type: RpMediaHelper.getPlaylistItemType(entity.path),
+        ),
+      );
+    }
+    items.sort((left, right) => left.location.compareTo(right.location));
+    return items;
+  }
+
+  Future<void> openLinuxVideoDevice(String devicePath) async {
+    if (!Platform.isLinux ||
+        !RegExp(r'^/dev/video\d+$').hasMatch(devicePath) ||
+        FileSystemEntity.typeSync(devicePath) ==
+            FileSystemEntityType.notFound) {
+      throw ArgumentError.value(
+          devicePath, 'devicePath', 'Invalid V4L2 device');
+    }
+    final backend = SettingsController.to.settings.playbackBackend;
+    await openUrl(
+      LinuxMediaInputLocations.videoDevice(
+        backend: backend,
+        devicePath: devicePath,
+      ),
+    );
+  }
+
+  Future<void> openLinuxOpticalDisc({
+    required String devicePath,
+    required bool bluRay,
+  }) async {
+    if (!Platform.isLinux ||
+        !RegExp(r'^/dev/(?:sr\d+|cdrom|dvd)$').hasMatch(devicePath) ||
+        FileSystemEntity.typeSync(devicePath) ==
+            FileSystemEntityType.notFound) {
+      throw ArgumentError.value(
+          devicePath, 'devicePath', 'Invalid optical device');
+    }
+    final backend = SettingsController.to.settings.playbackBackend;
+    final location = LinuxMediaInputLocations.opticalDisc(
+      backend: backend,
+      devicePath: devicePath,
+      bluRay: bluRay,
+    );
+    if (backend == PlaybackBackendKind.mpv) {
+      await VideoPlayer.getInstance.setProperty(
+        bluRay ? 'bluray-device' : 'dvd-device',
+        devicePath,
+      );
+    }
+    await openUrl(location);
   }
 
   Future<void> openFromClipboard() async {
@@ -163,7 +275,7 @@ class ControlsController extends GetxController {
     final firstSource = validSources.first;
     final uri = Uri.tryParse(firstSource);
     if (uri?.scheme.isNotEmpty == true) {
-      await openUrl(firstSource);
+      await openUrl(firstSource, recordInHistory: false);
     } else {
       await _openLocalFile(firstSource);
     }
@@ -361,14 +473,31 @@ class ControlsController extends GetxController {
   }
 
   Future<void> _pickFileAndPlay() async {
+    final selectedFilter = SettingsController.to.settings.openFileFilter;
+    final allowedExtensions = switch (selectedFilter) {
+      OpenFileFilter.supported => [
+          ...RpFileExtensions.mediaFileExtensions
+              .map((ext) => ext.substring(1)),
+          'm3u',
+          'm3u8',
+          'pls',
+        ],
+      OpenFileFilter.video => RpFileExtensions.videoExtensions
+          .map((ext) => ext.substring(1))
+          .toList(),
+      OpenFileFilter.audio => RpFileExtensions.audioExtensions
+          .map((ext) => ext.substring(1))
+          .toList(),
+      OpenFileFilter.playlists => ['m3u', 'm3u8', 'pls'],
+      OpenFileFilter.all => null,
+    };
+    final fileType = switch (selectedFilter) {
+      OpenFileFilter.all => FileType.any,
+      _ => FileType.custom,
+    };
     final result = await FilePicker.platform.pickFiles(
-      type: FileType.custom,
-      allowedExtensions: [
-        ...RpFileExtensions.mediaFileExtensions.map((ext) => ext.substring(1)),
-        'm3u',
-        'm3u8',
-        'pls',
-      ],
+      type: fileType,
+      allowedExtensions: allowedExtensions,
       allowMultiple: true,
     );
     if (result == null) return;

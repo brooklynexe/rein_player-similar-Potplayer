@@ -1,5 +1,8 @@
+import 'dart:io';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:rein_player/features/settings/controller/keyboard_preferences_controller.dart';
 import 'package:rein_player/features/playlist/controller/playlist_controller.dart';
 import 'package:rein_player/utils/localization/app_translations.dart';
@@ -7,6 +10,28 @@ import 'package:rein_player/utils/localization/locale_keys.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  late Directory storageDirectory;
+
+  setUpAll(() async {
+    storageDirectory =
+        await Directory.systemTemp.createTemp('rein-player-open-tests-');
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+      const MethodChannel('plugins.flutter.io/path_provider'),
+      (_) async => storageDirectory.path,
+    );
+    await GetStorage.init();
+  });
+
+  tearDownAll(() async {
+    await GetStorage().erase();
+    await storageDirectory.delete(recursive: true);
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+      const MethodChannel('plugins.flutter.io/path_provider'),
+      null,
+    );
+  });
 
   test('Open actions use the PotPlayer shortcut defaults', () {
     const bindings = KeyboardPreferencesController.defaultBindings;
@@ -20,6 +45,10 @@ void main() {
     expect(bindings['load_subtitle'], LogicalKeyboardKey.keyO);
     expect(bindings['reload_subtitle'], LogicalKeyboardKey.keyY);
     expect(bindings['open_screen_capture'], LogicalKeyboardKey.keyS);
+    expect(bindings['default_open_action'], LogicalKeyboardKey.f12);
+    expect(bindings['open_video_device'], LogicalKeyboardKey.keyJ);
+    expect(bindings['open_analog_tv'], LogicalKeyboardKey.keyW);
+    expect(bindings['open_bluray'], LogicalKeyboardKey.keyD);
   });
 
   test('remote connection port defaults track protocol and SSL settings', () {

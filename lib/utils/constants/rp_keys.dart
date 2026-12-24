@@ -47,6 +47,14 @@ class RpKeysConstants {
   /// playback backend
   static const String playbackBackendKey = "playbackBackendKey";
 
+  /// Open menu
+  static const String openFileFilterKey = "openFileFilterKey";
+  static const String defaultOpenActionKey = "defaultOpenActionKey";
+  static const String urlHistoryKey = "urlHistoryKey";
+  static const String rememberUrlHistoryKey = "rememberUrlHistoryKey";
+  static const String autoPasteUrlFromClipboardKey =
+      "autoPasteUrlFromClipboardKey";
+
   /// screen capture
   static const String captureArea1XKey = "captureArea1XKey";
   static const String captureArea1YKey = "captureArea1YKey";
