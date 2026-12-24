@@ -5,6 +5,7 @@ import 'package:rein_player/utils/constants/rp_colors.dart';
 class RpMenuItem extends StatelessWidget {
   final String text;
   final IconData? icon;
+  final String? shortcut;
   final VoidCallback? onTap;
   final List<RpMenuItem>? subMenuItems;
   final bool enabled;
@@ -13,6 +14,7 @@ class RpMenuItem extends StatelessWidget {
     super.key,
     required this.text,
     this.icon,
+    this.shortcut,
     this.onTap,
     this.subMenuItems,
     this.enabled = true,
@@ -36,7 +38,12 @@ class RpMenuItem extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(text, style: _menuTextStyle),
+            Expanded(child: Text(text, style: _menuTextStyle)),
+            if (shortcut != null) ...[
+              const SizedBox(width: 8),
+              Text(shortcut!, style: _menuShortcutStyle),
+              const SizedBox(width: 6),
+            ],
             const Icon(Icons.chevron_right, color: Colors.white, size: 15),
           ],
         ),
@@ -51,7 +58,12 @@ class RpMenuItem extends StatelessWidget {
         MainMenuController.to.hideMenu();
       },
       child: _buildMenuContainer(
-        child: Text(text, style: _menuTextStyle),
+        child: Row(
+          children: [
+            Expanded(child: Text(text, style: _menuTextStyle)),
+            if (shortcut != null) Text(shortcut!, style: _menuShortcutStyle),
+          ],
+        ),
       ),
     );
   }
@@ -75,10 +87,13 @@ class RpMenuItem extends StatelessWidget {
   }
 
   void _handleMouseExit(BuildContext context) {
-    if(!MainMenuController.to.isHoveringSub.value){
+    if (!MainMenuController.to.isHoveringSub.value) {
       MainMenuController.to.hideSubmenu();
     }
   }
 
-  TextStyle get _menuTextStyle => const TextStyle(color: Colors.white, fontSize: 12);
+  TextStyle get _menuTextStyle =>
+      const TextStyle(color: Colors.white, fontSize: 12);
+  TextStyle get _menuShortcutStyle =>
+      const TextStyle(color: RpColors.white_300, fontSize: 11);
 }

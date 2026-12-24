@@ -14,6 +14,7 @@ import 'package:rein_player/features/playback/controller/playlist_type_controlle
 import 'package:rein_player/features/playback/controller/subtitle_controller.dart';
 import 'package:rein_player/features/playback/controller/video_and_controls_controller.dart';
 import 'package:rein_player/features/player_frame/controller/window_actions_controller.dart';
+import 'package:rein_player/features/player_frame/views/navigator_dialog.dart';
 import 'package:rein_player/features/playlist/controller/album_content_controller.dart';
 import 'package:rein_player/features/settings/controller/settings_controller.dart';
 import 'package:rein_player/features/settings/views/menu/menu_item.dart';
@@ -40,6 +41,13 @@ List<RpMenuItem> get defaultMenuData {
   final currentLanguage = SettingsController.to.settings.language;
 
   return [
+    RpMenuItem(
+      text: LocaleKeys.menuNavigate.tr,
+      icon: Icons.explore,
+      shortcut: 'F3',
+      onTap: () => Get.dialog(const NavigatorDialog()),
+    ),
+
     /// Open file
     RpMenuItem(
       text: LocaleKeys.menuOpenFile.tr,

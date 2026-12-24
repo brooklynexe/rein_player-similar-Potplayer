@@ -10,6 +10,7 @@ import 'package:rein_player/features/playback/controller/subtitle_controller.dar
 import 'package:rein_player/features/playback/controller/volume_controller.dart';
 import 'package:rein_player/features/player_frame/controller/navigation_context_controller.dart';
 import 'package:rein_player/features/player_frame/controller/window_actions_controller.dart';
+import 'package:rein_player/features/player_frame/views/navigator_dialog.dart';
 import 'package:rein_player/features/playlist/controller/album_content_controller.dart';
 import 'package:rein_player/features/playlist/controller/playlist_controller.dart';
 import 'package:rein_player/features/settings/controller/keyboard_preferences_controller.dart';
@@ -30,6 +31,13 @@ class KeyboardController extends GetxController {
       final isShiftPressed = HardwareKeyboard.instance.isShiftPressed;
       final isCtrlPressed = HardwareKeyboard.instance.isControlPressed;
       final currentKey = event.logicalKey;
+
+      if (currentKey == LogicalKeyboardKey.f3) {
+        if (Get.isDialogOpen != true) {
+          Get.dialog(const NavigatorDialog());
+        }
+        return;
+      }
 
       // Get the keyboard preferences controller
       final keyPrefs = KeyboardPreferencesController.to;
@@ -111,15 +119,14 @@ class KeyboardController extends GetxController {
 
       // Play selected item in playlist context with Enter/Space
       if (actionContext == ActionContext.playlist &&
-          (currentKey == LogicalKeyboardKey.enter || 
-           currentKey == LogicalKeyboardKey.space)) {
-        
+          (currentKey == LogicalKeyboardKey.enter ||
+              currentKey == LogicalKeyboardKey.space)) {
         // If an item is highlighted, play it
         if (AlbumContentController.to.selectedIndex.value >= 0) {
           AlbumContentController.to.playSelectedItem();
         } else {
           // No highlight, replay current video from start
-          await ControlsController.to.player.seek(Duration.zero);
+          await ControlsController.to.seekToStart();
         }
         return;
       }
@@ -171,19 +178,22 @@ class KeyboardController extends GetxController {
           currentKey == keyBindings['toggle_ab_loop_overlay'] ||
           currentKey == keyBindings['toggle_ab_loop_playback']) {
         // Ctrl+Shift+L: Toggle A-B loop playback
-        if (isCtrlPressed && isShiftPressed &&
+        if (isCtrlPressed &&
+            isShiftPressed &&
             currentKey == keyBindings['toggle_ab_loop_playback']) {
           ABLoopController.to.toggleABLoopPlayback();
           return;
         }
         // Ctrl+L: Add segment at current position
-        if (isCtrlPressed && !isShiftPressed &&
+        if (isCtrlPressed &&
+            !isShiftPressed &&
             currentKey == keyBindings['add_ab_loop_segment']) {
           ABLoopController.to.addSegmentAtCurrentPosition();
           return;
         }
         // L alone: Toggle A-B loop overlay
-        if (!isCtrlPressed && !isShiftPressed &&
+        if (!isCtrlPressed &&
+            !isShiftPressed &&
             currentKey == keyBindings['toggle_ab_loop_overlay']) {
           ABLoopController.to.toggleOverlay();
           return;
@@ -227,7 +237,8 @@ class KeyboardController extends GetxController {
       }
 
       // Toggle keyboard bindings (with Ctrl modifier)
-      if (currentKey == keyBindings['toggle_keyboard_bindings'] && isCtrlPressed) {
+      if (currentKey == keyBindings['toggle_keyboard_bindings'] &&
+          isCtrlPressed) {
         Get.dialog(const KeyboardBindingsModal());
         return;
       }
