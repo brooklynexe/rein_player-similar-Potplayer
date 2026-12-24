@@ -349,11 +349,27 @@ class ControlsController extends GetxController {
     );
     final imagePath = result?.files.single.path;
     if (imagePath == null) return;
+    if (path.extension(imagePath).toLowerCase() != '.iso') {
+      throw const FormatException('Select a .iso disc image.');
+    }
+    if (!await File(imagePath).exists()) {
+      throw FileSystemException('Disc image was not found.', imagePath);
+    }
+
+    final backend = SettingsController.to.settings.playbackBackend;
+    if (backend == PlaybackBackendKind.vlc) {
+      final location = LinuxMediaInputLocations.opticalDisc(
+        backend: backend,
+        devicePath: File(imagePath).absolute.path,
+        bluRay: bluRay,
+      );
+      await openUrl(location, recordInHistory: false);
+      return;
+    }
 
     final mount = await LinuxDiscImage.mount(imagePath);
     try {
       await LinuxDiscImage.validateDiscType(mount.mountPath, bluRay: bluRay);
-      final backend = SettingsController.to.settings.playbackBackend;
       final playbackLocation = LinuxMediaInputLocations.opticalDisc(
         backend: backend,
         devicePath: mount.mountPath,

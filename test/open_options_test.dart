@@ -91,6 +91,22 @@ void main() {
       'dvd://',
     );
     expect(
+      LinuxMediaInputLocations.opticalDisc(
+        backend: PlaybackBackendKind.vlc,
+        devicePath: '/media/disc images/movie #1.iso',
+        bluRay: false,
+      ),
+      'dvd:///media/disc%20images/movie%20%231.iso',
+    );
+    expect(
+      LinuxMediaInputLocations.opticalDisc(
+        backend: PlaybackBackendKind.vlc,
+        devicePath: '/media/discs/movie.iso',
+        bluRay: true,
+      ),
+      'bluray:///media/discs/movie.iso',
+    );
+    expect(
       () => LinuxMediaInputLocations.opticalDisc(
         backend: PlaybackBackendKind.gstreamer,
         devicePath: '/dev/sr0',

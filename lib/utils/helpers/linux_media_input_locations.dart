@@ -21,12 +21,24 @@ class LinuxMediaInputLocations {
   }) {
     return switch (backend) {
       PlaybackBackendKind.mpv => bluRay ? 'bd://' : 'dvd://',
-      PlaybackBackendKind.vlc => '${bluRay ? 'bluray' : 'dvd'}://$devicePath',
+      PlaybackBackendKind.vlc => _vlcDiscLocation(
+          devicePath,
+          bluRay: bluRay,
+        ),
       PlaybackBackendKind.gstreamer => bluRay
           ? throw UnsupportedError(
               'GStreamer does not provide a Blu-ray source in this app.',
             )
           : 'dvd://',
     };
+  }
+
+  static String _vlcDiscLocation(
+    String devicePath, {
+    required bool bluRay,
+  }) {
+    final scheme = bluRay ? 'bluray' : 'dvd';
+    final path = Uri.encodeComponent(devicePath).replaceAll('%2F', '/');
+    return '$scheme://$path';
   }
 }

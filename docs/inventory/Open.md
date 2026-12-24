@@ -33,7 +33,7 @@ indicates a submenu.
 | Open Blu-ray | Ctrl+Alt+D | Opens a selected optical drive with mpv or VLC when their Blu-ray support is available. GStreamer Blu-ray input is not supported. |
 | Open Blu-ray files (*.MPLS)... | — | Selects an MPLS file to locate the containing `BDMV` root; the backend opens its default title, not a guaranteed exact playlist. |
 | Open DVD/Blu-ray folder... | — | Detects a `VIDEO_TS` or `BDMV` structure and opens it through the selected backend. |
-| Open DVD ISO... / Open Blu-ray ISO... | — | Mounts a selected `.iso` read-only through UDisks, validates its `VIDEO_TS` or `BDMV` structure, and opens it with the selected backend. The image is unmounted when playback stops or switches to another source. |
+| Open DVD ISO... / Open Blu-ray ISO... | — | VLC opens the selected `.iso` directly. Other supported backends mount it read-only through UDisks and validate its `VIDEO_TS` or `BDMV` structure. |
 | Load Subtitle... | Alt+O | Loads SRT/VTT/ASS/SSA subtitles with the mpv backend. |
 | Add Subtitle... | — | Existing subtitle-load action is available in the Subtitles menu. |
 | Combine Subtitle... | — | Combines multiple SRT/WebVTT files into one time-sorted SRT track with mpv. ASS/SSA combination is not implemented. |
@@ -92,17 +92,18 @@ indicates a submenu.
   Blu-ray uses mpv or VLC; GStreamer has no Blu-ray source in this app.
   Selecting an MPLS file locates the BDMV root, but exact playlist selection
   depends on the backend and is not guaranteed.
-- DVD/Blu-ray ISO images are mounted read-only through `udisksctl` (from the
-  `udisks2` apt package); UDisks/polkit authorization and the selected backend
-  must permit access. ISO images must contain `VIDEO_TS` for DVD or `BDMV` for
-  Blu-ray. The app removes its loop-device mapping on Stop or when playback
-  changes and attempts cleanup on shutdown; Blu-ray remains unsupported with
+- VLC receives DVD/Blu-ray ISO images directly using its `dvd://` or
+  `bluray://` source URI; it does not mount them first. Other supported
+  backends mount the image read-only through `udisksctl` (from the `udisks2`
+  apt package), validate `VIDEO_TS` or `BDMV`, and remove the loop-device
+  mapping on Stop, source change, or shutdown. UDisks/polkit authorization and
+  the selected backend must permit access; Blu-ray remains unsupported with
   the GStreamer backend.
-- Manual ISO check: open a DVD `.iso` containing `VIDEO_TS` and a Blu-ray
-  `.iso` containing `BDMV` from their respective Open menu actions; verify
-  playback, then Stop and confirm the image is unmounted. A DVD ISO mislabeled
-  as Blu-ray (or vice versa) should be rejected. Polkit may request permission
-  to attach/mount a loop device.
+- Manual ISO check: with VLC selected, open DVD and Blu-ray `.iso` files and
+  verify direct playback without a new loop mount. With mpv or GStreamer,
+  verify read-only mounting and that Stop releases the loop device. These ISO
+  images should contain `VIDEO_TS` or `BDMV` respectively. Polkit may request
+  permission to attach/mount a loop device for the latter backends.
 - Screen capture reuses the Linux-native capture implementation. No additional
   dependency is introduced for this Open group.
 - The `.deb` depends on `libdvdnav4` (DVD navigation; it pulls the
