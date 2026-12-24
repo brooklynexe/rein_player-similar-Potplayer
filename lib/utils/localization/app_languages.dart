@@ -1,14 +1,8 @@
 import 'package:flutter/material.dart';
 
 enum AppLanguage {
-  english('en', 'English'),
-  simplifiedChinese('zh_CN', '简体中文'),
-  japanese('ja', '日本語'),
-  korean('ko', '한국어'),
-  french('fr', 'Français'),
-  german('de', 'Deutsch'),
-  spanish('es', 'Español'),
-  russian('ru', 'Русский');
+  english('en_US', 'English (US)'),
+  indonesian('id', 'Bahasa Indonesia');
 
   const AppLanguage(this.code, this.displayName);
 
@@ -24,10 +18,12 @@ enum AppLanguage {
   }
 
   static AppLanguage fromCode(String? code) {
-    return AppLanguage.values.firstWhere(
-      (language) => language.code == code,
-      orElse: () => AppLanguage.english,
-    );
+    final normalizedCode = code?.replaceAll('-', '_');
+    if (normalizedCode == 'id') return AppLanguage.indonesian;
+    if (normalizedCode == 'en' || normalizedCode == 'en_US') {
+      return AppLanguage.english;
+    }
+    return AppLanguage.english;
   }
 
   /// Picks the closest supported language for the given device locale,

@@ -17,6 +17,7 @@ class LocaleKeys {
   static const noSegmentsToClear = 'common.noSegmentsToClear';
 
   // Menu
+  static const menuNavigate = 'menu.navigate';
   static const menuOpenFile = 'menu.openFile';
   static const menuAlbumFavorites = 'menu.albumFavorites';
   static const menuAddCurrentItemToFavorites = 'menu.addCurrentItemToFavorites';
@@ -88,6 +89,32 @@ class LocaleKeys {
   static const menuAbout = 'menu.about';
   static const menuExit = 'menu.exit';
   static const menuNoAdditionalTracks = 'menu.noAdditionalTracks';
+
+  // Navigator
+  static const navigatorFile = 'navigator.file';
+  static const navigatorAlbum = 'navigator.album';
+  static const navigatorUrl = 'navigator.url';
+  static const navigatorMenu = 'navigator.menu';
+  static const navigatorHome = 'navigator.home';
+  static const navigatorDesktop = 'navigator.desktop';
+  static const navigatorDownloads = 'navigator.downloads';
+  static const navigatorVideos = 'navigator.videos';
+  static const navigatorMusic = 'navigator.music';
+  static const navigatorParentFolder = 'navigator.parentFolder';
+  static const navigatorLocation = 'navigator.location';
+  static const navigatorGoToLocation = 'navigator.goToLocation';
+  static const navigatorAddSupportedFiles = 'navigator.addSupportedFiles';
+  static const navigatorSearchFilesFolders = 'navigator.searchFilesFolders';
+  static const navigatorNoSupportedItems = 'navigator.noSupportedItems';
+  static const navigatorCouldNotList = 'navigator.couldNotList';
+  static const navigatorNoMediaInFolder = 'navigator.noMediaInFolder';
+  static const navigatorAddedFilesToPlaylist = 'navigator.addedFilesToPlaylist';
+  static const navigatorCouldNotOpenFile = 'navigator.couldNotOpenFile';
+  static const navigatorMediaUrl = 'navigator.mediaUrl';
+  static const navigatorOpen = 'navigator.open';
+  static const navigatorNoSavedNavigators = 'navigator.noSavedNavigators';
+  static const navigatorNoAlbumItems = 'navigator.noAlbumItems';
+  static const navigatorCouldNotOpenUrl = 'navigator.couldNotOpenUrl';
 
   // Dialogs
   static const dialogClearAllBookmarksTitle = 'dialog.clearAllBookmarksTitle';

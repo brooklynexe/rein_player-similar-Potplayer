@@ -20,6 +20,7 @@ class EnTranslations {
     LocaleKeys.noSegmentsToClear: 'No segments to clear',
 
     // Menu
+    LocaleKeys.menuNavigate: 'Navigate',
     LocaleKeys.menuOpenFile: 'Open File',
     LocaleKeys.menuAlbumFavorites: 'Album/Favorites',
     LocaleKeys.menuAddCurrentItemToFavorites: 'Add Current Item to Favorites',
@@ -91,6 +92,34 @@ class EnTranslations {
     LocaleKeys.menuAbout: 'About',
     LocaleKeys.menuExit: 'Exit',
     LocaleKeys.menuNoAdditionalTracks: 'No additional tracks available',
+
+    // Navigator
+    LocaleKeys.navigatorFile: 'File Navigator',
+    LocaleKeys.navigatorAlbum: 'Album Navigator',
+    LocaleKeys.navigatorUrl: 'URL Navigator',
+    LocaleKeys.navigatorMenu: 'Menu Navigator',
+    LocaleKeys.navigatorHome: 'Home',
+    LocaleKeys.navigatorDesktop: 'Desktop',
+    LocaleKeys.navigatorDownloads: 'Downloads',
+    LocaleKeys.navigatorVideos: 'Videos',
+    LocaleKeys.navigatorMusic: 'Music',
+    LocaleKeys.navigatorParentFolder: 'Parent folder',
+    LocaleKeys.navigatorLocation: 'Location',
+    LocaleKeys.navigatorGoToLocation: 'Go to location',
+    LocaleKeys.navigatorAddSupportedFiles: 'Add supported files to playlist',
+    LocaleKeys.navigatorSearchFilesFolders: 'Search files and folders',
+    LocaleKeys.navigatorNoSupportedItems: 'No supported files or folders.',
+    LocaleKeys.navigatorCouldNotList: 'Could not list @path:\n@error',
+    LocaleKeys.navigatorNoMediaInFolder:
+        'No supported media files in this folder.',
+    LocaleKeys.navigatorAddedFilesToPlaylist:
+        'Added @count media files to playlist.',
+    LocaleKeys.navigatorCouldNotOpenFile: 'Could not open @file: @error',
+    LocaleKeys.navigatorMediaUrl: 'Media URL',
+    LocaleKeys.navigatorOpen: 'Open',
+    LocaleKeys.navigatorNoSavedNavigators: 'No saved URL or remote navigators.',
+    LocaleKeys.navigatorNoAlbumItems: 'No items in this album.',
+    LocaleKeys.navigatorCouldNotOpenUrl: 'Could not open URL: @error',
 
     // Dialogs
     LocaleKeys.dialogClearAllBookmarksTitle: 'Clear All Bookmarks?',

@@ -36,7 +36,8 @@ class RpApp extends StatelessWidget {
   Locale _initialLocale() {
     final stored = RpLocalStorage().readData<Map>(RpKeysConstants.settingsKey);
     if (stored != null && stored[RpKeysConstants.languageKey] != null) {
-      return AppLanguage.fromCode(stored[RpKeysConstants.languageKey] as String?)
+      return AppLanguage.fromCode(
+              stored[RpKeysConstants.languageKey] as String?)
           .locale;
     }
     return AppLanguage.fromDeviceLocale(Get.deviceLocale).locale;
@@ -52,7 +53,7 @@ class RpApp extends StatelessWidget {
       themeMode: ThemeMode.dark,
       translations: AppTranslations(),
       locale: _initialLocale(),
-      fallbackLocale: const Locale('en'),
+      fallbackLocale: const Locale('en', 'US'),
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       supportedLocales:
           AppLanguage.values.map((language) => language.locale).toList(),
